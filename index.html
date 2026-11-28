@@ -21,11 +21,18 @@
       <div class="hero-actions"><a class="button" href="#catalogo">Ver catálogo</a><a class="text-link" href="#novedades">Novedades</a></div>
     </div>
     <div class="hero-scene" data-mascot-scene>
+      <p class="scene-say" data-scene-say aria-hidden="true">Más opciones a la izquierda</p>
+      <a class="scene-item" data-scene-item href="#" tabindex="-1" aria-hidden="true"></a>
+      <!-- Promoción: producto destacado de data.js (CONFIG.promo.id), con su foto real o su ilustración -->
       <aside class="promo" data-promo aria-live="polite">
-        <span class="promo-label mono" data-promo-label></span>
-        <strong class="promo-name" data-promo-name></strong>
-        <span class="promo-offer" data-promo-offer hidden></span>
-        <div class="promo-row"><span data-promo-price></span><a class="button small" data-promo-link href="#">Ver</a><button type="button" class="link-btn" data-promo-add>Agregar</button></div>
+        <a class="promo-pic" data-promo-link data-promo-pic href="#" tabindex="-1" aria-hidden="true"></a>
+        <div class="promo-info">
+          <span class="promo-label mono" data-promo-label></span>
+          <strong class="promo-name" data-promo-name></strong>
+          <span class="promo-offer" data-promo-offer hidden></span>
+          <div class="promo-row"><span data-promo-price></span></div>
+          <div class="promo-row"><a class="button small" data-promo-link href="#">Ver producto</a><button type="button" class="link-btn" data-promo-add>Agregar</button></div>
+        </div>
       </aside>
     </div>
   </section>

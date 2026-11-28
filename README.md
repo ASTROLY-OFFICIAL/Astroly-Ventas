@@ -47,10 +47,11 @@ Código en `assets/js/mascota.js`; la escena de la portada está en `assets/js/e
 
 ## Lo que reemplaza tu socio
 
-- `assets/js/data.js`: productos, colecciones, redes (`CONFIG.socials`: los usuarios y enlaces son provisionales)
-  y la tasa `usdRate` de la vista previa.
-- Las ilustraciones isométricas de `assets/js/art.js` ocupan el lugar de las fotos: con fotos reales, la tarjeta
-  usa un `<img>` en el mismo contenedor.
+- `assets/js/data.js`: productos, fotos, categorías, tonos, producto destacado de la portada, redes
+  (`CONFIG.socials`: los usuarios y enlaces son provisionales) y la tasa `usdRate` de la vista previa.
+  **Paso a paso en [CATALOGO.md](CATALOGO.md).**
+- Las ilustraciones isométricas de `assets/js/art.js` ocupan el lugar de las fotos mientras no las haya: cuando un
+  producto tiene `fotos`, la tienda muestra sus fotos reales en el mismo recuadro.
 - Los textos de medidas, envío, cambios y cuidados de la ficha son espacios a completar.
 
 ## Paso a Shopify

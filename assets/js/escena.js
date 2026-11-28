@@ -1,5 +1,6 @@
-// Escena de la portada en 8 bits: Astro busca entre tres cajas. En las dos primeras no encuentra nada; en la tercera
-// sale una lámpara que se enciende, Astro celebra y se despliega la promoción (onFound).
+// Escena de la portada en 8 bits: Astro busca entre tres cajas. En las dos primeras no encuentra nada; de la tercera
+// sale el producto destacado (su foto o ilustración real, en HTML encima del lienzo: onLift), Astro celebra y se
+// despliega la promoción (onFound). Con intro > 0, antes de buscar se detiene y señala a la izquierda (onIntro).
 // Se dibuja en un lienzo de 200×80 píxeles escalado sin suavizado. Tocar la escena la repite.
 import {paintStar, paintFace, PAL} from './mascota.js';
 import {on} from './store.js';
@@ -52,7 +53,7 @@ function plan(t) {
   return s;
 }
 
-export function mountScene(root, {onFound, onReset} = {}) {
+export function mountScene(root, {onFound, onReset, onLift, onIntro, intro = 0, drawItem = true} = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H; canvas.className = 'scene-canvas';
@@ -62,7 +63,7 @@ export function mountScene(root, {onFound, onReset} = {}) {
   const ctx = canvas.getContext('2d');
   const put = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= W || y >= H) return; ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); };
   const rect = (x0, y0, x1, y1, c) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) put(x, y, c); };
-  let t0 = performance.now(), found = false, parts = [], visible = true, raf = 0, last = 0;
+  let t0 = performance.now(), found = false, lifted = false, introOn = false, parts = [], visible = true, raf = 0, last = 0;
 
   function boxBack(i, c, open) {
     const bx = BOXES[i], x0 = bx - BW / 2, x1 = bx + BW / 2 - 1;
@@ -82,7 +83,7 @@ export function mountScene(root, {onFound, onReset} = {}) {
     for (let x = x0; x <= x1; x++) { put(x, BOX_TOP, c.out); put(x, FLOOR - 1, c.out); }
     for (let y = BOX_TOP; y < FLOOR; y++) { put(x0, y, c.out); put(x1, y, c.out); }
   }
-  function lamp(x, base, glow, c, t) {
+  function lamp(x, base, glow, c, t, body = true) {
     if (glow > 0) {                          // halo y rayos en píxeles alternos
       const reach = 4 + glow * 8, spin = t * .4;
       for (let k = 0; k < 8; k++) {
@@ -91,6 +92,7 @@ export function mountScene(root, {onFound, onReset} = {}) {
         for (let d = 15; d < 15 + reach; d++) if (d % 3 !== 2) put(x + Math.cos(a) * d, base - 18 + Math.sin(a) * d * .8, c.ray);
       }
     }
+    if (!body) return;
     rect(x - 6, base - 2, x + 5, base - 1, c.base); rect(x - 5, base - 3, x + 4, base - 3, c.base);
     rect(x - 1, base - 14, x, base - 4, c.stem);
     for (let y = 0; y < 9; y++) {
@@ -103,17 +105,23 @@ export function mountScene(root, {onFound, onReset} = {}) {
   function glyph(name, x, y, col) { GLYPH[name].forEach((row, ry) => [...row].forEach((v, rx) => v === '1' && put(x + rx, y + ry, col))); }
 
   function draw(now) {
-    const t = reduce.matches ? END + 1 : (now - t0) / 1000;
+    const raw = reduce.matches ? END + intro + 1 : (now - t0) / 1000;
+    // Pausa de la intro: Astro llega, se detiene y señala a la izquierda; luego sigue la búsqueda.
+    const holding = intro > 0 && raw >= 1 && raw < 1 + intro;
+    const t = raw < 1 ? raw : Math.max(1, raw - intro);
+    if (holding !== introOn) { introOn = holding; onIntro?.(holding); }
     const dark = document.documentElement.dataset.theme === 'dark';
     const c = dark ? COL.dark : COL.light, pal = dark ? PAL.dark : PAL.light;
     const s = plan(t);
+    if (holding) { s.arms = 'point'; s.mood = 'happy'; s.x = WAY[1]; s.y = G; s.walk = false; }
     ctx.clearRect(0, 0, W, H);
     for (let x = 4; x < W - 4; x++) put(x, FLOOR, c.floor);
     for (let x = 8; x < W - 8; x += 2) put(x, FLOOR + 1, c.floor);
 
     BOXES.forEach((_, i) => boxBack(i, c, s.open[i]));
     BOXES.forEach((_, i) => { if (i !== s.inside && !(i === 2 && s.lamp < 1 && s.lamp > 0)) boxFront(i, c); });
-    if (s.lamp > 0) lamp(BOXES[2], FLOOR + 1 - (BH + 1) * s.lamp, s.glow, c, t);
+    if (s.lamp > 0) lamp(BOXES[2], FLOOR + 1 - (BH + 1) * s.lamp, s.glow, c, t, drawItem);
+    if (s.lamp > 0 && !lifted) { lifted = true; onLift?.(); }
 
     // Estrellita
     const tip = [0, 1, 2, 3, 4].map(() => [0, 0]);
@@ -129,7 +137,7 @@ export function mountScene(root, {onFound, onReset} = {}) {
     if (s.mood === 'no') sx += Math.round(Math.sin(t * 22));
     if (s.mood === 'celebrate') sy -= Math.abs(Math.round(Math.sin(t * 7) * 3));
     paintStar(put, {cx: sx, cy: sy, R, r, tip, pal});
-    const look = s.arms === 'point' ? [-1, 0] : s.walk || s.x < BOXES[2] ? [1, 0] : [0, 0];
+    const look = s.arms === 'point' ? [-2, 0] : s.walk || s.x < BOXES[2] ? [1, 0] : [0, 0];
     paintFace(put, {cx: sx, cy: sy, pal, mood: s.mood, lx: look[0], ly: look[1], small: true, blinking: Math.floor(t * 10) % 37 === 0});
     if (s.inside >= 0) boxFront(s.inside, c);
     if (s.lamp > 0 && s.lamp < 1 && s.inside !== 2) boxFront(2, c);
@@ -157,7 +165,8 @@ export function mountScene(root, {onFound, onReset} = {}) {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(canvas);
   reduce.addEventListener?.('change', () => { if (!raf) raf = requestAnimationFrame(loop); });
   on('theme', () => { if (reduce.matches) requestAnimationFrame(draw); });
-  canvas.addEventListener('click', () => { if (reduce.matches) return; t0 = performance.now(); found = false; parts = []; onReset?.(); });
+  const replay = () => { t0 = performance.now(); found = false; lifted = false; parts = []; onReset?.(); };
+  canvas.addEventListener('click', () => { if (!reduce.matches) replay(); });
   raf = requestAnimationFrame(loop);
-  return {replay() { t0 = performance.now(); found = false; parts = []; onReset?.(); }};
+  return {replay};
 }

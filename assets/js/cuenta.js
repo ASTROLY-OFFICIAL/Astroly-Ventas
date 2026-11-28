@@ -1,6 +1,6 @@
 // Cuenta: el cliente diligencia sus datos. En Shopify esto lo cubren las cuentas de cliente
 // y la libreta de direcciones; aquí se guarda en el navegador para la vista previa.
-import {shell, $, $$, store, artSVG, esc} from './ui.js';
+import {shell, $, $$, store, pic, esc} from './ui.js';
 import {PRODUCTS} from './data.js';
 
 const mascot = shell();
@@ -48,7 +48,7 @@ form.addEventListener('submit', e => {
 // Favoritos
 function favs() {
   const list = PRODUCTS.filter(p => store.isFav(p.id));
-  $('.fav-list').innerHTML = list.length ? list.map(p => `<a class="sp-hit" href="producto.html?id=${p.id}"><span class="sp-art">${artSVG(p.art, p.tones[0])}</span><span>${esc(p.name)}</span>${store.priceTag(p.price)}</a>`).join('')
+  $('.fav-list').innerHTML = list.length ? list.map(p => `<a class="sp-hit" href="producto.html?id=${p.id}"><span class="sp-art">${pic(p)}</span><span>${esc(p.name)}</span>${store.priceTag(p.price)}</a>`).join('')
     : '<p class="hint">Toca el corazón de un producto para guardarlo aquí.</p>';
 }
 favs(); store.on('fav', favs);

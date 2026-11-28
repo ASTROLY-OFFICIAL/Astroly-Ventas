@@ -26,6 +26,8 @@ Monocromo, del kit de Astroly.
 - Densidad de tienda grande: cuadrícula de 6 columnas (5 y 4 en pantallas medianas, 2 en celular) con 8–10 px de
   separación; tarjeta con imagen cuadrada, categoría pequeña, nombre en dos líneas, precio en Geist Mono 15 px y
   botón Agregar de 32 px. Novedades en fila de 7.
+- Catálogo con esquinas totalmente rectas (tarjetas, botones, chips, búsqueda y orden dentro de `.catalog`); el resto de
+  la tienda mantiene las esquinas de 6–8 px. En PC sus tarjetas miden ~250 px de ancho (`minmax(244px,1fr)`).
 - La barra del catálogo (título, búsqueda, orden y filtros) queda fija arriba al bajar. En celular los tres grupos de
   filtros van en una sola fila deslizable para que la barra fija ocupe poco. Al acercarse al final de la
   cuadrícula se cargan más productos solos.
@@ -40,7 +42,8 @@ Monocromo, del kit de Astroly.
 
 Tarjeta de vidrio compacta: a la izquierda "Encuentra lo que buscas", texto corto y botones; a la derecha la escena en
 8 bits (`escena.js`, lienzo de 200×80 sin suavizado): cajas de cartón en grises con contorno negro, Astro busca en
-ellas y en la tercera aparece una lámpara con rayos cálidos. Entonces se despliega la promoción: tarjeta blanca con
+ellas y en la tercera aparece una lámpara con rayos cálidos. De la tercera caja sale el producto destacado con su foto real en un recuadro blanco de borde negro. Entonces se
+despliega la promoción: tarjeta blanca con imagen del producto, botón "Ver producto" y
 borde negro de 2 px, sombra dura de 4 px y apertura en pasos (estilo 8 bits). En celular la promoción se despliega
 encima de la escena (sobre las dos primeras cajas), sin reservar espacio. Tocar la escena la repite.
 
@@ -55,3 +58,10 @@ monedas, z, ?, !) en negro sobre fondo claro y en blanco sobre fondo oscuro.
 
 En celular Astro no flota sobre el catálogo: se posa sobre la barra inferior, a la derecha, y al subir se eleva unos
 píxeles con el jetpack antes de volver a posarse. Sus globos salen hacia la izquierda y duran unos segundos.
+
+## Menú
+
+En PC el menú lateral está oculto. La barra superior lleva el botón de tres líneas ("Menú"), la marca, moneda, tema y
+carrito; el menú se abre desde la izquierda sobre un velo y se cierra con Esc, el velo o al elegir una opción. En la
+portada, antes de empezar a buscar, Astro se detiene, señala a la izquierda con el globo "← Más opciones a la
+izquierda" y el botón parpadea en pasos.

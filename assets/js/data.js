@@ -1,6 +1,16 @@
-// Catálogo de ejemplo. Tu socio reemplaza estos datos por los productos reales
-// (en Shopify vendrán de Productos y Colecciones; aquí solo sirven para diseñar).
-// price: precio en pesos colombianos (COP). La conversión a USD usa CONFIG.usdRate.
+// ═══ Catálogo de astroly: la PLANTILLA que tu socio llena ════════════════════════════════════════════════
+// Guía paso a paso en CATALOGO.md. Resumen:
+//  · Producto nuevo: copia un bloque de PRODUCTS, cambia id (único, sin espacios ni tildes), nombre, categoría (col),
+//    precio en pesos y descripción corta. Aparece solo en el catálogo, en la búsqueda y en su categoría.
+//  · Fotos reales: guárdalas en assets/img/productos/ y ponlas en "fotos" (la primera es la principal).
+//    Si cambian por tono, usa un objeto: fotos: {m: ['blanco-1.jpg', 'blanco-2.jpg'], s: ['grafito-1.jpg']}.
+//    Sin fotos se usa la ilustración "art" (sirve mientras llegan las fotos).
+//  · Categoría nueva: agrega una línea en COLLECTIONS y usa su key en "col" de los productos.
+//  · Tono nuevo: agrégalo en TONES con su nombre y color de muestra. Producto sin variantes: quita "tones".
+//  · Etiqueta: badge: 'Nuevo' o 'Destacado' (o el texto corto que quieras). Los que tienen badge salen en Novedades.
+//  · Producto destacado de la portada (el que encuentra Astro): CONFIG.promo.id.
+// En Shopify todo esto se carga desde el administrador (Productos, Colecciones y el editor del tema).
+// Productos, precios y textos de abajo son de ejemplo.
 
 export const CONFIG = {
   store: 'astroly',
@@ -8,6 +18,7 @@ export const CONFIG = {
   defaultCurrency: 'COP',
   // Promoción que se despliega en la portada cuando Astro encuentra el producto. Sin descuentos inventados:
   // si hay una oferta real, ponla en "offer" (por ejemplo "10 % de descuento hasta el domingo").
+  // Para cambiarlo pon aquí el id de otro producto; la tarjeta usa su primera foto y lleva a su ficha.
   promo: {id: 'lampara-halo', label: 'Hallazgo de la semana', offer: ''},
   socials: [
     {key: 'instagram', name: 'Instagram', handle: '@astroly.ventas', url: '#'},
@@ -27,8 +38,21 @@ export const COLLECTIONS = [
   {key: 'pronto', name: 'Lo que viene', line: 'Nuevas categorías en camino.', art: 'crate', soon: true}
 ];
 
-// tones: variantes de color. m = cerámica blanca, s = grafito, c = gris perla, p = hueso.
-export const PRODUCTS = [
+// Tonos (variantes de color): clave corta, nombre que ve el cliente y color de la muestra.
+export const TONES = {
+  m: {name: 'Blanco', color: '#f3f3f3'},
+  s: {name: 'Grafito', color: '#2e3136'},
+  c: {name: 'Perla', color: '#c8cbd1'},
+  p: {name: 'Hueso', color: '#ece6da'}
+};
+
+// Plantilla de producto (cópiala dentro de la lista de abajo):
+// {id: 'nombre-del-producto', name: 'Nombre del producto', col: 'sala', price: 99000,
+//   short: 'Una o dos frases que describan el producto.',
+//   fotos: ['assets/img/productos/nombre-del-producto-1.jpg', 'assets/img/productos/nombre-del-producto-2.jpg'],
+//   tones: ['m', 's'],          // opcional: quítalo si el producto no tiene variantes de color
+//   badge: 'Nuevo'},            // opcional
+const RAW = [
   {id: 'jarron-orbita', name: 'Jarrón Órbita', col: 'sala', art: 'vase', price: 129000, tones: ['m', 's', 'c'], badge: 'Nuevo',
     short: 'Cerámica mate de cuello alto para ramas secas o sola sobre la mesa.'},
   {id: 'lampara-halo', name: 'Lámpara Halo', col: 'luz', art: 'lamp', price: 219000, tones: ['m', 's'], badge: 'Nuevo',
@@ -59,7 +83,18 @@ export const PRODUCTS = [
     short: 'Lámpara de piso en columna con luz hacia arriba.'}
 ];
 
-export const TONE_NAMES = {m: 'Blanco', s: 'Grafito', c: 'Perla', p: 'Hueso'};
+// Completa lo opcional para que el resto de la tienda no tenga que preguntar: un producto sin variantes queda con
+// el tono único "u" (no se muestran muestras de color) y sin fotos usa su ilustración.
+TONES.u = {name: 'Único', color: 'transparent'};
+export const PRODUCTS = RAW.map(p => ({...p, tones: p.tones?.length ? p.tones : ['u'], fotos: p.fotos || []}));
+export const TONE_NAMES = Object.fromEntries(Object.entries(TONES).map(([k, t]) => [k, t.name]));
+export const hasTones = p => !(p.tones.length === 1 && p.tones[0] === 'u');
+// Fotos del producto para un tono (lista vacía si todavía no tiene fotos reales).
+export function photosOf(p, tone) {
+  const f = p.fotos;
+  if (Array.isArray(f)) return f;
+  return f[tone] || Object.values(f)[0] || [];
+}
 
 export const byId = id => PRODUCTS.find(p => p.id === id);
 export const collectionName = key => COLLECTIONS.find(c => c.key === key)?.name || '';

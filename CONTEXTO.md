@@ -29,11 +29,18 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   historial de git si se quieren retomar.
 - **Catálogo primero:** textos cortos y títulos pequeños; sin palabras gigantes de fondo. Del kit de Astroly se
   usan tipografías (Urbanist, Geist Mono), color monocromo y efectos (vidrio, movimiento); no su composición de landing.
-- **Navegación:** barra lateral (abajo en celular) con Inicio, Categoría (buscador), Tú (cuenta) y Carrito.
+- **Navegación:** en PC, barra superior con botón de tres líneas ("Menú"), marca, moneda, tema y carrito; el menú
+  lateral (Inicio, Categoría, Tú, Carrito) está oculto y se abre desde la izquierda. En la portada, antes de buscar en
+  las cajas, Astro señala a la izquierda y dice "Más opciones a la izquierda" mientras el botón parpadea (solo PC).
+  En celular, barra inferior con las mismas cuatro opciones.
+- **Catálogo:** esquinas totalmente rectas (solo la sección del catálogo); en PC tarjetas ~30 % más grandes (unos
+  250 px de ancho, 5 columnas a 1440 px). Plantilla para el socio en `data.js` con fotos reales, tonos y categorías
+  propias; guía en `CATALOGO.md`.
 - **Portada compacta y general:** título "Encuentra lo que buscas" (no encierra la tienda en un nicho) y, a la derecha,
-  una escena en 8 bits (`assets/js/escena.js`): Astro busca en tres cajas, en la tercera encuentra una lámpara que se
-  enciende y se despliega la promoción (`CONFIG.promo` en `data.js`: producto, etiqueta y oferta opcional; no se
-  inventan descuentos). Ya no hay tarjeta de redes ni intro 3D del isotipo; las redes están en el pie.
+  una escena en 8 bits (`assets/js/escena.js`): Astro busca en tres cajas y de la tercera sale el producto destacado
+  con su foto real (o su ilustración si aún no tiene fotos), en un recuadro blanco de borde negro; se despliega la
+  tarjeta de promoción con la imagen y el botón "Ver producto" (`CONFIG.promo` en `data.js`: producto, etiqueta y
+  oferta opcional; no se inventan descuentos). Ya no hay tarjeta de redes ni intro 3D del isotipo; las redes están en el pie.
 - **Mascota: Astro, una estrellita de 8 bits** (elegida por Santiago entre estrellita, cubito y gotita), en
   `assets/js/mascota.js`. Totalmente negra con ojos blancos; sus puntas son cabeza, brazos y piernas. No sale mientras
   se ve la escena de la portada. Al bajar flota a la derecha; al hacer scroll se vuelve estrella fugaz con estela de
@@ -53,6 +60,10 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-11-28 · Santiago · misma rama (2.ª tanda):** menú oculto en PC con botón de tres líneas y Astro avisando en la
+  portada; catálogo con esquinas rectas y tarjetas 30 % más grandes en PC; el producto destacado sale de la caja con
+  su imagen real y la tarjeta lleva "Ver producto"; `data.js` pasa a ser plantilla (fotos, tonos, producto sin
+  variantes) con guía `CATALOGO.md`. Astro solo saluda al llegar en la portada.
 - **2026-11-28 · Santiago · rama `claude/project-thread-vrsk0x` (pulido final):** revisión de inicio, ficha, carrito y
   cuenta en PC y 390×844, claro y noche. Móvil más compacto: Astro posada sobre la barra inferior, promoción encima de la
   escena, filtros en una fila, relacionados en carrusel, cuenta en dos columnas; carrito vacío más corto y con el globo

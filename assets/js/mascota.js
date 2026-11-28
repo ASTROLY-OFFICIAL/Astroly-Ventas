@@ -447,7 +447,7 @@ export function createMascot({root = document.body} = {}) {
     if (mode !== S.mode) {
       const from = S.mode; S.mode = mode; el.dataset.mode = mode;
       if (mode === 'hang' && S.pos) { S.hangY = clamp(S.pos.y, hangMin(), hangMax()); S.swingV += 2; }
-      if (mode === 'hang' && from === 'scene') { frost(22, {spread: 20}); if (!S.greeted) { S.greeted = true; setTimeout(() => react('greet', {text: greeting()}), 500); } }
+      if (mode === 'hang' && from === 'scene') { frost(22, {spread: 20}); if (!S.greeted && document.querySelector('[data-mascot-scene]')) { S.greeted = true; setTimeout(() => react('greet', {text: greeting()}), 500); } }
       if (mode === 'footer' && !S.saidFooter) { S.saidFooter = true; setTimeout(() => react('greet', {text: pick(PHRASES.footer)}), 450); }
       if (from === 'hang' && mode !== 'hang' && mode !== 'scene') hop(1);
     }

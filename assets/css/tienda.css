@@ -78,7 +78,7 @@ section{position:relative}
 :root{--lane:64px;--side:96px;--gutter:clamp(16px,3vw,40px);--pad-x:var(--gutter);--section:clamp(24px,3vw,40px)}
 h1{font-size:clamp(26px,2.6vw,36px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
 h2{font-size:clamp(19px,1.6vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
-.main{min-height:100vh;margin-left:var(--side);padding:24px calc(var(--gutter) + var(--lane)) var(--section) var(--gutter)}
+.main{min-height:100vh;margin-left:var(--side);padding:24px calc(var(--gutter) + var(--lane)) var(--section)}
 .site-footer{margin-left:var(--side)}
 
 .sidebar{position:fixed;z-index:60;inset:0 auto 0 0;display:flex;flex-direction:column;align-items:center;gap:18px;width:var(--side);padding:18px 10px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--c-bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
@@ -103,7 +103,7 @@ h2{font-size:clamp(19px,1.6vw,22px);font-weight:600;letter-spacing:-.02em;line-h
 .currency button{min-width:46px;height:28px;padding:0 8px;border:0;border-radius:var(--pill);background:transparent;color:var(--muted);font:500 11px/1 var(--mono);transition:background-color .2s var(--ease),color .2s}
 .currency button[aria-pressed="true"]{background:var(--ink);color:var(--c-bg)}
 .theme-btn .i-moon{display:none}:root[data-theme="dark"] .theme-btn .i-sun{display:none}:root[data-theme="dark"] .theme-btn .i-moon{display:block}
-.mobile-top{display:flex;align-items:center;gap:14px;padding:14px calc(var(--gutter) + var(--lane)) 0 var(--gutter)}
+.mobile-top{display:flex;align-items:center;gap:14px;padding:14px calc(var(--gutter) + var(--lane)) 0}
 .mobile-top .side-tools{flex-direction:row;margin:0 0 0 auto}
 .menu-btn{display:inline-flex;align-items:center;width:auto;gap:8px;padding:0 12px 0 9px;height:36px;font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
 .menu-btn svg{width:20px;height:20px}
@@ -120,8 +120,19 @@ h2{font-size:clamp(19px,1.6vw,22px);font-weight:600;letter-spacing:-.02em;line-h
   .sidebar>.side-tools{display:none}
   .menu-open .sidebar{transform:none;box-shadow:24px 0 48px -24px rgba(0,0,0,.45)}
   .menu-open .scrim{z-index:81;opacity:1;pointer-events:auto}
+  .menu-edge{position:fixed;z-index:83;inset:0 auto 0 0;width:14px}
+  .menu-open .menu-edge{pointer-events:none}
   .main{padding-top:14px}
 }
+
+/* ── Lienzos arcade (arcade.js) */
+.px-canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.runner{margin:-2px 0 -4px;color:var(--ink)}
+.summary .runner{margin:0}
+.sp-astro{margin-top:auto;padding-top:8px;color:var(--ink)}
+.sp-astro .px-canvas{max-width:300px;margin:0 auto}
+.side-brand.has-swap{min-height:30px}
+.brand-canvas{display:block}
 
 /* ── Panel de Categoría (buscador) */
 .search-panel{position:fixed;z-index:59;top:0;bottom:0;left:var(--side);display:flex;flex-direction:column;gap:14px;width:min(380px,100vw);padding:20px;border-right:1px solid var(--line);background:var(--c-bg);transform:translateX(-104%);transition:transform .4s var(--ease);overflow:auto}
@@ -273,7 +284,7 @@ img.art.photo{width:100%;height:100%;object-fit:contain}
 }
 
 /* ── Pie compacto */
-.site-footer{position:relative;padding:36px var(--gutter) 22px}
+.site-footer{position:relative;padding:36px calc(var(--gutter) + var(--lane)) 22px}
 .footer-slot{position:absolute;right:var(--gutter);top:0;width:96px;aspect-ratio:56/48;translate:0 -78%}
 .footer-top{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:24px}
 .footer-top .side-brand img{width:24px;height:22px}
@@ -428,7 +439,8 @@ legend{float:left;width:100%;margin-bottom:12px;font-size:15px;font-weight:600}
   .side-item[aria-current]::before{left:30%;right:30%;top:-1px;bottom:auto;width:auto;height:3px;border-radius:0 0 3px 3px}
   .badge-count{right:calc(50% - 24px);top:4px}
   .mobile-top{justify-content:space-between;padding:12px var(--gutter) 4px}
-  .menu-btn,.top-cart,.scene-say{display:none}
+  .menu-btn,.top-cart,.scene-say,.menu-edge{display:none}
+  .sp-astro .px-canvas{max-width:200px}
   .mobile-top .side-tools{flex-direction:row;margin:0}
   .mobile-top .currency button{min-width:40px}
   .main{margin-left:0;padding-top:8px;padding-bottom:var(--section)}

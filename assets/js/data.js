@@ -20,6 +20,12 @@ export const CONFIG = {
   // si hay una oferta real, ponla en "offer" (por ejemplo "10 % de descuento hasta el domingo").
   // Para cambiarlo pon aquí el id de otro producto; la tarjeta usa su primera foto y lleva a su ficha.
   promo: {id: 'lampara-halo', label: 'Hallazgo de la semana', offer: ''},
+  // Nombre de la esquina superior izquierda. Cada "every" milisegundos cambia, píxel a píxel, a la siguiente versión.
+  // Para cambiar el subnombre o su logo, edita la segunda línea; para dejar solo astroly, deja una sola versión.
+  brand: {every: 7000, versions: [
+    {name: 'astroly', logo: 'assets/img/isotipo.svg', invertOnDark: true},
+    {name: 'hallazgos', logo: 'assets/img/isotipo-contra.svg', invertOnDark: true}
+  ]},
   socials: [
     {key: 'instagram', name: 'Instagram', handle: '@astroly.ventas', url: '#'},
     {key: 'tiktok', name: 'TikTok', handle: '@astroly.ventas', url: '#'},

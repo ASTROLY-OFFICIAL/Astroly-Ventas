@@ -51,6 +51,17 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   relacionados en carrusel horizontal, formularios de cuenta en pares de campos, márgenes de 16 px. Astro es el único
   elemento flotante: en celular se posa sobre la barra inferior (sobre Carrito) y se eleva un poco con el jetpack al
   subir, para no tapar productos ni botones.
+- **Animaciones arcade continuas** (`assets/js/arcade.js` y `mascota.js`): mientras flota, Astro lleva siempre el
+  jetpack (llama corta en reposo, turbo con núcleo blanco y chispas al subir, paracaídas al bajar). Sobre el subtotal
+  del carrito (panel y página) corre y salta carritos de compras; al pagar se estrella con uno. Al abrir el buscador
+  saca un computador y busca (teclea más rápido cuando el cliente escribe, se confunde si no hay resultados). En la
+  portada se desvanece píxel a píxel después de encontrar el producto destacado.
+- **Nombre de la esquina:** alterna cada 7 s, con un cambio arcade bloque a bloque, entre "astroly" y el subnombre
+  provisional "hallazgos" con un isotipo contrario (círculo lleno con el triángulo calado: figura y fondo invertidos
+  del original, `assets/img/isotipo-contra.svg`). Se edita en `CONFIG.brand` de `data.js`. Subnombre y logo
+  definitivos los decide Santiago.
+- **Márgenes:** el mismo espacio a izquierda y derecha en PC (el carril de la mascota también a la izquierda).
+- **Menú en PC:** además del botón, se abre al llevar el cursor al borde izquierdo y se cierra al sacarlo del menú.
 
 ## Pendientes
 
@@ -60,6 +71,10 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-11-28 · Santiago · rama `claude/project-thread-vrsk0x` (3.ª tanda, tras integrar #6):** animaciones arcade
+  continuas (jetpack permanente con turbo, carrera de carritos con choque al pagar, Astro con computador en el
+  buscador, desvanecido en la portada), nombre de la esquina con cambio a subnombre y logo contrario, márgenes iguales
+  y menú que se abre desde el borde izquierdo. Pendiente: elegir subnombre y logo definitivos.
 - **2026-11-28 · Santiago · misma rama (2.ª tanda):** menú oculto en PC con botón de tres líneas y Astro avisando en la
   portada; catálogo con esquinas rectas y tarjetas 30 % más grandes en PC; el producto destacado sale de la caja con
   su imagen real y la tarjeta lleva "Ver producto"; `data.js` pasa a ser plantilla (fotos, tonos, producto sin

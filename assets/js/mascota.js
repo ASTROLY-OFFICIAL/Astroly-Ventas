@@ -273,6 +273,9 @@ export function createMascot({root = document.body} = {}) {
     const floating = S.mode === 'hang';
     const pose = floating && !reduce.matches && now - S.lastScrollT < 700 ? (S.scrollDir > 0 ? 'chute' : 'jet') : null;
     if (pose !== S.pose) { if (pose) frost(16, {spread: 16}); S.pose = pose; }
+    // El jetpack es parte de Astro mientras flota: en reposo mantiene una llama pequeña, al subir enciende el turbo
+    // y al bajar lo apaga para abrir el paracaídas.
+    const jet = floating && pose !== 'chute' ? (pose === 'jet' ? 'turbo' : 'idle') : null;
     let jy = 0;
     if (S.jumps > 0 && !floating) {
       const d = (now - S.jumpStart) / 340, k = d % 1;
@@ -311,22 +314,32 @@ export function createMascot({root = document.body} = {}) {
     }
     const cx = BODY.cx + ox, cy = BODY.cy + oy;
 
-    // Jetpack: dos tanques detrás del cuerpo y llamas que titilan.
-    if (pose === 'jet') {
+    // Jetpack: dos tanques detrás del cuerpo. Llama corta que titila en reposo; turbo largo, más ancho y con núcleo
+    // blanco al subir, con chispas que salen disparadas.
+    if (jet) {
+      const turbo = jet === 'turbo';
       [-1, 1].forEach(d => {
         const x0 = cx + d * 12 - (d < 0 ? 4 : 0);
         for (let y = cy - 1; y < cy + 10; y++) for (let x = x0; x < x0 + 5; x++) {
           const edge = x === x0 || x === x0 + 4 || y === cy - 1 || y === cy + 9;
           put(x, y, edge ? '#050505' : y === cy || x === x0 + 1 ? pal.metalHi : pal.metal);
         }
-        const L = 6 + Math.floor((t * 20 + (d > 0 ? 2 : 0)) % 4);
-        for (let k = 0; k < L; k++) for (let x = x0 + 1; x < x0 + 4; x++) {
-          const edge = x === x0 + 1 || x === x0 + 3;
-          if (edge && k > L - 3) continue;
-          put(x, cy + 10 + k, k < 2 && !edge ? pal.flame[0] : k < L - 2 ? pal.flame[1] : pal.flame[2]);
+        const flick = reduce.matches ? 0 : Math.floor((t * (turbo ? 24 : 12) + (d > 0 ? 2 : 0)) % 4);
+        const L = turbo ? 9 + flick : 2 + (flick >> 1);
+        const xa = turbo ? x0 : x0 + 1, xb = turbo ? x0 + 4 : x0 + 3;
+        for (let k = 0; k < L; k++) for (let x = xa; x <= xb; x++) {
+          const edge = x === xa || x === xb;
+          if (edge && k > L - (turbo ? 4 : 2)) continue;
+          if (turbo && edge && k > 1 && (k + x + flick) % 3 === 0) continue;  // borde dentado del turbo
+          const core = turbo ? k < 3 && !edge ? '#ffffff' : k < 5 && !edge ? pal.flame[0] : k < L - 3 ? pal.flame[1] : pal.flame[2]
+            : k < 1 && !edge ? pal.flame[0] : pal.flame[1];
+          put(x, cy + 10 + k, core);
         }
       });
-      if (Math.random() < .7) frost(1, {x: cx + pick([-10, 10]), y: cy + 19, vx: rand(-.15, .15), vy: rand(.4, .8), spread: 2, life: .7});
+      if (turbo && !reduce.matches) {
+        if (Math.random() < .9) frost(2, {x: cx + pick([-10, 10]), y: cy + 22, vx: rand(-.25, .25), vy: rand(.8, 1.4), spread: 2, life: .6});
+        if (Math.random() < .25) emitFx('star', 1, {x: cx + pick([-12, 9]), y: cy + 20, vx: rand(-.3, .3), vy: rand(.6, 1), life: .5});
+      } else if (!reduce.matches && Math.random() < .08) frost(1, {x: cx + pick([-10, 10]), y: cy + 13, vx: rand(-.1, .1), vy: rand(.2, .4), spread: 1, life: .5});
     }
 
     const ak = S.assembled;

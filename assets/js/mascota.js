@@ -412,9 +412,15 @@ export function createMascot({root = document.body} = {}) {
     activity();
   }, {passive: true});
   const narrow = matchMedia('(max-width: 899px)');
-  const hangSize = () => narrow.matches ? 56 : 74;
-  const hangMin = () => narrow.matches ? 60 : 70;
-  const hangMax = () => innerHeight * (narrow.matches ? .56 : .6);
+  const hangSize = () => narrow.matches ? 50 : 74;
+  // En celular Astro se posa sobre la barra inferior (a la derecha) para no tapar productos ni botones;
+  // al subir enciende el jetpack y se eleva un poco, al bajar vuelve a posarse.
+  const perch = () => {
+    const bar = document.querySelector('.sidebar')?.getBoundingClientRect();
+    return (bar ? bar.top : innerHeight) - (BODY.cy + BODY.R) * hangSize() / W + 3;
+  };
+  const hangMin = () => narrow.matches ? perch() - 28 : 70;
+  const hangMax = () => narrow.matches ? perch() : innerHeight * .6;
 
   function visible(slot) {
     if (!slot) return null;
@@ -432,6 +438,7 @@ export function createMascot({root = document.body} = {}) {
     if (mode === 'hang' || mode === 'scene') {
       const w = hangSize();
       if (S.hangY == null) S.hangY = clamp((S.pos?.y ?? innerHeight * .3), hangMin(), hangMax());
+      else if (narrow.matches) { S.hangY = clamp(S.hangY, hangMin(), hangMax()); if (performance.now() - S.lastScrollT > 500) S.hangY += (hangMax() - S.hangY) * .06; }
       target = {x: innerWidth - w - (narrow.matches ? 0 : 6), y: S.hangY, w};
     } else {
       const r = mode === 'hero' ? heroR : foot;

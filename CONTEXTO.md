@@ -39,8 +39,11 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   se ve la escena de la portada. Al bajar flota a la derecha; al hacer scroll se vuelve estrella fugaz con estela de
   escarcha: con paracaídas si bajas y con jetpack si subes. Se sienta sobre el pie y en el carrito vacío. Reacciona a
   lo que hace el cliente, sigue el cursor con la mirada, a los 14 s sin actividad une estrellas y a los 30 s se duerme.
-- Móvil según las reglas compactas de Astroly: portada en una pantalla, cuadrícula de 2 columnas, chips con scroll
-  horizontal, un solo elemento flotante, márgenes de 16 px.
+- Móvil según las reglas compactas de Astroly: portada en una pantalla (la promoción se despliega encima de la escena,
+  sin hueco reservado), cuadrícula de 2 columnas, filtros en una sola fila deslizable (categoría | precio | tono),
+  relacionados en carrusel horizontal, formularios de cuenta en pares de campos, márgenes de 16 px. Astro es el único
+  elemento flotante: en celular se posa sobre la barra inferior (sobre Carrito) y se eleva un poco con el jetpack al
+  subir, para no tapar productos ni botones.
 
 ## Pendientes
 
@@ -50,6 +53,10 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-11-28 · Santiago · rama `claude/project-thread-vrsk0x` (pulido final):** revisión de inicio, ficha, carrito y
+  cuenta en PC y 390×844, claro y noche. Móvil más compacto: Astro posada sobre la barra inferior, promoción encima de la
+  escena, filtros en una fila, relacionados en carrusel, cuenta en dos columnas; carrito vacío más corto y con el globo
+  junto a Astro; se corrigió un desborde de 2 px en la cuenta. Pendiente: pasarlo al tema de Shopify.
 - **2026-11-28 · Santiago · rama `diseno-v2` (2.ª tanda):** catálogo más denso tipo marketplace y esquinas menos
   curvas; Astro pasa a negra con ojos blancos, sin hilo: escarcha, paracaídas al bajar y jetpack al subir; portada
   compacta con título general y escena 8 bits de las cajas con la promoción. Se retiraron `hero3d.js` y three.js.

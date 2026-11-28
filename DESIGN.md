@@ -26,7 +26,8 @@ Monocromo, del kit de Astroly.
 - Densidad de tienda grande: cuadrícula de 6 columnas (5 y 4 en pantallas medianas, 2 en celular) con 8–10 px de
   separación; tarjeta con imagen cuadrada, categoría pequeña, nombre en dos líneas, precio en Geist Mono 15 px y
   botón Agregar de 32 px. Novedades en fila de 7.
-- La barra del catálogo (título, búsqueda, orden y filtros) queda fija arriba al bajar. Al acercarse al final de la
+- La barra del catálogo (título, búsqueda, orden y filtros) queda fija arriba al bajar. En celular los tres grupos de
+  filtros van en una sola fila deslizable para que la barra fija ocupe poco. Al acercarse al final de la
   cuadrícula se cargan más productos solos.
 
 ## Tipografía y movimiento
@@ -40,8 +41,8 @@ Monocromo, del kit de Astroly.
 Tarjeta de vidrio compacta: a la izquierda "Encuentra lo que buscas", texto corto y botones; a la derecha la escena en
 8 bits (`escena.js`, lienzo de 200×80 sin suavizado): cajas de cartón en grises con contorno negro, Astro busca en
 ellas y en la tercera aparece una lámpara con rayos cálidos. Entonces se despliega la promoción: tarjeta blanca con
-borde negro de 2 px, sombra dura de 4 px y apertura en pasos (estilo 8 bits). En celular la promoción va debajo de
-la escena. Tocar la escena la repite.
+borde negro de 2 px, sombra dura de 4 px y apertura en pasos (estilo 8 bits). En celular la promoción se despliega
+encima de la escena (sobre las dos primeras cajas), sin reservar espacio. Tocar la escena la repite.
 
 ## Mascota: Astro
 
@@ -51,3 +52,6 @@ píxeles (con espacio arriba para el paracaídas y abajo para las llamas) escala
 paracaídas de gajos blanco y gris al bajar, jetpack gris con llamas amarillas y naranjas al subir, y estela de
 escarcha (chispas blancas y celestes) en ambos casos. Efectos en glifos de píxel (corazones, notas, estrellas,
 monedas, z, ?, !) en negro sobre fondo claro y en blanco sobre fondo oscuro.
+
+En celular Astro no flota sobre el catálogo: se posa sobre la barra inferior, a la derecha, y al subir se eleva unos
+píxeles con el jetpack antes de volver a posarse. Sus globos salen hacia la izquierda y duran unos segundos.

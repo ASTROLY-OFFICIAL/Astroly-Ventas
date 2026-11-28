@@ -1,5 +1,5 @@
 // Ficha de producto: vistas, tono, cantidad y un botón de añadir con respuesta visible.
-import {shell, $, $$, ICON, card, bindCards, reduce, store, artSVG, TONE_NAMES, collectionName, flyToCart} from './ui.js';
+import {shell, $, $$, ICON, card, bindCards, reduce, store, artSVG, pic, TONES, TONE_NAMES, collectionName, flyToCart, hasTones, photosOf} from './ui.js';
 import {PRODUCTS, byId} from './data.js';
 
 const mascot = shell();
@@ -17,28 +17,36 @@ $('.pdp-short').textContent = p.short;
 $('[data-desc]').textContent = `${p.short} Este texto es de ejemplo: aquí va la descripción completa del producto.`;
 $('.giant-tag').textContent = `${collectionName(p.col)} · ${p.name}`;
 
-// Vistas: frente, detalle y de noche.
+// Vistas: con fotos reales, una miniatura por foto; sin fotos, la ilustración de frente, en detalle y de noche.
 const VIEWS = ['Frente', 'Detalle', 'De noche'];
 const stage = $('.pdp-stage'), artBox = $('.pdp-art'), thumbs = $('.pdp-thumbs');
+const photos = () => photosOf(p, tone);
 function drawArt(swap = true) {
-  artBox.innerHTML = artSVG(p.art, tone);
+  const ph = photos();
+  stage.classList.toggle('has-photo', ph.length > 0);
+  if (view >= (ph.length || VIEWS.length)) view = 0;
+  artBox.innerHTML = ph.length ? pic(p, tone, view) : artSVG(p.art, tone);
   if (swap) { artBox.classList.remove('is-swap'); void artBox.offsetWidth; artBox.classList.add('is-swap'); }
-  thumbs.innerHTML = VIEWS.map((v, i) => `<button type="button" aria-pressed="${i === view}" aria-label="${v}" class="v-${i}">${artSVG(p.art, tone)}</button>`).join('');
+  thumbs.innerHTML = ph.length
+    ? (ph.length > 1 ? ph.map((_, i) => `<button type="button" aria-pressed="${i === view}" aria-label="Foto ${i + 1}">${pic(p, tone, i)}</button>`).join('') : '')
+    : VIEWS.map((v, i) => `<button type="button" aria-pressed="${i === view}" aria-label="${v}" class="v-${i}">${artSVG(p.art, tone)}</button>`).join('');
 }
 function setView(i) {
-  view = i; stage.dataset.view = i;
+  view = i; stage.dataset.view = photos().length ? 'foto' : i;
+  if (photos().length) artBox.innerHTML = pic(p, tone, i);
   $$('button', thumbs).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
 }
 thumbs.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const i = $$('button', thumbs).indexOf(b); if (i === view) return;
-  setView(i); if (i === 1) mascot.react('zoom'); else if (i === 2) mascot.react('night'); else mascot.react('more');
+  setView(i); if (photos().length) mascot.react('more'); else if (i === 1) mascot.react('zoom'); else if (i === 2) mascot.react('night'); else mascot.react('more');
 });
 
 // Girar la pieza con el cursor (o el dedo, en horizontal).
 if (!reduce.matches) {
   stage.addEventListener('pointermove', e => {
     const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    if (photos().length) return;
     artBox.style.transform = `${view === 1 ? 'scale(1.55) ' : ''}rotateY(${(x * 22).toFixed(1)}deg) rotateX(${(-y * 14).toFixed(1)}deg)`;
   });
   stage.addEventListener('pointerleave', () => { artBox.style.transform = ''; });
@@ -46,8 +54,8 @@ if (!reduce.matches) {
 
 // Tonos
 const tones = $('.opt-tones');
-const swatch = {m: '#f3f3f3', s: '#2e3136', c: '#c8cbd1', p: '#ece6da'};
-tones.innerHTML = p.tones.map(t => `<button type="button" data-tone="${t}" aria-pressed="${t === tone}"><i style="background:${swatch[t]}"></i>${TONE_NAMES[t]}</button>`).join('');
+tones.innerHTML = p.tones.map(t => `<button type="button" data-tone="${t}" aria-pressed="${t === tone}"><i style="background:${TONES[t]?.color}"></i>${TONE_NAMES[t]}</button>`).join('');
+$('.opt').hidden = !hasTones(p);
 $('[data-tone-name]').textContent = TONE_NAMES[tone];
 tones.addEventListener('click', e => {
   const b = e.target.closest('[data-tone]'); if (!b || b.dataset.tone === tone) return;
@@ -69,7 +77,7 @@ const add = $('.add-btn');
 add.addEventListener('click', () => {
   if (add.classList.contains('is-busy')) return;
   add.classList.add('is-busy');
-  flyToCart(artBox, artSVG(p.art, tone)).then(() => {
+  flyToCart(artBox, pic(p, tone)).then(() => {
     store.add(p.id, tone, qty);
     add.classList.remove('is-busy'); add.classList.add('is-done');
     setTimeout(() => add.classList.remove('is-done'), 1800);

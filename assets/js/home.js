@@ -1,26 +1,34 @@
 // Inicio: portada compacta con la escena de Astro, novedades y catálogo con filtros (carga más al llegar al final).
-import {shell, $, $$, ICON, card, bindCards, reduce, store, COLLECTIONS, CONFIG, TONE_NAMES, norm, flyToCart, artSVG} from './ui.js';
+import {shell, $, $$, ICON, card, bindCards, reduce, store, COLLECTIONS, CONFIG, TONES, TONE_NAMES, norm, flyToCart, pic} from './ui.js';
 import {PRODUCTS} from './data.js';
 
 const mascot = shell();
 
 $('.search-icon').innerHTML = ICON.search;
 
-// ── Portada: Astro busca entre cajas, encuentra el producto de la promoción y esta se despliega.
-const P = CONFIG.promo, pp = PRODUCTS.find(p => p.id === P.id), promo = $('[data-promo]');
+// ── Portada: Astro busca entre cajas y de la tercera sale el producto destacado (CONFIG.promo.id en data.js) con su
+// foto real; entonces se despliega la tarjeta con botón a su ficha. En PC, antes de buscar, Astro señala el menú.
+const P = CONFIG.promo, pp = PRODUCTS.find(p => p.id === P.id), promo = $('[data-promo]'), item = $('[data-scene-item]'), sayEl = $('[data-scene-say]');
 if (pp) {
+  const href = `producto.html?id=${pp.id}`;
   $('[data-promo-label]').textContent = P.label;
   $('[data-promo-name]').textContent = pp.name;
   $('[data-promo-price]').innerHTML = store.priceTag(pp.price);
-  $('[data-promo-link]').href = `producto.html?id=${pp.id}`;
+  $$('[data-promo-link]').forEach(a => { a.href = href; });
+  $('[data-promo-pic]').innerHTML = pic(pp);
+  item.href = href; item.innerHTML = pic(pp);
   const offer = $('[data-promo-offer]'); offer.textContent = P.offer; offer.hidden = !P.offer;
-  $('[data-promo-add]').addEventListener('click', () => flyToCart($('[data-promo-name]'), artSVG(pp.art, pp.tones[0])).then(() => store.add(pp.id, pp.tones[0], 1)));
+  $('[data-promo-add]').addEventListener('click', () => flyToCart($('[data-promo-pic]'), pic(pp)).then(() => store.add(pp.id, pp.tones[0], 1)));
 }
+const wide = matchMedia('(min-width: 900px)').matches;
 import('./escena.js').then(({mountScene}) => mountScene($('.hero-scene'), {
+  drawItem: !pp, intro: wide ? 2.8 : 0,
+  onIntro: on => { sayEl.classList.toggle('is-on', on); document.body.classList.toggle('hint-menu', on); },
+  onLift: () => { if (pp) item.classList.add('is-up'); },
   onFound: () => { if (pp) { promo.classList.remove('is-open'); void promo.offsetWidth; promo.classList.add('is-open'); } },
-  onReset: () => promo.classList.remove('is-open')
-})).catch(() => promo.classList.add('is-open'));
-if (!pp) promo.remove();
+  onReset: () => { promo.classList.remove('is-open'); item.classList.remove('is-up'); }
+})).catch(() => { promo.classList.add('is-open'); item.classList.add('is-up'); });
+if (!pp) { promo.remove(); item.remove(); }
 
 // ── Novedades
 const track = $('.row-track');
@@ -40,12 +48,12 @@ const PRICES = [{key: 'all', name: 'Cualquier precio'}, {key: 'lo', name: 'Hasta
 const chips = {
   col: [{key: 'todo', name: 'Todo'}, ...COLLECTIONS.filter(c => !c.soon)],
   price: PRICES,
-  tone: [{key: 'all', name: 'Todos los tonos'}, ...Object.keys(TONE_NAMES).map(k => ({key: k, name: TONE_NAMES[k]}))]
+  tone: [{key: 'all', name: 'Todos los tonos'}, ...Object.keys(TONES).filter(k => k !== 'u' && PRODUCTS.some(p => p.tones.includes(k))).map(k => ({key: k, name: TONE_NAMES[k]}))]
 };
 function drawChips() {
   $$('[data-filter]').forEach(box => {
     const f = box.dataset.filter;
-    box.innerHTML = chips[f].map(c => `<button type="button" class="chip" data-key="${c.key}" aria-pressed="${STATE[f] === c.key}">${f === 'tone' && c.key !== 'all' ? `<i class="tone tone-${c.key}"></i>` : ''}${c.name}</button>`).join('');
+    box.innerHTML = chips[f].map(c => `<button type="button" class="chip" data-key="${c.key}" aria-pressed="${STATE[f] === c.key}">${f === 'tone' && c.key !== 'all' ? `<i class="tone" style="background:${TONES[c.key].color}"></i>` : ''}${c.name}</button>`).join('');
   });
 }
 $('.filters').addEventListener('click', e => {

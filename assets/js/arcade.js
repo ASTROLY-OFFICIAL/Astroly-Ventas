@@ -1,6 +1,6 @@
 // Animaciones arcade de 8 bits que acompañan a Astro fuera de su sprite principal:
 //  · runner(): en el carrito, Astro corre sobre el subtotal y salta carritos de compras; al pagar se estrella.
-//  · laptop(): en el buscador, Astro saca un computador y busca (teclea más rápido cuando el cliente escribe).
+//  · laptop(): en el buscador, Astro saca un portátil y escribe, sin mostrar la pantalla (más rápido si el cliente escribe).
 //  · brandSwap(): el nombre de la esquina se desarma píxel a píxel y aparece el subnombre (CONFIG.brand en data.js).
 // Todo se dibuja en lienzos de baja resolución escalados sin suavizado, como escena.js.
 import {paintStar, paintFace, PAL} from './mascota.js';
@@ -31,7 +31,7 @@ function loop(draw, active) {
   };
   return {wake() { if (!raf) raf = requestAnimationFrame(tick); }};
 }
-const GLYPH = {star: ['010', '111', '010'], ask: ['111', '001', '011', '000', '010']};
+const GLYPH = {star: ['010', '111', '010'], ask: ['111', '001', '011', '000', '010'], bang: ['1', '1', '1', '0', '1']};
 const glyph = (put, g, x, y, col) => GLYPH[g].forEach((row, ry) => [...row].forEach((v, rx) => v === '1' && put(x + rx, y + ry, col)));
 
 // ── Runner del carrito ─────────────────────────────────────────────────────────────────────────────────────
@@ -102,70 +102,69 @@ export function runner(host) {
   };
 }
 
-// ── Computador del buscador ───────────────────────────────────────────────────────────────────────────────
+// ── Portátil del buscador ─────────────────────────────────────────────────────────────────────────────────
+// Astro saca un portátil y escribe. Se ve la tapa por detrás (con el isotipo calado), nunca la pantalla: la luz de la
+// pantalla le ilumina la cara, los brazos teclean sobre el borde y de vez en cuando se detiene a pensar.
+const LOGO = ['00111100', '01111110', '10000001', '11000011', '11100111', '01111110', '00111100'];  // círculo con triángulo calado
 export function laptop(host) {
-  const W = 160, H = 74, FLOOR = 68;
-  const {c, ctx, put, rect} = pixelCanvas(W, H, 'laptop-canvas', 'Astro busca en su computador');
+  const W = 104, H = 62, FLOOR = 58, CX = 52;
+  const {c, ctx, put, rect} = pixelCanvas(W, H, 'laptop-canvas', 'Astro escribe en su portátil');
   host.append(c);
-  let opened = 0, typing = 0, lastKey = 0, state = 'search', stateUntil = 0, chars = 0, rows = 0, rowT = 0;
+  let opened = 0, lastKey = 0, state = 'type', stateUntil = 0, nextPause = 0, sparks = [];
   function draw(now) {
     const t = now / 1000, dk = dark(c), pal = dk ? PAL.dark : PAL.light;
     const ink = getComputedStyle(c).color;
     ctx.clearRect(0, 0, W, H);
-    for (let x = 6; x < W - 6; x += 2) put(x, FLOOR + 1, 'rgba(127,127,127,.6)');
-    // Entrada: el computador aparece desde la mano de Astro y la tapa se abre en pasos.
-    const k = reduce.matches ? 1 : clamp((now - opened) / 900, 0, 1);
-    const pop = clamp(k / .45, 0, 1), lid = clamp((k - .45) / .55, 0, 1);
-    if (now > stateUntil) state = 'search';
-    const fast = now - lastKey < 600;
-    // Astro, a la izquierda, mirando la pantalla y tecleando
+    for (let x = 14; x < W - 14; x += 2) put(x, FLOOR + 1, 'rgba(127,127,127,.6)');
+    // Entrada: el portátil sube y la tapa se abre en pasos.
+    const k = reduce.matches ? 1 : clamp((now - opened) / 800, 0, 1);
+    const rise = Math.round((1 - clamp(k / .4, 0, 1)) * 10), lidK = clamp((k - .4) / .6, 0, 1);
+    const fast = now - lastKey < 700;
+    // Pausas para pensar (mira hacia arriba y aparecen puntos suspensivos), salvo cuando el cliente escribe.
+    if (state === 'type' && !fast && !reduce.matches && now > nextPause && k === 1) { state = 'think'; stateUntil = now + 1400; }
+    if (state !== 'type' && now > stateUntil) { state = 'type'; nextPause = now + rand(3500, 6500); }
+    const typing = state === 'type' && k === 1;
+    // Astro detrás del portátil
     const tip = [0, 1, 2, 3, 4].map(() => [0, 0]);
-    const ty = reduce.matches ? 0 : Math.round(Math.sin(t * (fast ? 30 : 12)));
-    tip[1][0] += 4; tip[1][1] += 3 + ty; tip[4][0] += 6; tip[4][1] += 2 - ty;
-    const cx = 34, cy = FLOOR - 13 - (Math.floor(t * 2) % 2 && !reduce.matches ? 1 : 0);
-    paintStar(put, {cx, cy, R: 13, r: 7.3, tip, pal});
-    paintFace(put, {cx: cx + 1, cy, pal, mood: state === 'none' ? 'confused' : state === 'found' ? 'happy' : 'read', lx: 2, ly: 1, small: true, blinking: Math.floor(t * 10) % 41 === 0});
-    if (state === 'none') glyph(put, 'ask', cx + 9, cy - 22, ink);
-    // Computador: base (teclado) y pantalla
-    const bx = 62, bw = 74, s = pop;
-    const baseW = Math.round(bw * s), x0 = bx + Math.round((bw - baseW) / 2);
-    if (s > 0) {
-      for (let x = x0; x < x0 + baseW; x++) { put(x, FLOOR, '#1a1b1e'); put(x, FLOOR - 1, '#5a5e66'); put(x, FLOOR - 2, '#8a8f98'); }
-      if (s === 1) for (let x = x0 + 6; x < x0 + baseW - 6; x += 3) put(x, FLOOR - 2, (Math.floor(t * (fast ? 24 : 9)) + x) % 7 === 0 ? '#fff' : '#5a5e66');  // teclas que se presionan
+    const tap = reduce.matches || !typing ? 0 : Math.floor(t * (fast ? 22 : 9)) % 2;
+    tip[1][0] -= 2; tip[1][1] += 4; tip[4][0] += 2; tip[4][1] += 4;
+    if (state === 'think') { tip[4][0] += 1; tip[4][1] -= 2; }
+    const bob = reduce.matches ? 0 : Math.round(Math.sin(t * (typing ? 3 : 1.5)) * .6);
+    const cy = FLOOR - 22 + bob;
+    paintStar(put, {cx: CX, cy, R: 14, r: 7.8, tip, pal});
+    const mood = state === 'none' ? 'confused' : state === 'found' ? 'happy' : 'idle';
+    paintFace(put, {cx: CX, cy: cy - 2, pal, mood, lx: state === 'think' ? 1 : 0, ly: state === 'think' ? -2 : 2, small: true, blinking: Math.floor(t * 10) % 37 === 0});
+    // Luz de la pantalla sobre la cara: un brillo frío que titila apenas con lo que se escribe.
+    if (lidK === 1) {
+      const glow = typing ? (Math.floor(t * 6) % 3 ? .14 : .24) : .1, top = FLOOR - 16;
+      for (let y = top - 4; y < top; y++) for (let x = CX - 9; x <= CX + 9; x++) if ((x + y) % 2 === 0 && Math.abs(x - CX) < 4 + (y - top + 6) * 1.2) put(x, y, `rgba(190,215,255,${glow})`);
     }
-    if (lid > 0) {
-      const sh = Math.round(46 * lid), top = FLOOR - 3 - sh, sx0 = bx + 4, sx1 = bx + bw - 5;
-      rect(sx0, top, sx1, FLOOR - 3, '#1a1b1e');
-      if (lid === 1) {
-        const scr = dk ? '#dfe6ee' : '#eef2f6';
-        rect(sx0 + 2, top + 2, sx1 - 2, FLOOR - 6, scr);
-        // barra de búsqueda con lupa y texto que se escribe
-        rect(sx0 + 5, top + 5, sx1 - 5, top + 11, '#ffffff'); for (let x = sx0 + 5; x <= sx1 - 5; x++) { put(x, top + 5, '#9aa0a8'); put(x, top + 11, '#9aa0a8'); }
-        put(sx0 + 8, top + 7, '#3a3d44'); put(sx0 + 9, top + 7, '#3a3d44'); put(sx0 + 7, top + 8, '#3a3d44'); put(sx0 + 10, top + 8, '#3a3d44'); put(sx0 + 8, top + 9, '#3a3d44'); put(sx0 + 9, top + 9, '#3a3d44'); put(sx0 + 11, top + 10, '#3a3d44');
-        chars = reduce.matches ? 8 : (chars + (fast ? .5 : .12)) % 26;
-        const n = Math.floor(chars);
-        for (let i = 0; i < n; i++) if (i % 5 !== 4) { put(sx0 + 14 + i * 2, top + 8, '#141519'); put(sx0 + 14 + i * 2, top + 9, '#141519'); }
-        if (Math.floor(t * 3) % 2) { put(sx0 + 15 + n * 2, top + 7, '#141519'); put(sx0 + 15 + n * 2, top + 8, '#141519'); put(sx0 + 15 + n * 2, top + 9, '#141519'); }
-        // resultados que aparecen uno a uno, con una franja que los recorre
-        if (now - rowT > (fast ? 220 : 520)) { rowT = now; rows = (rows + 1) % 6; }
-        const shown = state === 'none' ? 0 : reduce.matches ? 4 : Math.min(4, rows);
-        for (let i = 0; i < shown; i++) {
-          const ry = top + 15 + i * 6;
-          rect(sx0 + 5, ry, sx0 + 9, ry + 3, i === 0 && state === 'found' ? '#ffc24a' : '#c8cbd1');
-          rect(sx0 + 12, ry + 1, sx1 - 8 - (i * 7) % 20, ry + 1, '#5a5e66');
-          rect(sx0 + 12, ry + 3, sx0 + 30, ry + 3, '#9aa0a8');
-        }
-        if (state === 'none') { glyph(put, 'ask', Math.round((sx0 + sx1) / 2) - 1, top + 20, '#5a5e66'); }
-        else if (shown) { const sy = top + 14 + (Math.floor(t * 8) % (shown * 6)); for (let x = sx0 + 3; x <= sx1 - 3; x++) if (x % 2) put(x, sy, 'rgba(255,194,74,.55)'); }
-      }
-    }
+    // Portátil: tapa vista por detrás con el isotipo calado, bisagra y base
+    const lidH = Math.max(2, Math.round(13 * lidK)), lx0 = CX - 16, lx1 = CX + 16, ly1 = FLOOR - 3 + rise, ly0 = ly1 - lidH;
+    rect(lx0, ly0, lx1, ly1, dk ? '#3a3d44' : '#2e3136');
+    for (let x = lx0; x <= lx1; x++) { put(x, ly0, dk ? '#8a8f98' : '#5a5e66'); put(x, ly1, '#141519'); }
+    for (let y = ly0; y <= ly1; y++) { put(lx0, y, '#141519'); put(lx1, y, '#141519'); }
+    if (lidH > 9) LOGO.forEach((row, ry) => [...row].forEach((v, rx) => v === '1' && put(CX - 4 + rx, ly0 + Math.round(lidH / 2) - 3 + ry, dk ? '#c9ccd2' : '#8a8f98')));
+    rect(lx0 - 4, ly1 + 1, lx1 + 4, ly1 + 2, dk ? '#8a8f98' : '#5a5e66');
+    for (let x = lx0 - 4; x <= lx1 + 4; x++) put(x, ly1 + 3, '#141519');
+    // Manos sobre el borde de la tapa, tecleando por turnos
+    if (lidK === 1 && state !== 'think') [[-7, tap], [6, 1 - tap]].forEach(([dx, up]) => { const hy = ly0 - 1 - (typing ? up : 0); put(CX + dx, hy, pal.body); put(CX + dx + 1, hy, pal.body); if (pal.out) { put(CX + dx - 1, hy, pal.out); put(CX + dx + 2, hy, pal.out); put(CX + dx, hy - 1, pal.out); put(CX + dx + 1, hy - 1, pal.out); } });
+    // Teclazos: chispitas que saltan sobre el borde de la tapa
+    if (typing && !reduce.matches && Math.random() < (fast ? .5 : .12)) sparks.push({x: CX + rand(-12, 12), y: ly0 - 1, vy: -rand(.3, .7), life: rand(.25, .45), age: 0});
+    sparks = sparks.filter(p => (p.age += 1 / 60) < p.life);
+    sparks.forEach(p => { p.y += p.vy; put(p.x, p.y, ink); });
+    // Pensando: puntos suspensivos; sin resultados: ?; con resultados: !
+    const gx = CX + 15, gy = cy - 20;
+    if (state === 'think') for (let i = 0; i < 3; i++) if (Math.floor(t * 4) % 4 > i) put(gx + i * 2, gy + 4, ink);
+    if (state === 'none') glyph(put, 'ask', gx, gy, ink);
+    if (state === 'found') glyph(put, 'bang', gx + 1, gy, ink);
   }
   const active = () => c.isConnected && document.body.classList.contains('search-open') && !document.hidden;
   const L = loop(draw, active);
   return {
-    open() { opened = performance.now(); state = 'search'; rows = 0; chars = 0; if (reduce.matches) draw(opened); L.wake(); },
-    key() { lastKey = performance.now(); },
-    result(n) { state = n ? 'found' : 'none'; stateUntil = performance.now() + 1800; }
+    open() { opened = performance.now(); state = 'type'; nextPause = opened + 4000; if (reduce.matches) draw(opened); L.wake(); },
+    key() { lastKey = performance.now(); if (state === 'think') state = 'type'; },
+    result(n) { state = n ? 'found' : 'none'; stateUntil = performance.now() + 1600; }
   };
 }
 

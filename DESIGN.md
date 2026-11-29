@@ -70,7 +70,7 @@ izquierda" y el botón parpadea en pasos.
 
 Todo en píxeles sin suavizado, con los colores de Astro: jetpack siempre puesto mientras flota (llama de 2–3 px en
 reposo; turbo de 9–13 px, más ancho, núcleo blanco y chispas al subir); carrera sobre el subtotal del carrito con
-carritos de 13 × 10 px que Astro salta (al pagar se estrella, queda mareada y se reinicia); computador en el buscador
-con barra de búsqueda que se escribe y resultados que aparecen; desvanecido por píxeles en la portada. La marca de la
+carritos de 13 × 10 px que Astro salta (al pagar se estrella, queda mareada y se reinicia); portátil en el buscador
+visto por detrás (nunca la pantalla): manos que teclean sobre la tapa, luz fría en la cara y pausas para pensar; desvanecido por píxeles en la portada. La marca de la
 esquina cambia bloque a bloque (2 px) entre sus versiones (`CONFIG.brand`). Con `prefers-reduced-motion` todo queda
 quieto en su último estado.

@@ -12,7 +12,8 @@ export const hasDelivery = () => L.entrega.min > 0 && L.entrega.max >= L.entrega
 export const delivery = () => (hasDelivery() ? `${L.entrega.min} a ${L.entrega.max} días hábiles` : pend('Plazo de entrega'));
 export const warranty = () => (L.garantiaMeses % 12 ? `${L.garantiaMeses} meses` : `${L.garantiaMeses / 12} año${L.garantiaMeses > 12 ? 's' : ''}`);
 export const seller = () => `${val('razonSocial', 'Razón social')} · NIT ${val('nit', 'NIT')}`;
-export const sellerFull = () => `${seller()} · ${val('direccion', 'Dirección')}, ${esc(L.ciudad)} · ${val('correo', 'Correo')} · ${val('telefono', 'Teléfono')}`;
+// Pie: sin dirección (Santiago la quiere solo en politicas.html, en "Quiénes somos" y "Responsable").
+export const sellerFull = () => `${seller()} · ${esc(L.ciudad)} · ${val('correo', 'Correo')} · ${val('telefono', 'Teléfono')}`;
 
 // Número de radicado de una queja o reclamo: AST-AAAAMMDD-HHMM-XXXX (fecha y hora quedan en el número).
 export function radicado(d = new Date()) {

@@ -78,7 +78,7 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Pendientes
 
-- **Datos legales del vendedor** en `CONFIG.legal` de `data.js` (faltan razón social, NIT, dirección de notificación,
+- **Datos legales del vendedor** en `CONFIG.legal` de `data.js` (faltan razón social, NIT,
   horario y fecha de vigencia). Mientras estén vacíos, la web los marca "por
   confirmar": no abrir la tienda real así. Revisar los textos de `legal.js` con un abogado.
 - Usuarios reales de redes sociales (hoy `@astroly.ventas` es provisional).
@@ -87,6 +87,9 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-11-29 · Santiago · misma rama (3.ª tanda):** se venderá como persona natural (un socio titular; el otro por
+  contrato de cuentas en participación). La dirección de notificación va solo en `politicas.html`, no en el pie.
+  Pendiente: matrícula mercantil y RUT del titular para cargar nombre y NIT.
 - **2026-11-29 · Santiago · misma rama (2.ª tanda):** contacto de atención (correo y celular de la marca), plazo de
   entrega 10–25 días hábiles según estimados de AliExpress a Colombia y garantía en el mínimo legal (1 año). Las
   devoluciones llegan a una dirección en Colombia que se indica por correo; Astroly luego reclama a AliExpress.

@@ -32,7 +32,7 @@ export const CONFIG = {
   legal: {
     razonSocial: '',          // nombre de la persona natural o de la SAS que vende
     nit: '',
-    direccion: '',            // dirección física para notificaciones
+    direccion: 'Carrera 81H # 54C-49 Sur', // dirección de notificación judicial: solo se muestra en politicas.html
     ciudad: 'Bogotá D.C.',
     correo: 'astrolyofficial@gmail.com', // correo de atención y de datos personales
     telefono: '350 271 7707',  // teléfono o WhatsApp de atención

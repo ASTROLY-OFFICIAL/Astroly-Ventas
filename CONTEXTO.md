@@ -83,6 +83,10 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-11-29 · Santiago · misma rama (2.ª tanda):** punto 4 del plan (atención y devoluciones). Guía de atención
+  en un documento de Claude Docs ("Astroly · Guía de atención y devoluciones"): atienden Santiago y el socio por
+  turnos, por correo y WhatsApp, lunes a sábado de 9 a. m. a 6 p. m.; flujo de pedido, radicados, incidencias y
+  plantillas. El formulario de Contacto del tema pide ahora motivo y número de pedido.
 - **2026-11-29 · Santiago · rama `claude/project-thread-g4km4o`:** el diseño del PR 12 pasa a tema de Shopify
   (`shopify/`). Los mismos módulos JS leen los datos de un bloque JSON que arma Liquid (`snippets/astroly-datos.liquid`);
   se cargan con un import map (`astroly/*.js`) porque las rutas relativas no funcionan desde el CDN de Shopify, y las

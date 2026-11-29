@@ -25,7 +25,7 @@ mode();
 let typingT = 0, greeted = !!saved.nombre;
 form.addEventListener('input', e => {
   clearTimeout(typingT); typingT = setTimeout(() => mascot.react('typing'), 80);
-  e.target.closest('.field')?.classList.remove('is-bad');
+  (e.target.closest('.field') || e.target.closest('.check'))?.classList.remove('is-bad');
 });
 form.nombre.addEventListener('change', () => {
   const n = form.nombre.value.trim().split(' ')[0];
@@ -40,6 +40,11 @@ form.addEventListener('submit', e => {
   e.preventDefault();
   let first = null, msg = '';
   $$('[required]', form).forEach(f => {
+    if (f.type === 'checkbox') {   // Autorización de datos (Ley 1581): obligatoria, nunca marcada de antemano.
+      f.closest('.check').classList.toggle('is-bad', !f.checked);
+      if (!f.checked && !first) { first = f; msg = 'Necesitamos tu autorización para guardar tus datos.'; }
+      return;
+    }
     const v = f.value.trim(), rule = RULES[f.name], ok = v && (!rule || rule(v) === true);
     f.closest('.field').classList.toggle('is-bad', !ok);
     if (!ok && !first) { first = f; msg = !v ? 'Falta llenar un dato.' : rule(v); }
@@ -47,6 +52,9 @@ form.addEventListener('submit', e => {
   if (first) { first.focus(); status.textContent = msg; mascot.react('invalid', {text: msg}); return; }
   if (submit.classList.contains('is-busy')) return;
   const data = Object.fromEntries([...form.elements].filter(f => f.name).map(f => [f.name, f.type === 'checkbox' ? f.checked : f.value.trim()]));
+  // Prueba de la autorización (fecha en que se aceptó). En Shopify la guarda el registro del cliente.
+  data.autorizaFecha = (hasAccount && saved.autorizaFecha) || new Date().toISOString();
+  data.novedadesFecha = data.novedades ? (saved.novedades && saved.novedadesFecha) || new Date().toISOString() : '';
   const created = !hasAccount;
   // Respuesta inmediata: el botón muestra que está guardando (en Shopify, mientras responde el servidor).
   submit.classList.add('is-busy'); submit.textContent = created ? 'Creando tu cuenta…' : 'Guardando…'; status.textContent = '';

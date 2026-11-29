@@ -66,6 +66,11 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   el destacado, catálogo completo y buscador; en celular hace ese papel el panel Categoría), tarjeta de producto,
   panel lateral del carrito, barra fija de compra en la ficha (aparece al pasar el botón de añadir) y migas de pan
   en ficha (Inicio / Catálogo / categoría / producto), carrito y cuenta.
+- **Legal (Ley 1480, Ley 2439 de 2024, Ley 1581):** textos y datos en `assets/js/legal.js` y `CONFIG.legal`. Páginas
+  `politicas.html` (términos, envíos, retracto, garantías, datos) y `quejas.html` (radicado AST-fecha-hora y
+  seguimiento). El pie lleva datos del vendedor, políticas y enlace a la SIC; la ficha muestra plazo, impuestos
+  incluidos, retracto de 5 días hábiles y garantía (mínimo 1 año); la cuenta exige autorización de datos sin marcar
+  y la publicidad va en casilla aparte. Precios siempre con impuestos incluidos. Guía interna en `C:\ASTROLY\TIENDA\legal\`.
 - **Cuenta:** no se pide documento de identidad (Santiago: datos muy personales). Al crearla aparece una tarjeta de
   confirmación ("¡Tu cuenta quedó creada!") con "Seguir comprando" e "Ir a pagar" si hay productos; las siguientes
   veces dice "Tus datos quedaron actualizados". El botón cambia entre "Crear mi cuenta" y "Guardar cambios" y hay
@@ -73,12 +78,20 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Pendientes
 
+- **Datos legales del vendedor** en `CONFIG.legal` de `data.js` (razón social, NIT, dirección, correo, teléfono, horario,
+  dirección de devoluciones, plazo real de entrega y fecha de vigencia). Mientras estén vacíos, la web los marca "por
+  confirmar": no abrir la tienda real así. Revisar los textos de `legal.js` con un abogado.
 - Usuarios reales de redes sociales (hoy `@astroly.ventas` es provisional).
 - Productos, fotos, precios y textos reales (los carga el socio).
 - Conversión a tema de Shopify, Markets (COP/USD) y checkout.
 
 ## Registro de sesiones
 
+- **2026-11-29 · Santiago · rama `claude/project-thread-xcjugv`:** pendientes legales tras investigar la norma
+  colombiana: páginas de políticas y de quejas con radicado, pie con datos del vendedor y SIC, autorización de datos en
+  la cuenta, plazo/retracto/garantía en la ficha y "impuestos incluidos" en carrito. Se corrigió "No compartimos tus
+  datos" (falso: se comparten con pasarela, transportadora y proveedor). Pendiente: llenar `CONFIG.legal` y revisión
+  de un abogado.
 - **2026-11-28 · Santiago · misma rama (6.ª tanda):** a quienes probaron la web el fondo gris les pareció soso. Se
   propusieron tres paletas (blanco hueso; blanco hueso + lima; azul cielo + cobalto) y se dejó lista en la rama la
   recomendada, blanco hueso con acento lima. Santiago eligió la B (PR #11) y pidió más lima: botones al pasar el

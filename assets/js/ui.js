@@ -5,6 +5,7 @@ import {CONFIG, COLLECTIONS, PRODUCTS, TONES, TONE_NAMES, byId, collectionName, 
 import * as store from './store.js';
 import {artSVG} from './art.js';
 import {createMascot} from './mascota.js';
+import {sellerFull, SIC} from './legal.js';
 import {runner, laptop, brandSwap} from './arcade.js';
 
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -222,7 +223,10 @@ function footer() {
       <div class="footer-col"><span class="label">Tienda</span><a href="index.html#catalogo">Catálogo</a><a href="cuenta.html">Mi cuenta</a><a href="carrito.html">Carrito</a></div>
       <div class="footer-col"><span class="label">Redes</span>${CONFIG.socials.map(s => `<a href="${s.url}">${s.name}</a>`).join('')}</div>
       <div class="footer-col"><span class="label">Compra</span><span>Pago en línea</span><span>COP o USD</span><span>Envíos en Colombia</span></div>
+      <div class="footer-col"><span class="label">Ayuda</span><a href="politicas.html#envios">Envíos</a><a href="politicas.html#retracto">Retracto y devoluciones</a><a href="politicas.html#garantias">Garantías</a><a href="quejas.html">Quejas y reclamos</a></div>
     </div>
+    <div class="footer-legal"><span>${sellerFull()}</span>
+      <span><a href="politicas.html#terminos">Términos y condiciones</a> · <a href="politicas.html#privacidad">Política de datos</a> · <a href="${SIC}" rel="noopener">Superintendencia de Industria y Comercio</a></span></div>
     <div class="footer-bottom"><span>© ${new Date().getFullYear()} astroly</span><span>Productos y precios de ejemplo</span></div>`;
   document.body.append(f);
 }
@@ -235,7 +239,7 @@ function drawer() {
   el.className = 'drawer'; el.setAttribute('aria-label', 'Carrito'); el.setAttribute('aria-hidden', 'true'); el.inert = true;
   el.innerHTML = `<div class="drawer-head"><h2>Carrito <span class="mono" data-cart-count></span></h2><button type="button" class="icon-btn" data-close aria-label="Cerrar carrito">${ICON.close}</button></div>
     <div class="drawer-lines"></div>
-    <div class="drawer-foot"><div class="runner" data-runner></div><div class="row"><span>Subtotal</span><strong data-cart-total></strong></div><p class="hint">Envío e impuestos se calculan al pagar.</p>
+    <div class="drawer-foot"><div class="runner" data-runner></div><div class="row"><span>Subtotal</span><strong data-cart-total></strong></div><p class="hint">Precios con impuestos incluidos. El envío y el plazo de entrega se muestran antes de pagar.</p>
     <button type="button" class="button" data-checkout>Pagar ahora</button><a class="button ghost" href="carrito.html">Ver carrito</a></div>`;
   const scrim = document.createElement('div'); scrim.className = 'scrim';
   document.body.append(scrim, el);

@@ -26,6 +26,23 @@ export const CONFIG = {
     {name: 'astroly', logo: 'assets/img/isotipo.svg', invertOnDark: true},
     {name: 'loot', logo: 'assets/img/isotipo-contra.svg', invertOnDark: true}
   ]},
+  // Datos legales del vendedor (Ley 1480 de 2011 y Ley 2439 de 2024). Se muestran en el pie, en las políticas
+  // (politicas.html) y en la ficha. Lo que quede vacío aparece marcado "por confirmar": no publiques la tienda real
+  // hasta llenarlo. Guía completa (interna) en legal/guia-legal-astroly.md de la carpeta del PC.
+  legal: {
+    razonSocial: '',          // nombre de la persona natural o de la SAS que vende
+    nit: '',
+    direccion: '',            // dirección física para notificaciones
+    ciudad: 'Bogotá D.C.',
+    correo: '',               // correo de atención y de datos personales
+    telefono: '',             // teléfono o WhatsApp de atención
+    horario: '',              // por ejemplo 'lunes a viernes de 8:00 a. m. a 6:00 p. m.'
+    direccionDevoluciones: '', // dónde se reciben retractos y garantías en Colombia (nunca en China)
+    entrega: {min: 0, max: 0}, // plazo real en días hábiles desde la confirmación del pago (0 = por confirmar)
+    guia: 3,                   // días hábiles máximos para enviar el número de rastreo
+    garantiaMeses: 12,         // mínimo legal sin término anunciado: 1 año
+    vigencia: ''               // fecha desde la que rigen las políticas, por ejemplo '2026-12-01'
+  },
   socials: [
     {key: 'instagram', name: 'Instagram', handle: '@astroly.ventas', url: '#'},
     {key: 'tiktok', name: 'TikTok', handle: '@astroly.ventas', url: '#'},

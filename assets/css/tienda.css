@@ -11,11 +11,12 @@
 
 /* ── Tokens */
 :root{
-  --c-bg:#979797;--c-ink:#0a0a0a;--c-muted:#262626;--c-soft:#8a8a8a;--c-line:rgba(0,0,0,.2);
+  --c-bg:#F3F1EC;--c-ink:#0a0a0a;--c-muted:#57534c;--c-soft:#e5e1d9;--c-line:rgba(20,18,14,.13);
+  --acc:#D9FF3F;--acc-ink:#0a0a0a;
   --b-bg:#000;--b-ink:#f2f2f2;--b-muted:#8c8c8c;--b-line:rgba(255,255,255,.14);--b-soft:#1a1a1a;
-  --glass:linear-gradient(150deg,rgba(255,255,255,.32),rgba(255,255,255,.12) 55%,rgba(255,255,255,.2));
-  --glass-edge:rgba(255,255,255,.4);
-  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 24px 48px -28px rgba(0,0,0,.35);
+  --glass:linear-gradient(160deg,#fff,#fbfaf7);
+  --glass-edge:rgba(20,18,14,.09);
+  --glass-shadow:0 1px 2px rgba(20,18,14,.04),0 18px 40px -30px rgba(20,18,14,.35);
   --sans:"Urbanist","Segoe UI Variable",system-ui,sans-serif;
   --mono:"Geist Mono","Cascadia Mono",Consolas,ui-monospace,monospace;
   --radius:8px;--radius-sm:6px;--pill:8px;--card-r:8px;
@@ -659,3 +660,11 @@ legend{float:left;width:100%;margin-bottom:12px;font-size:15px;font-weight:600}
   .ok-copy h2{font-size:16px}.ok-copy p{font-size:12.5px}
   .ok-actions{grid-column:1/-1}.ok-actions .button{flex:1;min-height:40px;padding:0 12px;font-size:13px}
 }
+
+/* ── Acento lima (solo tema claro): etiquetas, contador del carrito, filtro activo, selección y brillo de la portada */
+:root:not([data-theme="dark"]) :is(.badge,.badge-count){background:var(--acc);color:var(--acc-ink);box-shadow:0 0 0 1px var(--acc-ink)}
+:root:not([data-theme="dark"]) .hero{background:radial-gradient(120% 140% at 100% 0%,var(--acc) 0 22%,transparent 60%),var(--glass)}
+:root:not([data-theme="dark"]) .chip[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--acc)}
+:root:not([data-theme="dark"]) .promo{box-shadow:4px 4px 0 var(--acc),4px 4px 0 1px #0a0a0a}
+:root:not([data-theme="dark"]) ::selection{background:var(--acc);color:var(--acc-ink)}
+:root:not([data-theme="dark"]) .ok-mark{background:var(--acc);color:var(--acc-ink);box-shadow:0 0 0 1px var(--acc-ink)}

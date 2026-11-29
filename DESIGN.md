@@ -5,17 +5,18 @@ Lo que renderiza hoy `assets/css/tienda.css` (sistema de la v2). Si cambias una 
 
 ## Color
 
-Monocromo, del kit de Astroly.
+Blanco y negro del kit de Astroly sobre un blanco hueso, con un único acento lima (solo en el tema claro).
 
 | Token | Claro | Noche | Uso |
 | --- | --- | --- | --- |
-| `--c-bg` | `#979797` gris | `#050505` negro | Lienzo de la página |
+| `--c-bg` | `#F3F1EC` blanco hueso | `#050505` negro | Lienzo de la página |
 | `--c-ink` | `#0a0a0a` | `#f2f2f2` | Texto, botones principales, contador |
-| `--c-muted` / `--c-soft` | `#262626` / `#8a8a8a` | `#8c8c8c` / `#161616` | Texto secundario y rellenos |
+| `--c-muted` / `--c-soft` | `#57534c` / `#e5e1d9` | `#8c8c8c` / `#161616` | Texto secundario y rellenos |
+| `--acc` | `#D9FF3F` lima | (sin acento) | Etiquetas Nuevo/Destacado, contador del carrito, filtro activo, check de cuenta, selección y brillo de la portada. Nunca en botones ni texto |
 | `--b-bg` / `--b-ink` | `#000` / `#f2f2f2` | `#ececec` / `#0a0a0a` | Bandas invertidas (`.band`), como el pie |
 
-- Tarjetas de producto blancas sobre el lienzo; vidrio (`--glass`, `--glass-edge`, `--glass-shadow`) en la portada,
-  la tarjeta de redes y los paneles.
+- Tarjetas y paneles blancos con borde fino y sombra suave sobre el lienzo (`--glass`, `--glass-edge`, `--glass-shadow`).
+- Antes el lienzo era gris `#979797`; quienes probaron la web lo sintieron apagado, por eso pasó a blanco hueso.
 - Tema "noche" con `data-theme="dark"` (se guarda en `localStorage astroly-theme`).
 - Los tonos de producto (Blanco, Grafito, Perla, Hueso) y las ilustraciones de `art.js` representan el producto, no
   la interfaz.

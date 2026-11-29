@@ -81,7 +81,9 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 - **2026-11-28 · Santiago · misma rama (6.ª tanda):** a quienes probaron la web el fondo gris les pareció soso. Se
   propusieron tres paletas (blanco hueso; blanco hueso + lima; azul cielo + cobalto) y se dejó lista en la rama la
-  recomendada, blanco hueso con acento lima, a la espera de que Santiago elija. El modo noche no cambia.
+  recomendada, blanco hueso con acento lima. Santiago eligió la B (PR #11) y pidió más lima: botones al pasar el
+  cursor, corazones de favoritos, botones "Agregado", enlaces, mega menú, avisos y la creación y confirmación de la
+  cuenta (barra rayada lima mientras se crea, franja y check lima al terminar).
 - **2026-11-28 · Santiago · misma rama (5.ª tanda, tras integrar #8):** se quita el documento de identidad de la
   cuenta; mega menú en PC, barra fija de compra en la ficha y migas de pan completas; confirmación de cuenta creada
   o actualizada, cierre de sesión y aviso "agregado al carrito" con acceso al carrito. Corrección tras integrar #9: la barra

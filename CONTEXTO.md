@@ -54,12 +54,12 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 - **Animaciones arcade continuas** (`assets/js/arcade.js` y `mascota.js`): mientras flota, Astro lleva siempre el
   jetpack (llama corta en reposo, turbo con núcleo blanco y chispas al subir, paracaídas al bajar). Sobre el subtotal
   del carrito (panel y página) corre y salta carritos de compras; al pagar se estrella con uno. Al abrir el buscador
-  saca un computador y busca (teclea más rápido cuando el cliente escribe, se confunde si no hay resultados). En la
+  saca un portátil y escribe sin mostrar la pantalla (tapa vista por detrás con el isotipo contrario, luz de la
+  pantalla en la cara, pausas para pensar; más rápido si el cliente escribe, ? si no hay resultados). En la
   portada se desvanece píxel a píxel después de encontrar el producto destacado.
 - **Nombre de la esquina:** alterna cada 7 s, con un cambio arcade bloque a bloque, entre "astroly" y el subnombre
-  provisional "hallazgos" con un isotipo contrario (círculo lleno con el triángulo calado: figura y fondo invertidos
-  del original, `assets/img/isotipo-contra.svg`). Se edita en `CONFIG.brand` de `data.js`. Subnombre y logo
-  definitivos los decide Santiago.
+  "loot" con el isotipo contrario (círculo lleno con el triángulo calado: figura y fondo invertidos del original,
+  `assets/img/isotipo-contra.svg`). Ambos aprobados por Santiago. Se edita en `CONFIG.brand` de `data.js`.
 - **Márgenes:** el mismo espacio a izquierda y derecha en PC (el carril de la mascota también a la izquierda).
 - **Menú en PC:** además del botón, se abre al llevar el cursor al borde izquierdo y se cierra al sacarlo del menú.
 
@@ -75,6 +75,9 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   continuas (jetpack permanente con turbo, carrera de carritos con choque al pagar, Astro con computador en el
   buscador, desvanecido en la portada), nombre de la esquina con cambio a subnombre y logo contrario, márgenes iguales
   y menú que se abre desde el borde izquierdo. Pendiente: elegir subnombre y logo definitivos.
+- **2026-11-28 · Santiago · misma rama (4.ª tanda):** el logo contrario queda aprobado; el subnombre sigue por
+  decidir (Santiago pide algo directo a las ventas, pegajoso, puede ser en inglés). El portátil del buscador ya no
+  muestra la pantalla. Santiago elige "loot" como subnombre definitivo y se integra el PR #8.
 - **2026-11-28 · Santiago · misma rama (2.ª tanda):** menú oculto en PC con botón de tres líneas y Astro avisando en la
   portada; catálogo con esquinas rectas y tarjetas 30 % más grandes en PC; el producto destacado sale de la caja con
   su imagen real y la tarjeta lleva "Ver producto"; `data.js` pasa a ser plantilla (fotos, tonos, producto sin

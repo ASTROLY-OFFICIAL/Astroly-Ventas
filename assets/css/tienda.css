@@ -130,7 +130,7 @@ h2{font-size:clamp(19px,1.6vw,22px);font-weight:600;letter-spacing:-.02em;line-h
 .runner{margin:-2px 0 -4px;color:var(--ink)}
 .summary .runner{margin:0}
 .sp-astro{margin-top:auto;padding-top:8px;color:var(--ink)}
-.sp-astro .px-canvas{max-width:300px;margin:0 auto}
+.sp-astro .px-canvas{max-width:230px;margin:0 auto}
 .side-brand.has-swap{min-height:30px}
 .brand-canvas{display:block}
 
@@ -440,7 +440,7 @@ legend{float:left;width:100%;margin-bottom:12px;font-size:15px;font-weight:600}
   .badge-count{right:calc(50% - 24px);top:4px}
   .mobile-top{justify-content:space-between;padding:12px var(--gutter) 4px}
   .menu-btn,.top-cart,.scene-say,.menu-edge{display:none}
-  .sp-astro .px-canvas{max-width:200px}
+  .sp-astro .px-canvas{max-width:170px}
   .mobile-top .side-tools{flex-direction:row;margin:0}
   .mobile-top .currency button{min-width:40px}
   .main{margin-left:0;padding-top:8px;padding-bottom:var(--section)}

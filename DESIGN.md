@@ -12,7 +12,7 @@ Blanco y negro del kit de Astroly sobre un blanco hueso, con un único acento li
 | `--c-bg` | `#F3F1EC` blanco hueso | `#050505` negro | Lienzo de la página |
 | `--c-ink` | `#0a0a0a` | `#f2f2f2` | Texto, botones principales, contador |
 | `--c-muted` / `--c-soft` | `#57534c` / `#e5e1d9` | `#8c8c8c` / `#161616` | Texto secundario y rellenos |
-| `--acc` | `#D9FF3F` lima | (sin acento) | Etiquetas Nuevo/Destacado, contador del carrito, filtro activo, check de cuenta, selección y brillo de la portada. Nunca en botones ni texto |
+| `--acc` | `#D9FF3F` lima | `#D9FF3F` (solo interacciones) | Etiquetas Nuevo/Destacado, contador del carrito, filtro activo, selección y brillo de la portada (solo claro). En ambos temas: botones al pasar el cursor, favoritos marcados, botones "Agregado", subrayado de enlaces, mega menú abierto, avisos, halo de los campos y confirmación de cuenta. Siempre con texto negro encima |
 | `--b-bg` / `--b-ink` | `#000` / `#f2f2f2` | `#ececec` / `#0a0a0a` | Bandas invertidas (`.band`), como el pie |
 
 - Tarjetas y paneles blancos con borde fino y sombra suave sobre el lienzo (`--glass`, `--glass-edge`, `--glass-shadow`).

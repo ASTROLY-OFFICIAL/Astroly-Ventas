@@ -62,7 +62,7 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   `assets/img/isotipo-contra.svg`). Ambos aprobados por Santiago. Se edita en `CONFIG.brand` de `data.js`.
 - **Márgenes:** el mismo espacio a izquierda y derecha en PC (el carril de la mascota también a la izquierda).
 - **Menú en PC:** además del botón, se abre al llevar el cursor al borde izquierdo y se cierra al sacarlo del menú.
-- **Componentes de tienda:** mega menú "Categorías" en la barra superior de PC (todas las categorías con productos,
+- **Componentes de tienda:** mega menú "Categorías" en la barra superior de PC (no en la página de cuenta) (todas las categorías con productos,
   el destacado, catálogo completo y buscador; en celular hace ese papel el panel Categoría), tarjeta de producto,
   panel lateral del carrito, barra fija de compra en la ficha (aparece al pasar el botón de añadir) y migas de pan
   en ficha (Inicio / Catálogo / categoría / producto), carrito y cuenta.
@@ -81,7 +81,9 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 - **2026-11-28 · Santiago · misma rama (5.ª tanda, tras integrar #8):** se quita el documento de identidad de la
   cuenta; mega menú en PC, barra fija de compra en la ficha y migas de pan completas; confirmación de cuenta creada
-  o actualizada, cierre de sesión y aviso "agregado al carrito" con acceso al carrito.
+  o actualizada, cierre de sesión y aviso "agregado al carrito" con acceso al carrito. Corrección tras integrar #9: la barra
+  superior de PC quedaba encima del buscador (subía de capa para el mega menú); ahora solo sube con el mega menú
+  abierto. El mega menú no aparece en la página de cuenta.
 - **2026-11-28 · Santiago · rama `claude/project-thread-vrsk0x` (3.ª tanda, tras integrar #6):** animaciones arcade
   continuas (jetpack permanente con turbo, carrera de carritos con choque al pagar, Astro con computador en el
   buscador, desvanecido en la portada), nombre de la esquina con cambio a subnombre y logo contrario, márgenes iguales

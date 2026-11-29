@@ -576,7 +576,9 @@ legend{float:left;width:100%;margin-bottom:12px;font-size:15px;font-weight:600}
 /* ── Mega menú (PC): "Categorías" en la barra superior */
 .mega-wrap{display:none}
 @media (min-width:900px){
-  .mobile-top{position:relative;z-index:70}
+  /* La barra va por debajo del velo (57), la mascota (58) y el buscador (59); solo sube con el mega menú abierto. */
+  .mobile-top{position:relative;z-index:56}
+  .mega-open .mobile-top{z-index:70}
   .mega-wrap{display:block}
   .mega-btn{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 8px 0 12px;border:1px solid transparent;border-radius:var(--pill);background:none;color:var(--ink);font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;transition:border-color .2s}
   .mega-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}

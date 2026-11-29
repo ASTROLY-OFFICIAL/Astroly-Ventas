@@ -120,6 +120,7 @@ export function toggleMenu(force) {
 // y accesos al catálogo completo y al buscador. Se abre al pasar el cursor o al hacer clic. En celular cumple ese
 // papel el panel de Categoría de la barra inferior. En Shopify: sección header con menú de colecciones.
 function megaMenu() {
+  if (page() === 'account') return '';   // En la cuenta no va el mega menú (pedido de Santiago).
   const cols = COLLECTIONS.filter(c => !c.soon).map(c => {
     const ps = PRODUCTS.filter(p => p.col === c.key);
     return `<div class="mega-col">

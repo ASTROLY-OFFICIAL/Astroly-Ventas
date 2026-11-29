@@ -24,7 +24,7 @@ export const CONFIG = {
   // Para cambiar el subnombre o su logo, edita la segunda línea; para dejar solo astroly, deja una sola versión.
   brand: {every: 7000, versions: [
     {name: 'astroly', logo: 'assets/img/isotipo.svg', invertOnDark: true},
-    {name: 'hallazgos', logo: 'assets/img/isotipo-contra.svg', invertOnDark: true}
+    {name: 'loot', logo: 'assets/img/isotipo-contra.svg', invertOnDark: true}
   ]},
   socials: [
     {key: 'instagram', name: 'Instagram', handle: '@astroly.ventas', url: '#'},

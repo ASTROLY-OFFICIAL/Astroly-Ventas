@@ -30,6 +30,7 @@ export const ICON = {
   heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>',
   menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  chevron: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
   right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
@@ -77,10 +78,12 @@ function sidebar() {
   top.className = 'mobile-top';
   top.innerHTML = `<button type="button" class="icon-btn menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">${ICON.menu}<span>Menú</span></button>
     <a class="side-brand" href="index.html" aria-label="astroly, inicio"><img src="assets/img/isotipo.svg" alt=""><span>astroly</span></a>
+    ${megaMenu()}
     <div class="side-tools">${$('.side-tools', nav).innerHTML}
       <a class="icon-btn top-cart nav-cart" href="carrito.html" aria-label="Carrito">${ICON.bag}<b class="badge-count mono" data-cart-count>0</b></a></div>`;
   nav.after(top);
   $('.menu-btn', top).addEventListener('click', () => toggleMenu());
+  bindMega($('.mega-wrap', top));
   // El nombre de la esquina alterna entre astroly y su subnombre con un cambio arcade (CONFIG.brand en data.js).
   brandSwap($('.side-brand', top), CONFIG.brand || {});
   // PC: el menú también se abre al llevar el cursor al borde izquierdo y se cierra al sacarlo del menú.
@@ -110,7 +113,56 @@ export function toggleMenu(force) {
   document.body.classList.toggle('menu-open', open);
   if (!open) delete $('.sidebar')?.dataset.hover;
   $$('.menu-btn').forEach(b => { b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); });
-  if (open) { toggleSearch(false); closeDrawer(); }
+  if (open) { toggleSearch(false); closeDrawer(); closeMega(); }
+}
+
+// ── Mega menú (PC): "Categorías" en la barra superior despliega todas las categorías con sus productos, el destacado
+// y accesos al catálogo completo y al buscador. Se abre al pasar el cursor o al hacer clic. En celular cumple ese
+// papel el panel de Categoría de la barra inferior. En Shopify: sección header con menú de colecciones.
+function megaMenu() {
+  const cols = COLLECTIONS.filter(c => !c.soon).map(c => {
+    const ps = PRODUCTS.filter(p => p.col === c.key);
+    return `<div class="mega-col">
+      <a class="mega-cat" href="index.html?cat=${c.key}#catalogo" data-cat="${c.key}"><span>${c.name}</span><span class="mono">${ps.length}</span></a>
+      <p>${c.line}</p>
+      <ul>${ps.slice(0, 3).map(p => `<li><a href="producto.html?id=${p.id}">${esc(p.name)}</a></li>`).join('')}</ul>
+      <a class="mega-all" href="index.html?cat=${c.key}#catalogo" data-cat="${c.key}">Ver todo ${ICON.arrow}</a></div>`;
+  }).join('');
+  const pp = PRODUCTS.find(p => p.id === CONFIG.promo?.id), soon = COLLECTIONS.find(c => c.soon);
+  const feat = pp ? `<a class="mega-feat" href="producto.html?id=${pp.id}"><span class="mega-feat-pic">${pic(pp)}</span>
+      <span class="label">${esc(CONFIG.promo.label || 'Destacado')}</span><strong>${esc(pp.name)}</strong>${store.priceTag(pp.price)}<span class="text-link">Ver producto ${ICON.arrow}</span></a>` : '';
+  return `<div class="mega-wrap">
+    <button type="button" class="mega-btn" aria-expanded="false" aria-controls="mega">Categorías ${ICON.chevron}</button>
+    <div class="mega" id="mega" role="region" aria-label="Categorías">
+      <div class="mega-cols">${cols}</div>${feat}
+      <div class="mega-foot"><a class="text-link" href="index.html#catalogo" data-cat="todo">Ver todo el catálogo · ${PRODUCTS.length} productos ${ICON.arrow}</a>
+        ${soon ? `<span class="hint">${esc(soon.name)}: ${esc(soon.line.toLowerCase())}</span>` : ''}
+        <button type="button" class="link-btn" data-mega-search>${ICON.search}Buscar un producto</button></div>
+    </div></div>`;
+}
+let closeMega = () => {};
+function bindMega(wrap) {
+  if (!wrap) return;
+  const btn = $('.mega-btn', wrap), panel = $('.mega', wrap);
+  let t = 0;
+  const set = open => {
+    clearTimeout(t);
+    if (open === document.body.classList.contains('mega-open')) return;
+    document.body.classList.toggle('mega-open', open); btn.setAttribute('aria-expanded', open); panel.inert = !open;
+    if (open) { toggleMenu(false); toggleSearch(false); closeDrawer(); }
+  };
+  closeMega = () => set(false);
+  panel.inert = true;
+  btn.addEventListener('click', () => set(!document.body.classList.contains('mega-open')));
+  wrap.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(() => set(true), 140); } });
+  wrap.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(() => set(false), 260); } });
+  wrap.addEventListener('focusout', e => { if (!wrap.contains(e.relatedTarget)) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('mega-open')) { set(false); btn.focus(); } });
+  panel.addEventListener('click', e => {
+    if (e.target.closest('[data-mega-search]')) { set(false); return toggleSearch(true); }
+    const c = e.target.closest('[data-cat]');
+    if (c && page() === 'home') { e.preventDefault(); set(false); document.dispatchEvent(new CustomEvent('astroly:filter', {detail: {cat: c.dataset.cat}})); }
+  });
 }
 export function pulseCart() { $$('.nav-cart').forEach(b => { b.classList.remove('is-pulse'); void b.offsetWidth; b.classList.add('is-pulse'); }); }
 
@@ -153,7 +205,7 @@ export function toggleSearch(force) {
   const el = $('.search-panel'), open = force ?? !document.body.classList.contains('search-open');
   document.body.classList.toggle('search-open', open); el.inert = !open; el.setAttribute('aria-hidden', !open);
   $$('[data-open-search]').forEach(b => b.setAttribute('aria-expanded', open));
-  if (open) { closeDrawer(); toggleMenu(false); searchPC?.open(); setTimeout(() => $('input', el).focus(), 60); getMascot()?.react('search'); }
+  if (open) { closeDrawer(); toggleMenu(false); closeMega(); searchPC?.open(); setTimeout(() => $('input', el).focus(), 60); getMascot()?.react('search'); }
 }
 let searchPC = null;
 const norm = s => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -197,7 +249,7 @@ const runners = [];
 export function mountRunners(root = document) { $$('[data-runner]', root).forEach(h => { if (!h.dataset.on) { h.dataset.on = 1; runners.push(runner(h)); } }); }
 const wakeRunners = () => runners.forEach(r => r.wake());
 export function openDrawer() {
-  toggleSearch(false); toggleMenu(false); renderDrawer(); document.body.classList.add('drawer-open'); wakeRunners();
+  toggleSearch(false); toggleMenu(false); closeMega(); renderDrawer(); document.body.classList.add('drawer-open'); wakeRunners();
   const d = $('.drawer'); d.inert = false; d.setAttribute('aria-hidden', 'false'); $('[data-close]', d).focus();
 }
 export function closeDrawer() {
@@ -232,9 +284,14 @@ export function checkout() {
   mascot?.react('checkout'); runners.forEach(r => r.crash());
   toast('Aquí se abre el pago seguro de Shopify.'); // En Shopify: location.href = '/checkout'
 }
-export function toast(text) {
+// Aviso breve abajo. Con action ({label, run}) lleva un botón (por ejemplo "Ver carrito").
+export function toast(text, action) {
   let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
-  t.textContent = text; t.classList.add('is-on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('is-on'), 2600);
+  t.innerHTML = `<span>${esc(text)}</span>${action ? `<button type="button" class="toast-act">${esc(action.label)}</button>` : ''}`;
+  if (action) $('.toast-act', t).addEventListener('click', () => { t.classList.remove('is-on'); action.run(); });
+  t.classList.add('is-on'); clearTimeout(t._h);
+  const hide = () => { t._h = setTimeout(() => t.classList.remove('is-on'), action ? 4200 : 2600); };
+  t.onpointerenter = () => clearTimeout(t._h); t.onpointerleave = hide; hide();
 }
 function syncCart() {
   $$('[data-cart-count]').forEach(e => { e.textContent = store.count(); });
@@ -243,6 +300,8 @@ function syncCart() {
   if (document.body.classList.contains('drawer-open')) renderDrawer();
 }
 store.on('cart', syncCart);
+// Confirmación al agregar, con acceso directo al carrito (salvo en la página del carrito).
+store.on('cart', d => { if (d.type === 'add' && d.product && page() !== 'cart') toast(`${d.product.name} se agregó al carrito`, {label: 'Ver carrito', run: openDrawer}); });
 store.on('currency', syncCart);
 
 // ── Volar al carrito (hacia el ícono de Carrito de la barra)

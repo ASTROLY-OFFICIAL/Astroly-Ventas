@@ -10,10 +10,16 @@
 </head>
 <body data-page="account">
 <main class="main page-inner">
+  <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span>/</span><span aria-current="page">Tu cuenta</span></nav>
   <div class="account-head">
     <h1>Tu cuenta</h1>
-    <p class="hint" data-greeting>Completa tus datos una vez y los usamos para tus pedidos.</p>
+    <p class="hint" data-greeting>Crea tu cuenta una vez y la usamos para agilizar tus pedidos.</p>
   </div>
+  <section class="account-ok glass" data-account-ok role="status" tabindex="-1" hidden>
+    <span class="ok-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <div class="ok-copy"><h2 data-ok-title>¡Tu cuenta quedó creada!</h2><p data-ok-text></p></div>
+    <div class="ok-actions"><a class="button" href="index.html#catalogo">Seguir comprando</a><a class="button ghost" href="carrito.html" data-ok-cart hidden>Ir a pagar</a></div>
+  </section>
   <div class="account">
     <form class="account-form" novalidate>
       <fieldset class="glass">
@@ -21,8 +27,6 @@
         <div class="fields">
           <label class="field"><span>Nombre</span><input name="nombre" autocomplete="given-name" required></label>
           <label class="field"><span>Apellidos</span><input name="apellidos" autocomplete="family-name" required></label>
-          <label class="field"><span>Tipo de documento</span><select name="tipoDoc"><option>Cédula de ciudadanía</option><option>Cédula de extranjería</option><option>Pasaporte</option><option>NIT</option></select></label>
-          <label class="field"><span>Número de documento</span><input name="documento" inputmode="numeric" required></label>
           <label class="field"><span>Correo</span><input name="correo" type="email" autocomplete="email" required></label>
           <label class="field"><span>Celular</span><input name="celular" type="tel" autocomplete="tel" inputmode="tel" placeholder="300 000 0000" required></label>
         </div>
@@ -38,7 +42,8 @@
         </div>
       </fieldset>
       <label class="check"><input type="checkbox" name="novedades"><span>Quiero recibir novedades y lanzamientos</span></label>
-      <div class="form-actions"><button type="submit" class="button">Guardar datos</button><span class="hint" data-status></span></div>
+      <p class="hint privacy">Solo pedimos lo necesario para entregarte tus pedidos. No compartimos tus datos.</p>
+      <div class="form-actions"><button type="submit" class="button" data-submit>Crear mi cuenta</button><span class="hint" data-status role="status"></span><button type="button" class="link-btn" data-logout hidden>Cerrar sesión</button></div>
     </form>
     <aside class="account-side">
       <div class="orders band">

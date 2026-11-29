@@ -1,5 +1,5 @@
 // Ficha de producto: vistas, tono, cantidad y un botón de añadir con respuesta visible.
-import {shell, $, $$, ICON, card, bindCards, reduce, store, artSVG, pic, TONES, TONE_NAMES, collectionName, flyToCart, hasTones, photosOf} from './ui.js';
+import {shell, $, $$, esc, ICON, card, bindCards, reduce, store, artSVG, pic, TONES, TONE_NAMES, collectionName, flyToCart, hasTones, photosOf} from './ui.js';
 import {PRODUCTS, byId} from './data.js';
 
 const mascot = shell();
@@ -10,6 +10,7 @@ let qty = 1, view = 0;
 
 document.title = `${p.name} · astroly`;
 $('[data-crumb]').textContent = p.name;
+const crumbCol = $('[data-crumb-col]'); crumbCol.textContent = collectionName(p.col); crumbCol.href = `index.html?cat=${p.col}#catalogo`;
 $('[data-col]').textContent = collectionName(p.col);
 $('.pdp-info h1').textContent = p.name;
 $('.pdp-price').innerHTML = store.priceTag(p.price);
@@ -62,27 +63,45 @@ tones.addEventListener('click', e => {
   tone = b.dataset.tone; $$('[data-tone]', tones).forEach(x => x.setAttribute('aria-pressed', x === b));
   $('[data-tone-name]').textContent = TONE_NAMES[tone];
   history.replaceState(null, '', `?id=${p.id}&tono=${tone}`);
-  drawArt(); setView(view); mascot.react('tone');
+  drawArt(); setView(view); syncSticky(); mascot.react('tone');
 });
 
 // Cantidad
 $('.buy-row .stepper').addEventListener('click', e => {
   const b = e.target.closest('[data-q]'); if (!b) return;
   const before = qty; qty = Math.min(99, Math.max(1, qty + +b.dataset.q)); $('[data-qty]').textContent = qty;
+  syncSticky();
   if (qty > before) mascot.react('more'); else if (qty < before) mascot.react('less');
 });
 
 // Añadir: el botón se llena, la pieza vuela al carrito y la mascota la atrapa.
 const add = $('.add-btn');
-add.addEventListener('click', () => {
-  if (add.classList.contains('is-busy')) return;
-  add.classList.add('is-busy');
-  flyToCart(artBox, pic(p, tone)).then(() => {
+function addToCart(btn, from) {
+  if (btn.classList.contains('is-busy')) return;
+  btn.classList.add('is-busy');
+  flyToCart(from, pic(p, tone)).then(() => {
     store.add(p.id, tone, qty);
-    add.classList.remove('is-busy'); add.classList.add('is-done');
-    setTimeout(() => add.classList.remove('is-done'), 1800);
+    btn.classList.remove('is-busy'); btn.classList.add('is-done');
+    setTimeout(() => btn.classList.remove('is-done'), 1800);
   });
-});
+}
+add.addEventListener('click', () => addToCart(add, artBox));
+
+// Barra fija de compra: aparece al bajar más allá del botón de añadir (abajo en PC; sobre la barra inferior en celular).
+const sticky = document.createElement('div');
+sticky.className = 'sticky-buy'; sticky.setAttribute('aria-label', 'Compra rápida'); sticky.inert = true;
+sticky.innerHTML = `<span class="sb-pic"></span><span class="sb-info"><strong>${esc(p.name)}</strong><small data-sb-meta></small></span>
+  ${store.priceTag(p.price, 'sb-price')}<button type="button" class="button sb-add"><span class="add-label">Añadir al carrito</span><span class="add-done">Agregado ✓</span></button>`;
+document.body.append(sticky);
+function syncSticky() {
+  $('.sb-pic', sticky).innerHTML = pic(p, tone);
+  $('[data-sb-meta]', sticky).textContent = [hasTones(p) ? TONE_NAMES[tone] : '', qty > 1 ? `${qty} unidades` : ''].filter(Boolean).join(' · ') || collectionName(p.col);
+}
+$('.sb-add', sticky).addEventListener('click', () => addToCart($('.sb-add', sticky), $('.sb-pic', sticky)));
+new IntersectionObserver(([e]) => {
+  const show = !e.isIntersecting && e.boundingClientRect.top < 0;
+  document.body.classList.toggle('has-sticky', show); sticky.inert = !show;
+}).observe($('.buy-row'));
 
 // Favorito
 const fav = $('.pdp-fav'); fav.innerHTML = ICON.heart;
@@ -94,5 +113,5 @@ syncFav();
 const related = PRODUCTS.filter(x => x.id !== p.id).sort((a, b) => (b.col === p.col) - (a.col === p.col)).slice(0, 4);
 const grid = $('.related .grid'); grid.innerHTML = related.map((x, i) => card(x, i)).join(''); bindCards(grid);
 
-drawArt(false); setView(0);
+drawArt(false); setView(0); syncSticky();
 setTimeout(() => { const r = stage.getBoundingClientRect(); mascot.lookAt(r.left + r.width / 2, r.top + r.height / 2); mascot.react('hover', {dir: -1}); }, 900);

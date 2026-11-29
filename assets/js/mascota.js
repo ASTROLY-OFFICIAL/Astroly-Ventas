@@ -244,7 +244,7 @@ export function createMascot({root = document.body} = {}) {
       case 'night': setMood('sleepy', 2200); frost(8); say(pick(PHRASES.night), 1500); break;
       case 'typing': setMood('write', 900); break;
       case 'hello': setMood('wave', 1800); hop(1); say(`¡Hola, ${data.name}!`, 1800); break;
-      case 'saved': setMood('celebrate', 1600); hop(2); emitFx('check', 1, {x: BODY.cx + 8, y: BODY.top - 7, vx: 0, vy: -.5}); emitFx('confetti', 12, {g: .12}); say(pick(PHRASES.saved)); break;
+      case 'saved': setMood('celebrate', 1600); hop(2); emitFx('check', 1, {x: BODY.cx + 8, y: BODY.top - 7, vx: 0, vy: -.5}); emitFx('confetti', 12, {g: .12}); say(data.text || pick(PHRASES.saved)); break;
       case 'invalid': setMood('no', 1400); emitFx('ask', 1, {x: BODY.cx + 10, y: BODY.top - 6, vx: 0, vy: -.3}); say(data.text || pick(PHRASES.invalid), 2000); break;
       case 'click': {
         S.clicks = S.clicks.filter(t => now - t < 2500); S.clicks.push(now);
@@ -430,7 +430,9 @@ export function createMascot({root = document.body} = {}) {
   // al subir enciende el jetpack y se eleva un poco, al bajar vuelve a posarse.
   const perch = () => {
     const bar = document.querySelector('.sidebar')?.getBoundingClientRect();
-    return (bar ? bar.top : innerHeight) - (BODY.cy + BODY.R) * hangSize() / W + 3;
+    // Si está la barra fija de compra (ficha de producto), se posa encima de ella.
+    const buy = document.body.classList.contains('has-sticky') && document.querySelector('.sticky-buy')?.getBoundingClientRect();
+    return Math.min(bar ? bar.top : innerHeight, buy ? buy.top : Infinity) - (BODY.cy + BODY.R) * hangSize() / W + 3;
   };
   const hangMin = () => narrow.matches ? perch() - 28 : 70;
   const hangMax = () => narrow.matches ? perch() : innerHeight * .6;

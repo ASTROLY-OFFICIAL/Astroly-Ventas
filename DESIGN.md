@@ -66,6 +66,16 @@ carrito; el menú se abre desde la izquierda sobre un velo y se cierra con Esc, 
 portada, antes de empezar a buscar, Astro se detiene, señala a la izquierda con el globo "← Más opciones a la
 izquierda" y el botón parpadea en pasos.
 
+Junto a la marca, "Categorías" abre un mega menú (al pasar el cursor o con clic): una columna por categoría con su
+conteo, descripción, tres productos y "Ver todo"; a la derecha el destacado de la semana; abajo el catálogo completo,
+lo que viene y el buscador. Mismo fondo, borde fino y sombra larga que los paneles.
+
+## Estados y confirmaciones
+
+Toda acción responde a la vista: aviso abajo con acción ("Ver carrito") al agregar; botón que pasa a "Creando tu
+cuenta…" y luego tarjeta de confirmación con check que se dibuja; barra fija de compra con miniatura, tono, precio y
+botón que cambia a "Agregado ✓".
+
 ## Animaciones arcade
 
 Todo en píxeles sin suavizado, con los colores de Astro: jetpack siempre puesto mientras flota (llama de 2–3 px en

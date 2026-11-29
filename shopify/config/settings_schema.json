@@ -1,0 +1,35 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Astroly loot",
+    "theme_author": "Astroly",
+    "theme_version": "2.0.0",
+    "theme_documentation_url": "https://github.com/santiagonarvaez200-maker/astroly-ventas",
+    "theme_support_url": "https://github.com/santiagonarvaez200-maker/astroly-ventas/issues"
+  },
+  {
+    "name": "Portada",
+    "settings": [
+      {"type": "product", "id": "promo_product", "label": "Producto que encuentra Astro"},
+      {"type": "text", "id": "promo_label", "label": "Etiqueta de la promoción", "default": "Hallazgo de la semana"},
+      {"type": "text", "id": "promo_offer", "label": "Oferta (opcional)", "info": "Solo una oferta real, por ejemplo: 10 % de descuento hasta el domingo."}
+    ]
+  },
+  {
+    "name": "Marca",
+    "settings": [
+      {"type": "text", "id": "brand_alt", "label": "Subnombre que alterna con astroly", "default": "loot", "info": "Déjalo vacío para mostrar solo astroly."},
+      {"type": "range", "id": "brand_every", "label": "Segundos entre cambios", "min": 3, "max": 20, "step": 1, "unit": "s", "default": 7}
+    ]
+  },
+  {
+    "name": "Redes sociales",
+    "settings": [
+      {"type": "paragraph", "content": "Las redes sin enlace no aparecen en el pie."},
+      {"type": "url", "id": "social_instagram", "label": "Instagram"},
+      {"type": "url", "id": "social_tiktok", "label": "TikTok"},
+      {"type": "url", "id": "social_facebook", "label": "Facebook"},
+      {"type": "url", "id": "social_whatsapp", "label": "WhatsApp"}
+    ]
+  }
+]

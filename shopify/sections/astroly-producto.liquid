@@ -1,0 +1,18 @@
+{%- liquid
+  assign medidas = product.metafields.custom.medidas.value | default: section.settings.medidas
+  assign envio = product.metafields.custom.envio.value | default: section.settings.envio
+  assign cuidados = product.metafields.custom.cuidados.value | default: section.settings.cuidados
+-%}
+{% render 'astroly-ficha', product: product, settings_medidas: medidas, settings_envio: envio, settings_cuidados: cuidados, related_title: section.settings.related_title %}
+{% schema %}
+{
+  "name": "Ficha de producto",
+  "settings": [
+    {"type": "paragraph", "content": "Cada producto puede tener su propio texto con los metacampos custom.medidas, custom.envio y custom.cuidados. Si no los tiene, se usa el texto de aquí."},
+    {"type": "textarea", "id": "medidas", "label": "Medidas y materiales", "default": "Espacio para las medidas, el peso y los materiales reales del producto."},
+    {"type": "textarea", "id": "envio", "label": "Envío y cambios", "default": "Espacio para los tiempos de entrega por ciudad y la política de cambios de la tienda."},
+    {"type": "textarea", "id": "cuidados", "label": "Cuidados", "default": "Espacio para las recomendaciones de limpieza y cuidado de la pieza."},
+    {"type": "text", "id": "related_title", "label": "Título de relacionados", "default": "Completa el espacio"}
+  ]
+}
+{% endschema %}

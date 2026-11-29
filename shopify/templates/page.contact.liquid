@@ -1,0 +1,18 @@
+<nav class="crumbs" aria-label="Ruta"><a href="{{ routes.root_url }}">Inicio</a><span>/</span><span aria-current="page">{{ page.title | escape }}</span></nav>
+<article class="page-content">
+  <h1>{{ page.title | escape }}</h1>
+  {%- if page.content != blank %}<div class="rte">{{ page.content }}</div>{% endif %}
+  {% form 'contact', class: 'contact-form glass' %}
+    {%- if form.posted_successfully? -%}<p class="form-ok" role="status">Gracias. Recibimos tu mensaje y te responderemos pronto.</p>{%- endif -%}
+    {{ form.errors | default_errors }}
+    <div class="fields">
+      <label class="field"><span>Nombre</span><input name="contact[name]" autocomplete="name" value="{{ form.name | escape }}"></label>
+      <label class="field"><span>Correo</span><input type="email" name="contact[email]" autocomplete="email" value="{{ form.email | escape }}" required></label>
+      <label class="field"><span>Celular</span><input type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" value="{{ form.phone | escape }}"></label>
+      <label class="field"><span>Motivo</span>{%- assign motivos = 'Pregunta,Estado de mi pedido,Reclamo o producto dañado,Devolución o retracto,Otro' | split: ',' -%}<select name="contact[Motivo]">{%- for m in motivos -%}<option{% if form.motivo == m %} selected{% endif %}>{{ m }}</option>{%- endfor -%}</select></label>
+      <label class="field"><span>Número de pedido (si tienes)</span><input name="contact[Pedido]" inputmode="numeric" placeholder="#1001" value="{{ form.pedido | escape }}"></label>
+      <label class="field wide"><span>Mensaje</span><textarea name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea></label>
+    </div>
+    <button class="button" type="submit">Enviar mensaje</button>
+  {% endform %}
+</article>

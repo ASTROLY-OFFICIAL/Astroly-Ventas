@@ -52,7 +52,7 @@ export const POLICIES = [
     <p><strong>Derecho de retracto.</strong> Puedes arrepentirte de tu compra sin dar explicaciones dentro de los <strong>5 días hábiles siguientes a recibirla</strong>.</p>
     <ol>
       <li>Escríbenos en ${link('quejas.html?tipo=retracto', 'el formulario')} o a ${val('correo', 'Correo')} con tu número de pedido y la palabra "retracto".</li>
-      <li>Envía el producto en el mismo estado en que lo recibiste, sin uso y con sus accesorios y empaque, a ${val('direccionDevoluciones', 'Dirección de devoluciones')}, ${esc(L.ciudad)}. El costo de ese envío lo asumes tú.</li>
+      <li>Envía el producto en el mismo estado en que lo recibiste, sin uso y con sus accesorios y empaque, a ${L.direccionDevoluciones ? `${esc(L.direccionDevoluciones)}, ${esc(L.ciudad)}` : 'la dirección en Colombia que te indicamos por correo al recibir tu solicitud (nunca tendrás que enviarlo al exterior)'}. El costo de ese envío lo asumes tú.</li>
       <li>Te devolvemos todo lo que pagaste, incluido el envío original, en máximo <strong>15 días calendario</strong> desde que ejerces el retracto y nos entregas el producto, por el mismo medio de pago o el que acordemos.</li>
     </ol>
     <p><strong>No aplica</strong> a productos personalizados o hechos por encargo, ni a productos de uso personal o higiene que se hayan abierto, ni a los demás casos que excluye el artículo 47 de la Ley 1480 de 2011.</p>
@@ -62,7 +62,7 @@ export const POLICIES = [
       <li>Todos nuestros productos tienen garantía legal de calidad e idoneidad por <strong>${warranty()}</strong> desde la entrega.</li>
       <li><strong>Cómo reclamar:</strong> en ${link('quejas.html?tipo=garantia', 'el formulario')} o a ${val('correo', 'Correo')}, con tu número de pedido, una descripción de la falla y fotos o video. Te damos un número de radicado.</li>
       <li><strong>Respuesta:</strong> en máximo 15 días hábiles.</li>
-      <li><strong>Solución:</strong> reparamos o cambiamos el producto sin costo, incluido el transporte. Si la falla se repite o no tiene arreglo, puedes elegir otro producto igual o la devolución de tu dinero.</li>
+      <li><strong>Solución:</strong> reparamos o cambiamos el producto sin costo, incluido el transporte. Si hace falta revisarlo, te indicamos a dónde enviarlo en Colombia y pagamos ese envío. Si la falla se repite o no tiene arreglo, puedes elegir otro producto igual o la devolución de tu dinero.</li>
       <li><strong>No cubre:</strong> daños por mal uso, golpes, caídas, modificaciones o desgaste normal, ni el incumplimiento de las instrucciones de uso.</li>
     </ul>`},
   {id: 'privacidad', title: 'Tratamiento de datos personales', html: () => `

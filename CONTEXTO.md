@@ -78,8 +78,8 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Pendientes
 
-- **Datos legales del vendedor** en `CONFIG.legal` de `data.js` (razón social, NIT, dirección, correo, teléfono, horario,
-  dirección de devoluciones, plazo real de entrega y fecha de vigencia). Mientras estén vacíos, la web los marca "por
+- **Datos legales del vendedor** en `CONFIG.legal` de `data.js` (faltan razón social, NIT, dirección de notificación,
+  horario y fecha de vigencia). Mientras estén vacíos, la web los marca "por
   confirmar": no abrir la tienda real así. Revisar los textos de `legal.js` con un abogado.
 - Usuarios reales de redes sociales (hoy `@astroly.ventas` es provisional).
 - Productos, fotos, precios y textos reales (los carga el socio).
@@ -87,6 +87,10 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-11-29 · Santiago · misma rama (2.ª tanda):** contacto de atención (correo y celular de la marca), plazo de
+  entrega 10–25 días hábiles según estimados de AliExpress a Colombia y garantía en el mínimo legal (1 año). Las
+  devoluciones llegan a una dirección en Colombia que se indica por correo; Astroly luego reclama a AliExpress.
+  Pendiente: razón social/NIT (SAS en trámite) y dirección de notificación.
 - **2026-11-29 · Santiago · rama `claude/project-thread-xcjugv`:** pendientes legales tras investigar la norma
   colombiana: páginas de políticas y de quejas con radicado, pie con datos del vendedor y SIC, autorización de datos en
   la cuenta, plazo/retracto/garantía en la ficha y "impuestos incluidos" en carrito. Se corrigió "No compartimos tus

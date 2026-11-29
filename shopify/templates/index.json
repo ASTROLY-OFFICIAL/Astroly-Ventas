@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "portada": {"type": "astroly-portada", "settings": {}},
+    "catalogo": {"type": "astroly-catalogo", "settings": {}}
+  },
+  "order": ["portada", "catalogo"]
+}

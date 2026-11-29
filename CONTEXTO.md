@@ -13,6 +13,9 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 - Prototipo estático (HTML, CSS y módulos JS) listo para convertirse en tema de Shopify (Online Store 2.0).
   La cuenta de Shopify ya existe. Ver "Paso a Shopify" en `README.md`.
+- El diseño del PR 12 ya está portado a un tema de Shopify en `shopify/` y subido a la tienda como tema aparte, sin
+  publicar: "Astroly loot · PR 12". El borrador del socio ("astroly-ventas-shopify-2026-11-27") y el tema en vivo
+  (Horizon) no se tocaron.
 - Publicado en https://astrolytienda.vercel.app. Desde que el repositorio pasó a una organización privada, Vercel
   (plan Hobby) ya no despliega solo desde `main`: se publica a mano con `vercel --prod` desde `C:\ASTROLY\TIENDA`.
 - Repositorio privado dentro de una organización; el socio colabora con su propia cuenta.
@@ -75,10 +78,18 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 - Usuarios reales de redes sociales (hoy `@astroly.ventas` es provisional).
 - Productos, fotos, precios y textos reales (los carga el socio).
-- Conversión a tema de Shopify, Markets (COP/USD) y checkout.
+- Tema de Shopify: cargar productos reales (con eso desaparecen los de ejemplo), revisar la ficha y el carrito con
+  productos reales, decidir si se publica. Markets (USD) queda pendiente: el tema muestra solo COP.
 
 ## Registro de sesiones
 
+- **2026-11-29 · Santiago · rama `claude/project-thread-g4km4o`:** el diseño del PR 12 pasa a tema de Shopify
+  (`shopify/`). Los mismos módulos JS leen los datos de un bloque JSON que arma Liquid (`snippets/astroly-datos.liquid`);
+  se cargan con un import map (`astroly/*.js`) porque las rutas relativas no funcionan desde el CDN de Shopify, y las
+  fuentes se declaran en el layout con `asset_url`. El carrito usa la Ajax API de Shopify y el pago va al checkout
+  de Shopify. Sin productos en la tienda se muestran los 14 de ejemplo (no se pueden pagar) y su ficha se arma en el
+  navegador sobre la página 404. Solo COP; "Tú" lleva a las cuentas de cliente de Shopify. Subido como tema aparte
+  "Astroly loot · PR 12", sin publicar.
 - **2026-11-28 · Santiago · misma rama (6.ª tanda):** a quienes probaron la web el fondo gris les pareció soso. Se
   propusieron tres paletas (blanco hueso; blanco hueso + lima; azul cielo + cobalto) y se dejó lista en la rama la
   recomendada, blanco hueso con acento lima. Santiago eligió la B (PR #11) y pidió más lima: botones al pasar el

@@ -1,0 +1,75 @@
+<!doctype html>
+{%- liquid
+  assign t = request.page_type
+  assign entry = 'pagina.js'
+  assign page_key = t
+  assign demo_product = false
+  if t == 'index' or t == 'collection' or t == 'search'
+    assign entry = 'home.js'
+    if t == 'index'
+      assign page_key = 'home'
+    else
+      assign page_key = 'catalog'
+    endif
+  elsif t == 'product'
+    assign entry = 'producto.js'
+  elsif t == 'cart'
+    assign entry = 'carrito.js'
+  elsif t == '404' and shop.products_count == 0
+    comment
+      Sin productos reales, las fichas de ejemplo (/products/<id>) caen en el 404. Shopify entrega aquí la ruta
+      como /404, así que el navegador decide: si la dirección es de un producto de ejemplo, muestra la ficha.
+    endcomment
+    assign demo_product = true
+  endif
+-%}
+<html lang="{{ request.locale.iso_code }}" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{{ page_title | escape }}{% unless page_title contains shop.name %} · {{ shop.name | escape }}{% endunless %}</title>
+    {%- if page_description != blank %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="icon" href="{{ 'isotipo.svg' | asset_url }}" type="image/svg+xml">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('astroly-theme')||'light'}catch(e){}</script>
+    <link rel="preload" href="{{ 'urbanist-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    <style>
+      @font-face{font-family:Urbanist;src:url({{ 'urbanist-latin.woff2' | asset_url }}) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+      @font-face{font-family:Urbanist;src:url({{ 'urbanist-latin-ext.woff2' | asset_url }}) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+      @font-face{font-family:'Geist Mono';src:url({{ 'geistmono-latin.woff2' | asset_url }}) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+      @font-face{font-family:'Geist Mono';src:url({{ 'geistmono-latin-ext.woff2' | asset_url }}) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    </style>
+    <script type="importmap">{"imports": {"astroly/data.js": {{ 'data.js' | asset_url | json }}, "astroly/store.js": {{ 'store.js' | asset_url | json }}, "astroly/art.js": {{ 'art.js' | asset_url | json }}, "astroly/mascota.js": {{ 'mascota.js' | asset_url | json }}, "astroly/arcade.js": {{ 'arcade.js' | asset_url | json }}, "astroly/ui.js": {{ 'ui.js' | asset_url | json }}, "astroly/escena.js": {{ 'escena.js' | asset_url | json }}, "astroly/home.js": {{ 'home.js' | asset_url | json }}, "astroly/producto.js": {{ 'producto.js' | asset_url | json }}, "astroly/carrito.js": {{ 'carrito.js' | asset_url | json }}, "astroly/pagina.js": {{ 'pagina.js' | asset_url | json }}}}</script>
+    {{ 'tienda.css' | asset_url | stylesheet_tag }}
+    {{ 'astroly-shopify.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body data-page="{{ page_key }}"
+    {%- if t == 'product' %} data-product="{{ product.handle | escape }}"{% endif %}
+    {%- if t == 'collection' and collection.handle != 'all' %} data-cat="{{ collection.handle | escape }}"{% endif %}
+    {%- if t == 'search' %} data-q="{{ search.terms | escape }}"{% endif %}>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <main id="contenido" class="main{% unless t == 'index' %} page-inner{% endunless %}">
+      {%- if demo_product -%}
+        <div data-demo-ficha hidden>{% render 'astroly-ficha', demo: true %}</div>
+      {%- endif -%}
+      {{ content_for_layout }}
+    </main>
+    {% render 'astroly-datos' %}
+    {%- if demo_product -%}
+    <script type="module">
+      const {byId} = await import('astroly/data.js');
+      const id = decodeURIComponent((location.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || '');
+      const ficha = document.querySelector('[data-demo-ficha]');
+      if (id && byId(id)?.demo) {
+        document.querySelector('.not-found')?.remove();
+        ficha.replaceWith(...ficha.childNodes);
+        Object.assign(document.body.dataset, {page: 'product', product: id});
+        import('astroly/producto.js');
+      } else { ficha.remove(); import('astroly/pagina.js'); }
+    </script>
+    {%- else -%}
+    <script type="module" src="{{ entry | asset_url }}"></script>
+    {%- endif -%}
+  </body>
+</html>

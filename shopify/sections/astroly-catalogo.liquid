@@ -1,0 +1,37 @@
+{%- liquid
+  assign heading = section.settings.title
+  if request.page_type == 'collection' and collection.handle != 'all'
+    assign heading = collection.title
+  elsif request.page_type == 'search'
+    assign heading = 'Resultados'
+  endif
+-%}
+<section class="catalog" id="catalogo" aria-labelledby="catalog-title">
+  <div class="catalog-bar">
+    <div class="section-head">
+      <h2 id="catalog-title">{{ heading | escape }} <span class="results mono" aria-live="polite"></span></h2>
+      <div class="catalog-tools">
+        <label class="search"><span class="sr">Buscar en el catálogo</span><span class="search-icon" aria-hidden="true"></span><input type="search" placeholder="Buscar" autocomplete="off"></label>
+        <label class="sort"><span class="sr">Ordenar</span><select><option value="rel">Destacados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="az">A–Z</option></select></label>
+      </div>
+    </div>
+    <div class="filters">
+      <div class="chips" role="group" aria-label="Categoría" data-filter="col"></div>
+      <div class="chips" role="group" aria-label="Precio" data-filter="price"></div>
+      <div class="chips tones-filter" role="group" aria-label="Tono" data-filter="tone"></div>
+    </div>
+  </div>
+  <div class="grid"></div>
+  <div class="catalog-empty" hidden><p>{{ section.settings.empty | escape }}</p><button type="button" class="text-link" data-reset>Quitar filtros</button></div>
+  <noscript><p><a class="button" href="{{ routes.all_products_collection_url }}">Ver todos los productos</a></p></noscript>
+</section>
+{% schema %}
+{
+  "name": "Catálogo",
+  "settings": [
+    {"type": "text", "id": "title", "label": "Título", "default": "Catálogo"},
+    {"type": "text", "id": "empty", "label": "Texto sin resultados", "default": "No hay productos con esos filtros."}
+  ],
+  "presets": [{"name": "Catálogo"}]
+}
+{% endschema %}

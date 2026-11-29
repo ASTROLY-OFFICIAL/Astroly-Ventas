@@ -5,6 +5,7 @@ import {CONFIG, COLLECTIONS, PRODUCTS, TONES, TONE_NAMES, byId, collectionName, 
 import * as store from './store.js';
 import {artSVG} from './art.js';
 import {createMascot} from './mascota.js';
+import {runner, laptop, brandSwap} from './arcade.js';
 
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 export const $ = (s, r = document) => r.querySelector(s);
@@ -80,6 +81,16 @@ function sidebar() {
       <a class="icon-btn top-cart nav-cart" href="carrito.html" aria-label="Carrito">${ICON.bag}<b class="badge-count mono" data-cart-count>0</b></a></div>`;
   nav.after(top);
   $('.menu-btn', top).addEventListener('click', () => toggleMenu());
+  // El nombre de la esquina alterna entre astroly y su subnombre con un cambio arcade (CONFIG.brand en data.js).
+  brandSwap($('.side-brand', top), CONFIG.brand || {});
+  // PC: el menú también se abre al llevar el cursor al borde izquierdo y se cierra al sacarlo del menú.
+  const edge = document.createElement('div'); edge.className = 'menu-edge'; edge.setAttribute('aria-hidden', 'true');
+  nav.before(edge);
+  let hoverT = 0;
+  // Solo cuando el cursor llega moviéndose hacia la izquierda (no al hacer scroll con el cursor quieto en el borde).
+  edge.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.movementX >= 0 || hoverT) return; hoverT = setTimeout(() => { if (!document.body.classList.contains('menu-open')) { toggleMenu(true); nav.dataset.hover = '1'; } hoverT = 0; }, 90); });
+  edge.addEventListener('pointerleave', () => { clearTimeout(hoverT); hoverT = 0; });
+  nav.addEventListener('pointerleave', e => { if (nav.dataset.hover && e.pointerType === 'mouse' && e.clientX > nav.getBoundingClientRect().right - 2) toggleMenu(false); });
   $$('.side-item', nav).forEach(a => a.addEventListener('click', () => toggleMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
   $$('[data-currency-btn]').forEach(b => b.addEventListener('click', () => store.setCurrency(b.dataset.currencyBtn)));
@@ -97,6 +108,7 @@ export function toggleMenu(force) {
   const open = force ?? !document.body.classList.contains('menu-open');
   if (open === document.body.classList.contains('menu-open')) return;
   document.body.classList.toggle('menu-open', open);
+  if (!open) delete $('.sidebar')?.dataset.hover;
   $$('.menu-btn').forEach(b => { b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); });
   if (open) { toggleSearch(false); closeDrawer(); }
 }
@@ -113,17 +125,20 @@ function searchPanel() {
     <ul class="sp-cats">${[{key: 'todo', name: 'Todo'}, ...COLLECTIONS].map(c => {
       const n = c.key === 'todo' ? PRODUCTS.length : PRODUCTS.filter(p => p.col === c.key).length;
       return `<li><a href="index.html?cat=${c.key}#catalogo" data-cat="${c.key}" ${c.soon ? 'data-soon' : ''}><span>${c.name}</span><span class="mono">${c.soon ? 'Pronto' : n}</span></a></li>`;
-    }).join('')}</ul>`;
+    }).join('')}</ul>
+    <div class="sp-astro"></div>`;
   document.body.append(el);
+  searchPC = laptop($('.sp-astro', el));
   const input = $('input', el), results = $('.sp-results', el);
   input.addEventListener('input', () => {
-    const q = norm(input.value.trim()); getMascot()?.react('search');
+    const q = norm(input.value.trim()); getMascot()?.react('search'); searchPC?.key();
     if (!q) { results.innerHTML = ''; return; }
     const hits = PRODUCTS.filter(p => norm(p.name + ' ' + p.short + ' ' + collectionName(p.col)).includes(q)).slice(0, 6);
     results.innerHTML = hits.length ? hits.map(p => `<a class="sp-hit" href="producto.html?id=${p.id}"><span class="sp-art">${pic(p)}</span><span>${esc(p.name)}<small>${collectionName(p.col)}</small></span>${store.priceTag(p.price)}</a>`).join('')
       + `<a class="text-link" href="index.html?q=${encodeURIComponent(input.value)}#catalogo">Ver todos los resultados ${ICON.arrow}</a>`
       : '<p class="hint">Sin resultados.</p>';
     if (!hits.length) getMascot()?.react('noresults');
+    searchPC?.result(hits.length);
   });
   input.addEventListener('keydown', e => { if (e.key === 'Enter') location.href = `index.html?q=${encodeURIComponent(input.value)}#catalogo`; });
   el.addEventListener('click', e => {
@@ -138,8 +153,9 @@ export function toggleSearch(force) {
   const el = $('.search-panel'), open = force ?? !document.body.classList.contains('search-open');
   document.body.classList.toggle('search-open', open); el.inert = !open; el.setAttribute('aria-hidden', !open);
   $$('[data-open-search]').forEach(b => b.setAttribute('aria-expanded', open));
-  if (open) { closeDrawer(); toggleMenu(false); setTimeout(() => $('input', el).focus(), 60); getMascot()?.react('search'); }
+  if (open) { closeDrawer(); toggleMenu(false); searchPC?.open(); setTimeout(() => $('input', el).focus(), 60); getMascot()?.react('search'); }
 }
+let searchPC = null;
 const norm = s => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 export {norm};
 
@@ -166,7 +182,7 @@ function drawer() {
   el.className = 'drawer'; el.setAttribute('aria-label', 'Carrito'); el.setAttribute('aria-hidden', 'true'); el.inert = true;
   el.innerHTML = `<div class="drawer-head"><h2>Carrito <span class="mono" data-cart-count></span></h2><button type="button" class="icon-btn" data-close aria-label="Cerrar carrito">${ICON.close}</button></div>
     <div class="drawer-lines"></div>
-    <div class="drawer-foot"><div class="row"><span>Subtotal</span><strong data-cart-total></strong></div><p class="hint">Envío e impuestos se calculan al pagar.</p>
+    <div class="drawer-foot"><div class="runner" data-runner></div><div class="row"><span>Subtotal</span><strong data-cart-total></strong></div><p class="hint">Envío e impuestos se calculan al pagar.</p>
     <button type="button" class="button" data-checkout>Pagar ahora</button><a class="button ghost" href="carrito.html">Ver carrito</a></div>`;
   const scrim = document.createElement('div'); scrim.className = 'scrim';
   document.body.append(scrim, el);
@@ -174,9 +190,14 @@ function drawer() {
   $('[data-close]', el).addEventListener('click', closeDrawer);
   addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
   $('[data-checkout]', el).addEventListener('click', checkout);
+  mountRunners(el);
 }
+// Carreras de Astro sobre el subtotal (panel y página del carrito): corre y salta carritos; al pagar se estrella.
+const runners = [];
+export function mountRunners(root = document) { $$('[data-runner]', root).forEach(h => { if (!h.dataset.on) { h.dataset.on = 1; runners.push(runner(h)); } }); }
+const wakeRunners = () => runners.forEach(r => r.wake());
 export function openDrawer() {
-  toggleSearch(false); toggleMenu(false); renderDrawer(); document.body.classList.add('drawer-open');
+  toggleSearch(false); toggleMenu(false); renderDrawer(); document.body.classList.add('drawer-open'); wakeRunners();
   const d = $('.drawer'); d.inert = false; d.setAttribute('aria-hidden', 'false'); $('[data-close]', d).focus();
 }
 export function closeDrawer() {
@@ -208,7 +229,7 @@ function renderDrawer() {
 }
 export function checkout() {
   if (!store.count()) { mascot?.react('empty'); return; }
-  mascot?.react('checkout');
+  mascot?.react('checkout'); runners.forEach(r => r.crash());
   toast('Aquí se abre el pago seguro de Shopify.'); // En Shopify: location.href = '/checkout'
 }
 export function toast(text) {

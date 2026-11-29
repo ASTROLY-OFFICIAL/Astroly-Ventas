@@ -1,6 +1,6 @@
 // Página del carrito: líneas con cantidad, resumen en banda invertida y pago.
 // Si está vacío, la mascota baja grande al centro de la página.
-import {shell, $, $$, card, bindCards, bindLines, lineRow, store, checkout} from './ui.js';
+import {shell, $, $$, card, bindCards, bindLines, lineRow, store, checkout, mountRunners} from './ui.js';
 import {PRODUCTS} from './data.js';
 
 const mascot = shell();
@@ -10,6 +10,7 @@ $$('[data-currency-btn]', summary).forEach(b => {
   b.addEventListener('click', () => store.setCurrency(b.dataset.currencyBtn));
 });
 $('[data-checkout]', summary).addEventListener('click', checkout);
+mountRunners(summary);
 
 let wasEmpty = null;
 function render() {

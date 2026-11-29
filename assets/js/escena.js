@@ -9,7 +9,7 @@ const W = 200, H = 80, FLOOR = 72;
 const BOXES = [52, 102, 152], BW = 28, BH = 22, BOX_TOP = FLOOR - BH;
 const R = 11, r = 6.2, G = FLOOR - 9, T = BOX_TOP - 9, D = BOX_TOP + 10;   // centro de la estrella: suelo, sobre la caja, adentro
 const WAY = [-14, 22, 77, 127, 181];
-const FOUND = 10.6, END = 12.2;
+const FOUND = 10.6, END = 12.2, FADE = [12.6, 13.6];   // después de encontrar el producto, Astro se desvanece en píxeles
 
 const COL = {
   light: {top: '#eceae5', front: '#d8d6d0', side: '#bdbbb5', tape: '#aaa8a2', out: '#1a1b1e', inside: '#2a2c31', floor: 'rgba(0,0,0,.35)', dust: '#8a8f98',
@@ -105,7 +105,7 @@ export function mountScene(root, {onFound, onReset, onLift, onIntro, intro = 0, 
   function glyph(name, x, y, col) { GLYPH[name].forEach((row, ry) => [...row].forEach((v, rx) => v === '1' && put(x + rx, y + ry, col))); }
 
   function draw(now) {
-    const raw = reduce.matches ? END + intro + 1 : (now - t0) / 1000;
+    const raw = reduce.matches ? END + intro + .2 : (now - t0) / 1000;
     // Pausa de la intro: Astro llega, se detiene y señala a la izquierda; luego sigue la búsqueda.
     const holding = intro > 0 && raw >= 1 && raw < 1 + intro;
     const t = raw < 1 ? raw : Math.max(1, raw - intro);
@@ -136,15 +136,20 @@ export function mountScene(root, {onFound, onReset, onLift, onIntro, intro = 0, 
     let sx = s.x, sy = s.y + (s.walk ? -Math.abs(w(8)) : 0);
     if (s.mood === 'no') sx += Math.round(Math.sin(t * 22));
     if (s.mood === 'celebrate') sy -= Math.abs(Math.round(Math.sin(t * 7) * 3));
-    paintStar(put, {cx: sx, cy: sy, R, r, tip, pal});
+    // Desvanecido arcade: cada píxel de Astro se apaga en un orden pseudoaleatorio fijo.
+    const fade = seg(t, FADE[0], FADE[1]);
+    const hash = (x, y) => ((Math.round(x) * 73856093 ^ Math.round(y) * 19349663) >>> 0) % 997 / 997;
+    const putA = fade > 0 ? (x, y, col) => { if (hash(x, y) >= fade) put(x, y, col); } : put;
+    if (fade < 1) paintStar(putA, {cx: sx, cy: sy, R, r, tip, pal});
     const look = s.arms === 'point' ? [-2, 0] : s.walk || s.x < BOXES[2] ? [1, 0] : [0, 0];
-    paintFace(put, {cx: sx, cy: sy, pal, mood: s.mood, lx: look[0], ly: look[1], small: true, blinking: Math.floor(t * 10) % 37 === 0});
+    if (fade < 1) paintFace(putA, {cx: sx, cy: sy, pal, mood: s.mood, lx: look[0], ly: look[1], small: true, blinking: Math.floor(t * 10) % 37 === 0});
     if (s.inside >= 0) boxFront(s.inside, c);
     if (s.lamp > 0 && s.lamp < 1 && s.inside !== 2) boxFront(2, c);
     if (s.glyph) glyph(s.glyph, Math.round(sx) + 8, Math.round(sy) - 18, c.glyph);
 
     // Partículas: cosas que salen volando de la caja y chispas al encontrar la lámpara
     if (s.dig != null && Math.random() < .5) parts.push({x: BOXES[s.dig] + (Math.random() * 16 - 8), y: BOX_TOP - 2, vx: Math.random() * 1.6 - .8, vy: -1.4 - Math.random(), g: .12, life: .7, age: 0, c: c.dust, size: 1 + (Math.random() < .3)});
+    if (fade > 0 && fade < 1 && Math.random() < .5) parts.push({x: sx + Math.random() * 20 - 10, y: sy + Math.random() * 16 - 8, vx: 0, vy: -.3, g: 0, life: .5, age: 0, c: pick(pal.frost), spark: true});
     if (s.mood === 'celebrate' && Math.random() < .4) parts.push({x: sx + Math.random() * 30 - 15, y: sy - 8 - Math.random() * 10, vx: 0, vy: -.2, g: 0, life: .6, age: 0, c: pick(pal.frost), spark: true});
     parts = parts.filter(p => (p.age += 1 / 60) < p.life);
     parts.forEach(p => {

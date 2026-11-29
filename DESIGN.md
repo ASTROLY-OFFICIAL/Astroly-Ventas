@@ -65,3 +65,12 @@ En PC el menú lateral está oculto. La barra superior lleva el botón de tres l
 carrito; el menú se abre desde la izquierda sobre un velo y se cierra con Esc, el velo o al elegir una opción. En la
 portada, antes de empezar a buscar, Astro se detiene, señala a la izquierda con el globo "← Más opciones a la
 izquierda" y el botón parpadea en pasos.
+
+## Animaciones arcade
+
+Todo en píxeles sin suavizado, con los colores de Astro: jetpack siempre puesto mientras flota (llama de 2–3 px en
+reposo; turbo de 9–13 px, más ancho, núcleo blanco y chispas al subir); carrera sobre el subtotal del carrito con
+carritos de 13 × 10 px que Astro salta (al pagar se estrella, queda mareada y se reinicia); computador en el buscador
+con barra de búsqueda que se escribe y resultados que aparecen; desvanecido por píxeles en la portada. La marca de la
+esquina cambia bloque a bloque (2 px) entre sus versiones (`CONFIG.brand`). Con `prefers-reduced-motion` todo queda
+quieto en su último estado.

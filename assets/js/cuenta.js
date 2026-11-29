@@ -1,17 +1,25 @@
 // Cuenta: el cliente diligencia sus datos. En Shopify esto lo cubren las cuentas de cliente
 // y la libreta de direcciones; aquí se guarda en el navegador para la vista previa.
-import {shell, $, $$, store, pic, esc} from './ui.js';
+import {shell, $, $$, store, pic, esc, toast, reduce} from './ui.js';
 import {PRODUCTS} from './data.js';
 
 const mascot = shell();
-const form = $('.account-form'), status = $('[data-status]'), greet = $('[data-greeting]');
+const form = $('.account-form'), status = $('[data-status]'), greet = $('[data-greeting]'), submit = $('[data-submit]');
+const ok = $('[data-account-ok]'), logout = $('[data-logout]');
 const DEPTOS = ['Amazonas', 'Antioquia', 'Arauca', 'Atlántico', 'Bogotá D.C.', 'Bolívar', 'Boyacá', 'Caldas', 'Caquetá', 'Casanare', 'Cauca', 'Cesar', 'Chocó', 'Córdoba', 'Cundinamarca', 'Guainía', 'Guaviare', 'Huila', 'La Guajira', 'Magdalena', 'Meta', 'Nariño', 'Norte de Santander', 'Putumayo', 'Quindío', 'Risaralda', 'San Andrés y Providencia', 'Santander', 'Sucre', 'Tolima', 'Valle del Cauca', 'Vaupés', 'Vichada'];
 form.departamento.innerHTML = '<option value="">Elige uno</option>' + DEPTOS.map(d => `<option>${d}</option>`).join('');
 
-// Cargar lo guardado
+// Cargar lo guardado (sin documento de identidad: ya no se pide; se borra si quedó de una versión anterior)
 const saved = store.getAccount();
+if ('documento' in saved || 'tipoDoc' in saved) { delete saved.documento; delete saved.tipoDoc; store.saveAccount(saved); }
 Object.entries(saved).forEach(([k, v]) => { const f = form.elements[k]; if (!f) return; if (f.type === 'checkbox') f.checked = !!v; else f.value = v; });
-if (saved.nombre) greet.textContent = `Hola, ${saved.nombre}. Revisa que tus datos estén al día.`;
+let hasAccount = !!saved.nombre;
+function mode() {
+  submit.textContent = hasAccount ? 'Guardar cambios' : 'Crear mi cuenta';
+  logout.hidden = !hasAccount;
+  if (hasAccount) greet.textContent = `Hola, ${form.nombre.value.trim() || saved.nombre}. Revisa que tus datos estén al día.`;
+}
+mode();
 
 // La mascota "escribe" mientras llenas el formulario y te saluda por tu nombre.
 let typingT = 0, greeted = !!saved.nombre;
@@ -26,8 +34,7 @@ form.nombre.addEventListener('change', () => {
 
 const RULES = {
   correo: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Ese correo no parece válido.',
-  celular: v => /^\+?[\d\s-]{10,15}$/.test(v) || 'El celular debe tener 10 dígitos.',
-  documento: v => /^[\d.-]{5,15}$/.test(v) || 'Revisa el número de documento.'
+  celular: v => /^\+?[\d\s-]{10,15}$/.test(v) || 'El celular debe tener 10 dígitos.'
 };
 form.addEventListener('submit', e => {
   e.preventDefault();
@@ -38,11 +45,37 @@ form.addEventListener('submit', e => {
     if (!ok && !first) { first = f; msg = !v ? 'Falta llenar un dato.' : rule(v); }
   });
   if (first) { first.focus(); status.textContent = msg; mascot.react('invalid', {text: msg}); return; }
+  if (submit.classList.contains('is-busy')) return;
   const data = Object.fromEntries([...form.elements].filter(f => f.name).map(f => [f.name, f.type === 'checkbox' ? f.checked : f.value.trim()]));
-  store.saveAccount(data);
-  status.textContent = 'Guardado.';
-  greet.textContent = `Hola, ${data.nombre}. Tus datos quedaron guardados.`;
-  mascot.react('saved');
+  const created = !hasAccount;
+  // Respuesta inmediata: el botón muestra que está guardando (en Shopify, mientras responde el servidor).
+  submit.classList.add('is-busy'); submit.textContent = created ? 'Creando tu cuenta…' : 'Guardando…'; status.textContent = '';
+  setTimeout(() => {
+    store.saveAccount(data); hasAccount = true; submit.classList.remove('is-busy'); mode();
+    showOk(created, data);
+    mascot.react('saved', {text: created ? `¡Te damos la bienvenida, ${data.nombre.split(' ')[0]}!` : '¡Datos actualizados!'});
+  }, reduce.matches ? 0 : 650);
+});
+
+// Confirmación visible: tarjeta arriba del formulario con el siguiente paso (seguir comprando o pagar).
+function showOk(created, data) {
+  const n = data.nombre.split(' ')[0], items = store.count();
+  $('[data-ok-title]', ok).textContent = created ? `¡Tu cuenta quedó creada, ${n}!` : 'Tus datos quedaron actualizados';
+  $('[data-ok-text]', ok).textContent = created
+    ? `Guardamos tu dirección en ${data.ciudad}. Tus próximas compras van más rápido y aquí verás tus pedidos.`
+    : `Usaremos esta información en tu próximo pedido${data.ciudad ? ` con entrega en ${data.ciudad}` : ''}.`;
+  const cartBtn = $('[data-ok-cart]', ok); cartBtn.hidden = !items; cartBtn.textContent = `Ir a pagar (${items})`;
+  ok.classList.toggle('is-created', created);
+  ok.hidden = false; ok.classList.remove('is-in'); void ok.offsetWidth; ok.classList.add('is-in');
+  ok.scrollIntoView({behavior: reduce.matches ? 'auto' : 'smooth', block: 'center'}); ok.focus({preventScroll: true});
+  if (!created) toast('Datos actualizados ✓');
+}
+form.addEventListener('input', () => { if (hasAccount) status.textContent = 'Tienes cambios sin guardar.'; });
+
+// Cerrar sesión (en la vista previa: borra los datos guardados en este navegador).
+logout.addEventListener('click', () => {
+  store.saveAccount({}); hasAccount = false; form.reset(); ok.hidden = true; status.textContent = '';
+  greet.textContent = 'Cerraste sesión. Puedes volver a crear tu cuenta cuando quieras.'; mode(); toast('Sesión cerrada');
 });
 
 // Favoritos

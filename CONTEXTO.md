@@ -83,6 +83,15 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-11-30 · Santiago · misma rama (4.ª tanda):** precios. El envío de AliExpress (DSers) a Colombia sale entre
+  10 y 15 USD por unidad, así que los 47 borradores de AliExpress no compiten y quedan en borrador sin tocar. Se pasa a
+  Dropi como proveedor principal (bodega en Colombia, contra entrega). Flete con recaudo a Bogotá, Medellín, Cali y
+  Barranquilla: 14.000 a 18.000 COP con Envía, más ~4 % de comisión. Regla para escoger en Dropi: el precio sugerido
+  menos el del proveedor debe dar unos 32.000 COP o más, para dejar ~15.000 de ganancia. Se crearon 14 productos de
+  Dropi en Shopify como borrador (etiqueta `dropi` y `dropi-<id>`, SKU `DROPI-<id>`, costo cargado, sin inventario
+  rastreado). La app de Shopify que probó Santiago parece ser la de Dropi España y no reconoce la cuenta; mientras
+  tanto los pedidos se registran a mano en Dropi. Pendiente: el texto de envío de la plantilla de producto del tema
+  dice "desde el exterior, 2 a 4 semanas" y no aplica a Dropi.
 - **2026-11-30 · Santiago · misma rama (3.ª tanda):** Santiago y Dylan (el socio) arrancan con AliExpress (DSers).
   Dylan cargó 46 productos en borrador. Se tradujeron 4 que estaban en inglés, se crearon 5 colecciones automáticas
   por tipo de producto (cocina, baño, escritorio y cables, orden en casa, decoración) y la ficha dice por defecto

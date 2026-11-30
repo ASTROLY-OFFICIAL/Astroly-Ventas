@@ -83,6 +83,10 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-11-30 · Santiago · misma rama (3.ª tanda):** Santiago y Dylan (el socio) arrancan con AliExpress (DSers).
+  Dylan cargó 46 productos en borrador. Se tradujeron 4 que estaban en inglés, se crearon 5 colecciones automáticas
+  por tipo de producto (cocina, baño, escritorio y cables, orden en casa, decoración) y la ficha dice por defecto
+  que la entrega tarda 2 a 4 semanas. La tarifa de envío no se pudo cambiar por API: se edita a mano en Shopify.
 - **2026-11-29 · Santiago · misma rama (2.ª tanda):** punto 4 del plan (atención y devoluciones). Guía de atención
   en un documento de Claude Docs ("Astroly · Guía de atención y devoluciones"): atienden Santiago y el socio por
   turnos, por correo y WhatsApp, lunes a sábado de 9 a. m. a 6 p. m.; flujo de pedido, radicados, incidencias y

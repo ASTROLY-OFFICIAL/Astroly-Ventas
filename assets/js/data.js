@@ -36,13 +36,13 @@ export const CONFIG = {
     ciudad: 'Bogotá D.C.',
     correo: 'astrolyofficial@gmail.com', // correo de atención y de datos personales
     telefono: '350 271 7707',  // teléfono o WhatsApp de atención
-    horario: '',              // por ejemplo 'lunes a viernes de 8:00 a. m. a 6:00 p. m.'
+    horario: 'lunes a sábado de 8:00 a. m. a 6:00 p. m.',
     direccionDevoluciones: '', // opcional: si queda vacía, la dirección en Colombia se envía por correo al radicar (nunca en China)
     entrega: {min: 10, max: 25}, // días hábiles desde el pago. AliExpress estima 10–20 días calendario a Colombia (mediana,
                                  // nov. 2026); Choice 15–35 y Standard 25–50. Vende solo productos con estimado ≤ 21 días.
     guia: 3,                   // días hábiles máximos para enviar el número de rastreo
     garantiaMeses: 12,         // mínimo legal sin término anunciado: 1 año
-    vigencia: ''               // fecha desde la que rigen las políticas, por ejemplo '2026-12-01'
+    vigencia: '30 de noviembre de 2026' // fecha desde la que rigen las políticas; cámbiala si se modifican
   },
   socials: [
     {key: 'instagram', name: 'Instagram', handle: '@astroly.ventas', url: '#'},

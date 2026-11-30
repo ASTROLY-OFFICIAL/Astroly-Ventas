@@ -78,9 +78,8 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Pendientes
 
-- **Datos legales del vendedor** en `CONFIG.legal` de `data.js` (faltan razón social, NIT,
-  horario y fecha de vigencia). Mientras estén vacíos, la web los marca "por
-  confirmar": no abrir la tienda real así. Revisar los textos de `legal.js` con un abogado.
+- **Matrícula mercantil de Dylan** (titular) antes de vender; luego revisar inscripción en el RIT de Bogotá. Revisar los
+  textos de `legal.js` con un abogado cuando se pueda.
 - Usuarios reales de redes sociales (hoy `@astroly.ventas` es provisional).
 - Productos, fotos, precios y textos reales (los carga el socio).
 - Conversión a tema de Shopify, Markets (COP/USD) y checkout.

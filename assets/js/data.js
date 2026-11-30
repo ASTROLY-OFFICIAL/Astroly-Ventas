@@ -30,7 +30,7 @@ export const CONFIG = {
   // (politicas.html) y en la ficha. Lo que quede vacío aparece marcado "por confirmar": no publiques la tienda real
   // hasta llenarlo. Guía completa (interna) en legal/guia-legal-astroly.md de la carpeta del PC.
   legal: {
-    razonSocial: '',          // nombre de la persona natural o de la SAS que vende
+    razonSocial: 'Dylan Felipe Diaz Valdez', // titular (persona natural), tal como aparece en el RUT
     nit: '1121859430-1',
     direccion: 'Carrera 81H # 54C-49 Sur', // dirección de notificación judicial: solo se muestra en politicas.html
     ciudad: 'Bogotá D.C.',

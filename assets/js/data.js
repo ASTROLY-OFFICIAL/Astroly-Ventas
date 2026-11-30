@@ -31,7 +31,7 @@ export const CONFIG = {
   // hasta llenarlo. Guía completa (interna) en legal/guia-legal-astroly.md de la carpeta del PC.
   legal: {
     razonSocial: '',          // nombre de la persona natural o de la SAS que vende
-    nit: '',
+    nit: '1121859430-1',
     direccion: 'Carrera 81H # 54C-49 Sur', // dirección de notificación judicial: solo se muestra en politicas.html
     ciudad: 'Bogotá D.C.',
     correo: 'astrolyofficial@gmail.com', // correo de atención y de datos personales

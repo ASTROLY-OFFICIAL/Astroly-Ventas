@@ -83,6 +83,12 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-12-01 · Santiago · misma rama (4.ª tanda):** el texto de envío de la ficha (`shopify/templates/product.json`
+  y el tema sin publicar 189544431801) pasa a «se despacha desde una bodega en Colombia, 2 a 5 días hábiles en ciudades
+  principales». Los 4 productos `aliexpress-recomendado` conservan el texto «desde el exterior, 2 a 4 semanas» con el
+  metacampo `custom.envio`. El plazo de 2 a 5 días es una estimación, no un dato de Dropi: confirmarlo con los primeros
+  pedidos.
+
 - **2026-12-01 · Santiago · misma rama (4.ª tanda):** con el visto bueno de Dylan se eliminaron de Shopify los 43
   borradores de AliExpress que no salían rentables (incluida la funda de cojín pendiente de validar). Quedan 14 productos
   de Dropi (etiqueta `dropi`), 4 de AliExpress con etiqueta `aliexpress-recomendado` (precios por variante aún por

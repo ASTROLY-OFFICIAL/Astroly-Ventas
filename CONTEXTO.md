@@ -83,6 +83,15 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-12-01 · Santiago · misma rama (4.ª tanda):** meta nueva: 50 productos con Dropi y luego más de 100 con otros
+  proveedores. Reseñas: se leen de Mercado Libre con Composio `FIRECRAWL_SEARCH` («site:mercadolibre.com.co …
+  calificación opiniones»); son de productos iguales o parecidos, no del proveedor de Dropi. Mejor calificados:
+  especiero giratorio 4,8, perchero ajustable 4,8, termómetro 4,7, utensilios de silicona 4,7. Flojos: mandolina 3,9 y
+  lámpara parlante RGB 4,0 (se recomendó cambiarlos). Se crearon 4 más: frascos herméticos para condimentos (2010622),
+  mezclador de pancakes (229667), dispensador de jabón con esponjero (1735787), caja para relojes y gafas (2084113).
+  Catálogo: 35. El token de Dropi se revocó cuando Santiago generó uno nuevo; tras reconectar hay que abrir un hilo
+  nuevo porque los conectores se cargan al inicio. Detalle para seguir: `/mnt/project-files/dropi/handoff-catalogo-50.md`.
+
 - **2026-12-01 · Santiago · misma rama (4.ª tanda):** meta de catálogo: 30 a 40 productos (unos 8 por colección).
   Se crearon 13 productos más de Dropi en borrador, con el estilo de fichas acordado, precio = (costo + 33.000) / 0,959
   redondeado hacia arriba a x.900, y siempre por debajo o cerca del sugerido de Dropi. Cocina: contenedores herméticos

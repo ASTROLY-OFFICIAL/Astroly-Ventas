@@ -83,6 +83,17 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-12-01 · Santiago · misma rama (4.ª tanda):** meta de catálogo: 30 a 40 productos (unos 8 por colección).
+  Se crearon 13 productos más de Dropi en borrador, con el estilo de fichas acordado, precio = (costo + 33.000) / 0,959
+  redondeado hacia arriba a x.900, y siempre por debajo o cerca del sugerido de Dropi. Cocina: contenedores herméticos
+  x7 (2222594), escurridor de pared 3 niveles (2194773), escurridor plegable (621319), especiero magnético (1676723),
+  especiero giratorio de vidrio (905591). Baño: esquinero de ducha (875971). Orden en casa: perchero esquinero
+  (1841553), perchero ajustable 1,80 m (453350), mini caja de joyas (1635024). Escritorio: lámpara articulada LED
+  (1862964). Decoración: proyector atardecer (650071), lámpara parlante astronauta (1913707), lámpara parlante RGB
+  (1972815). Para las lámparas se añadió una fuente nueva a las colecciones: tipo «Lámparas decorativas» en
+  decoración y «Lámparas de escritorio» en escritorio y cables. Dropi no publica reseñas ni calificaciones; se eligió
+  por margen y stock alto. Catálogo: 27 de Dropi + 4 de AliExpress = 31.
+
 - **2026-12-01 · Santiago · misma rama (4.ª tanda):** estilo de fichas «efecto wow» (pedido de Santiago, corregido):
   abre con una pregunta en negrita sobre el problema que resuelve («¿No sabes cómo organizar tus zapatos?», «¿Tu baño es
   pequeño o solo necesita organización?»), sigue con tres viñetas puntuales sobre el producto y el espacio donde se usa, y

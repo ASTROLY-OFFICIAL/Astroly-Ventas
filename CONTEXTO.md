@@ -83,9 +83,10 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
-- **2026-12-01 · Santiago · misma rama (4.ª tanda):** estilo de fichas «efecto wow» (pedido de Santiago): una frase
-  en negrita que pinta una escena de la vida real («Imagina los zapatos de tus hijos en un solo lugar…»), tres viñetas
-  cortas con usos concretos y la línea «Se despacha desde bodega en Colombia». Sin medidas ni materiales que no estén
+- **2026-12-01 · Santiago · misma rama (4.ª tanda):** estilo de fichas «efecto wow» (pedido de Santiago, corregido):
+  abre con una pregunta en negrita sobre el problema que resuelve («¿No sabes cómo organizar tus zapatos?», «¿Tu baño es
+  pequeño o solo necesita organización?»), sigue con tres viñetas puntuales sobre el producto y el espacio donde se usa, y
+  no menciona personas concretas (ni hijos, ni abuelos); si hace falta, se habla de «tú» o «los demás». Cierra con la línea «Se despacha desde bodega en Colombia». Sin medidas ni materiales que no estén
   confirmados. Se aplicó a los 14 productos de Dropi y aplica a todo producto nuevo. La API de Dropi solo entrega una
   foto por producto; las fotos extra hay que bajarlas del panel de Dropi o pedírselas al proveedor.
 

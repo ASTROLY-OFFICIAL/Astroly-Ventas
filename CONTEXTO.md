@@ -81,11 +81,17 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 - **Matrícula mercantil de Dylan** (titular) antes de vender; luego revisar inscripción en el RIT de Bogotá. Revisar los
   textos de `legal.js` con un abogado cuando se pueda.
 - Usuarios reales de redes sociales (hoy `@astroly.ventas` es provisional).
-- Productos, fotos, precios y textos reales (los carga el socio).
+- Medidas y materiales reales de cada producto en la ficha (hoy la sección se oculta si no hay dato).
+- Decidir cómo se verán los filtros del catálogo y qué candidatos de Dropi se suben.
 - Conversión a tema de Shopify, Markets (COP/USD) y checkout.
 
 ## Registro de sesiones
 
+- **2026-12-01 · Santiago · tema de Shopify (no está en este repo):** 46 productos de Dropi conectados por Dropify y
+  publicados como vista previa (tienda aún con contraseña), con portadas de fondo blanco. Tema publicado con: catálogo
+  agrupado por categoría A–Z sin filtros (Santiago dirá luego cómo los quiere), mega menú con tipos simples, zoom en la
+  tarjeta completa, ficha con todo abierto y destacado de portada por estrategia (más stock y sin ventas: bolsas al
+  vacío). Pendiente: medidas y materiales (la API de Dropi no los trae) y elegir de la lista de 50 candidatos nuevos.
 - **2026-11-29 · Santiago · misma rama (3.ª tanda):** se venderá como persona natural (un socio titular; el otro por
   contrato de cuentas en participación). La dirección de notificación va solo en `politicas.html`, no en el pie.
   Pendiente: matrícula mercantil y RUT del titular para cargar nombre y NIT.

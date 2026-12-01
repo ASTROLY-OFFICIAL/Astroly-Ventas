@@ -83,6 +83,12 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-12-01 · Santiago · misma rama (4.ª tanda):** estilo de fichas «efecto wow» (pedido de Santiago): una frase
+  en negrita que pinta una escena de la vida real («Imagina los zapatos de tus hijos en un solo lugar…»), tres viñetas
+  cortas con usos concretos y la línea «Se despacha desde bodega en Colombia». Sin medidas ni materiales que no estén
+  confirmados. Se aplicó a los 14 productos de Dropi y aplica a todo producto nuevo. La API de Dropi solo entrega una
+  foto por producto; las fotos extra hay que bajarlas del panel de Dropi o pedírselas al proveedor.
+
 - **2026-12-01 · Santiago · misma rama (4.ª tanda):** el texto de envío de la ficha (`shopify/templates/product.json`
   y el tema sin publicar 189544431801) pasa a «se despacha desde una bodega en Colombia, 2 a 5 días hábiles en ciudades
   principales». Los 4 productos `aliexpress-recomendado` conservan el texto «desde el exterior, 2 a 4 semanas» con el

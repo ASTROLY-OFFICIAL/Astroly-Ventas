@@ -83,6 +83,12 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-12-01 · Santiago · misma rama (4.ª tanda):** con el visto bueno de Dylan se eliminaron de Shopify los 43
+  borradores de AliExpress que no salían rentables (incluida la funda de cojín pendiente de validar). Quedan 14 productos
+  de Dropi (etiqueta `dropi`), 4 de AliExpress con etiqueta `aliexpress-recomendado` (precios por variante aún por
+  confirmar) y el producto archivado de prueba interna. DSers puede seguir mostrándolos como importados. Idea abierta:
+  combos o kits de Dropi para repartir un solo flete.
+
 - **2026-11-30 · Santiago · misma rama (4.ª tanda):** precios. El envío de AliExpress (DSers) a Colombia sale entre
   10 y 15 USD por unidad, así que los 47 borradores de AliExpress no compiten y quedan en borrador sin tocar. Se pasa a
   Dropi como proveedor principal (bodega en Colombia, contra entrega). Flete con recaudo a Bogotá, Medellín, Cali y

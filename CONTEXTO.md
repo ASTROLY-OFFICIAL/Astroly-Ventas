@@ -87,6 +87,12 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-12-02 · Santiago · portadas del catálogo de Shopify (no está en este repo):** regla nueva: toda portada
+  va en fondo blanco (mínimo 2 fotos por producto, la portada sí o sí). 43 de 151 no tenían; 34 se arreglaron gratis
+  con el editor de imágenes de Shopify (fondo blanco, recorte y pincel blanco para borrar textos, manos y logos).
+  Pendientes 9 sin foto aprovechable: ollas 13 pzas, recipientes x6, tapete escurridor, picatodo, proyectora, lámpara
+  con palanca (solo GIF), perchero 5 niveles, dispensador de granos y espejo flexible. «Lámpara de corazón» es en
+  realidad una lámpara UV de uñas: corregir o retirar. Detalle en `fotos-productos/portadas-blancas.md`.
 - **2026-12-02 · Santiago · catálogo de Shopify (no está en este repo):** catálogo llevado a 151 productos activos,
   como pidió Santiago («ya después miraremos cuáles tienen defectos»). 52 productos nuevos de Dropi (organizadores,
   lámparas, decoración, baño, tocador y cocina) creados con textos y precio de Astroly, publicados en la vista previa
@@ -149,22 +155,7 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 - **2026-11-28 · Santiago · rama `diseno-v2`:** vuelta al sistema de diseño de la v2 (gris/negro, vidrio, bordes
   redondeados, portada con tarjeta de redes e intro del isotipo). La mascota pasa a ser Astro, una estrellita de
   8 bits que cuelga de su hilo. Se quitaron la lámpara luna, el panel de cifras y el gato.
-- **2026-11-27 · Santiago · rama `portada-zafiro` (2.ª tanda):** la lámpara pasa a ser una lámpara luna realista
-  (texturas de relieve, cráteres y brillo propias en `assets/img/luna-*.jpg`, base de madera, halo cálido); panel de
-  datos con recuadro de fondo y números que suben; gato en 8 bits naranja brasa con collar perla y contorno grueso
-  (mismas reacciones, efectos en píxeles); menú en zafiro sobre una página más oscura y logo en blanco perla. Por decisión de Santiago, el panel de cifras
-  queda oculto (`showStats: false` en `data.js`) hasta tener ventas y reseñas reales.
-- **2026-11-27 · Santiago · rama `portada-zafiro`:** portada nueva con la lámpara 3D mate (levita, se desarma en
-  esquema de piezas, pop-out) y ventas/calificación de ejemplo; paleta zafiro profundo / blanco perla / naranja brasa;
-  la araña se reemplazó por un gato de casa en vector (elegido por Santiago entre mochi, gato y planetita). Se retiró la
-  intro 3D del isotipo (`hero3d.js`).
-- **2026-11-27 · Santiago · rama `paleta-marfil`:** paleta marfil antiguo / negro piano / turquesa surf en todos los
-  elementos y en la mascota; esquinas rectas (2–4 px); barra lateral en negro piano. Se agregó este sistema de
-  memoria (`AGENTS.md`, `CONTEXTO.md`, `CONTRIBUTING.md`, plantillas) copiado del landing de Astroly.
-- **2026-11-26 · Santiago · PR #1 (integrado):** rediseño v2: catálogo tipo tienda, barra lateral, página de cuenta,
-  portada compacta, mascota más gruesa con hilo de telaraña. Publicado en Vercel.
-- **2026-11-26 · Santiago:** primera versión (inicio y catálogo en un recorrido, ficha, carrito, mascota e intro 3D).
 
 ## Historia resumida
 
-(Vacío por ahora.)
+- **2026-11-26 a 11-27:** primera versión y rediseño v2 (PR #1, Vercel); pruebas de paleta marfil y zafiro, portada con lámpara 3D y mascota gato; se creó este sistema de memoria.

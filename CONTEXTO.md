@@ -90,9 +90,10 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 - **2026-12-02 · Santiago · portadas del catálogo de Shopify (no está en este repo):** regla nueva: toda portada
   va en fondo blanco (mínimo 2 fotos por producto, la portada sí o sí). 43 de 151 no tenían; 34 se arreglaron gratis
   con el editor de imágenes de Shopify (fondo blanco, recorte y pincel blanco para borrar textos, manos y logos).
-  Pendientes 9 sin foto aprovechable: ollas 13 pzas, recipientes x6, tapete escurridor, picatodo, proyectora, lámpara
-  con palanca (solo GIF), perchero 5 niveles, dispensador de granos y espejo flexible. «Lámpara de corazón» pasó a
+  Pendientes 8 sin foto aprovechable: ollas 13 pzas, recipientes x6, tapete escurridor, picatodo, proyectora,
+  perchero 5 niveles, dispensador de granos y espejo flexible. «Lámpara de corazón» pasó a
   «Lámpara UV para uñas en forma de corazón» (colección Baño). Zapatero redondo: foto de 225 px, falta una más grande.
+  Lámpara con palanca: portada sacada de un cuadro de su GIF; el GIF sigue como 2.ª foto.
   Detalle en `fotos-productos/portadas-blancas.md`.
 - **2026-12-02 · Santiago · catálogo de Shopify (no está en este repo):** catálogo llevado a 151 productos activos,
   como pidió Santiago («ya después miraremos cuáles tienen defectos»). 52 productos nuevos de Dropi (organizadores,

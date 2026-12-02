@@ -87,6 +87,12 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-12-02 · Santiago · catálogo de Shopify (no está en este repo):** catálogo llevado a 151 productos activos,
+  como pidió Santiago («ya después miraremos cuáles tienen defectos»). 52 productos nuevos de Dropi (organizadores,
+  lámparas, decoración, baño, tocador y cocina) creados con textos y precio de Astroly, publicados en la vista previa
+  y vinculados en Dropify; tipo de producto restaurado. Precio con la misma regla: sugerido de Dropi con piso de unos
+  15.000 de ganancia neta (13 quedaron en el piso). No se revisaron reseñas una por una: Santiago revisará defectos.
+  Detalle en la carpeta del proyecto `dropi/tanda-150.md`.
 - **2026-12-02 · Santiago · tema de Shopify (no está en este repo):** Santiago aprobó los 50 candidatos de Dropi.
   Se crearon, se publicaron en la vista previa (tienda aún con contraseña) y se vincularon en Dropify con título,
   descripción y precio de Astroly; luego se restauró el tipo de producto para que vuelvan a sus colecciones. Las

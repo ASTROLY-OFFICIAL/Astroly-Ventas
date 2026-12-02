@@ -86,6 +86,11 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-12-02 · Santiago · tema Shopify (fuera de este repo):** se eligió Judge.me (plan gratis) para reseñas reales
+  con estrellas, texto y fotos. Se activó en el tema "Astroly loot" de Shopify: bloque de reseñas y estrellas bajo el
+  título en la ficha. Decisión: no importar reseñas de AliExpress, Mercado Libre ni otros sitios como si fueran de
+  clientes (publicidad engañosa). Pendiente: publicar el tema y configurar en Judge.me el correo en español y el premio
+  por foto.
 - **2026-11-29 · Santiago · misma rama (3.ª tanda):** se venderá como persona natural (un socio titular; el otro por
   contrato de cuentas en participación). La dirección de notificación va solo en `politicas.html`, no en el pie.
   Pendiente: matrícula mercantil y RUT del titular para cargar nombre y NIT.

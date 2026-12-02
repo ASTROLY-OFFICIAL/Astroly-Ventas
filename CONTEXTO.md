@@ -82,8 +82,7 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   textos de `legal.js` con un abogado cuando se pueda.
 - Usuarios reales de redes sociales (hoy `@astroly.ventas` es provisional).
 - Medidas y materiales reales de cada producto en la ficha (hoy la sección se oculta si no hay dato).
-- Decidir cómo se verán los filtros del catálogo. Revisar precios de los 50 productos nuevos que quedaron por encima
-  del sugerido de Dropi.
+- Decidir cómo se verán los filtros del catálogo.
 - Conversión a tema de Shopify, Markets (COP/USD) y checkout.
 
 ## Registro de sesiones
@@ -93,7 +92,8 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   descripción y precio de Astroly; luego se restauró el tipo de producto para que vuelvan a sus colecciones. Las
   cucharas quedaron en borrador porque la foto de Dropi está rota. 39 de los 50 quedaron por encima del precio sugerido
   de Dropi con la fórmula de margen. Tipos del mega menú ampliados (Cuchillos, Tablas, Ollas, Café y bebidas, Gorras,
-  Cestas…), publicados con el visto bueno de Santiago.
+  Cestas…), publicados con el visto bueno de Santiago. Precios de los nuevos bajados al sugerido de Dropi con
+  un piso de unos 15.000 de ganancia neta por pedido (regla elegida por Santiago: bajar pero con ganancia razonable).
 - **2026-12-01 · Santiago · tema de Shopify (no está en este repo):** 46 productos de Dropi conectados por Dropify y
   publicados como vista previa (tienda aún con contraseña), con portadas de fondo blanco. Tema publicado con: catálogo
   agrupado por categoría A–Z sin filtros (Santiago dirá luego cómo los quiere), mega menú con tipos simples, zoom en la

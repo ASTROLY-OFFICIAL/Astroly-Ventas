@@ -93,7 +93,7 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 - **2026-12-03 · Santiago · tema de Shopify (no está en este repo):** menú lateral abierto y ocultable, filtros
   simples, gran menú que prioriza lo elegido, Promociones en lugar de Novedades y "Características" en la ficha
-  (132 productos, solo con datos del proveedor). Guardado en el tema, falta publicarlo. Cuentas: Shopify pide correo y
+  (132 productos, solo con datos del proveedor). Publicado con el sí de Santiago. Cuentas: Shopify pide correo y
   código de 6 dígitos, sin contraseña; la clave de la tienda no influye. Sin datos: cesto ropa sucia, cortina, dispensador
   de agua, 2 astronautas, lámpara geométrica, lámpara UV, 4 organizadores, repisa 2 niveles, mouse pad, set de
   aceite y zapatero redondo. Revisar si son otro producto: espejo flexible, mini chimenea (etanol), organizador de

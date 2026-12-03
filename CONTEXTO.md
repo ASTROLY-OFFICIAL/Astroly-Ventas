@@ -29,9 +29,9 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   historial de git si se quieren retomar.
 - **Catálogo primero:** textos cortos y títulos pequeños; sin palabras gigantes de fondo. Del kit de Astroly se
   usan tipografías (Urbanist, Geist Mono), color monocromo y efectos (vidrio, movimiento); no su composición de landing.
-- **Navegación:** en PC, barra superior con botón de tres líneas ("Menú"), marca, moneda, tema y carrito; el menú
-  lateral (Inicio, Categoría, Tú, Carrito) está oculto y se abre desde la izquierda. En la portada, antes de buscar en
-  las cajas, Astro señala a la izquierda y dice "Más opciones a la izquierda" mientras el botón parpadea (solo PC).
+- **Navegación:** en PC, barra superior con botón de tres líneas ("Menú"), marca, moneda, tema y carrito. En el tema
+  de Shopify (2026-12-03, pedido de Santiago) el menú lateral (Inicio, Categoría, Tú, Carrito) queda **abierto y fijo**
+  por defecto; el botón lo oculta y el navegador recuerda la elección. Astro solo señala el menú si está oculto.
   En celular, barra inferior con las mismas cuatro opciones.
 - **Catálogo:** esquinas totalmente rectas (solo la sección del catálogo); en PC tarjetas ~30 % más grandes (unos
   250 px de ancho, 5 columnas a 1440 px). Plantilla para el socio en `data.js` con fotos reales, tonos y categorías
@@ -62,6 +62,10 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   `assets/img/isotipo-contra.svg`). Ambos aprobados por Santiago. Se edita en `CONFIG.brand` de `data.js`.
 - **Márgenes:** el mismo espacio a izquierda y derecha en PC (el carril de la mascota también a la izquierda).
 - **Menú en PC:** además del botón, se abre al llevar el cursor al borde izquierdo y se cierra al sacarlo del menú.
+- **Catálogo en Shopify (2026-12-03):** barra de filtros pequeña en la cabecera (Categoría, Precio, Ordenar y "Quitar
+  filtros"). Lo elegido en el gran menú ya no oculta lo demás: va primero ("Primero: X") y después el resto del catálogo.
+  La fila "Novedades" pasó a "Promociones": solo aparece si algún producto tiene precio de comparación real.
+  Ficha con bloque "Características" desde el metacampo `custom.caracteristicas` (lista "Dato: valor").
 - **Componentes de tienda:** mega menú "Categorías" en la barra superior de PC (no en la página de cuenta) (todas las categorías con productos,
   el destacado, catálogo completo y buscador; en celular hace ese papel el panel Categoría), tarjeta de producto,
   panel lateral del carrito, barra fija de compra en la ficha (aparece al pasar el botón de añadir) y migas de pan
@@ -81,12 +85,19 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 - **Matrícula mercantil de Dylan** (titular) antes de vender; luego revisar inscripción en el RIT de Bogotá. Revisar los
   textos de `legal.js` con un abogado cuando se pueda.
 - Usuarios reales de redes sociales (hoy `@astroly.ventas` es provisional).
-- Medidas y materiales reales de cada producto en la ficha (hoy la sección se oculta si no hay dato).
-- Decidir cómo se verán los filtros del catálogo.
+- Características: 132 de 151 productos ya las tienen; faltan 19 (15 sin datos del proveedor y 4 cuya descripción no
+  coincide con el proveedor: espejo flexible, mini chimenea, organizador de documentos y pelador). Detalle en el registro.
 - Conversión a tema de Shopify, Markets (COP/USD) y checkout.
 
 ## Registro de sesiones
 
+- **2026-12-03 · Santiago · tema de Shopify (no está en este repo):** menú lateral abierto y ocultable, filtros
+  simples, gran menú que prioriza lo elegido, Promociones en lugar de Novedades y "Características" en la ficha
+  (132 productos, solo con datos del proveedor). Guardado en el tema, falta publicarlo. Cuentas: Shopify pide correo y
+  código de 6 dígitos, sin contraseña; la clave de la tienda no influye. Sin datos: cesto ropa sucia, cortina, dispensador
+  de agua, 2 astronautas, lámpara geométrica, lámpara UV, 3 organizadores VA/VX, repisa 2 niveles, mouse pad, set de
+  aceite y zapatero redondo. Revisar si son otro producto: espejo flexible, mini chimenea (etanol), organizador de
+  documentos (el del proveedor es para carro) y pelador (el del proveedor es eléctrico).
 - **2026-12-02 · Santiago · portadas del catálogo de Shopify (no está en este repo):** regla nueva: toda portada
   va en fondo blanco (mínimo 2 fotos por producto, la portada sí o sí). 43 de 151 no tenían; 34 se arreglaron gratis
   con el editor de imágenes de Shopify (fondo blanco, recorte y pincel blanco para borrar textos, manos y logos).
@@ -150,14 +161,8 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   cuenta en PC y 390×844, claro y noche. Móvil más compacto: Astro posada sobre la barra inferior, promoción encima de la
   escena, filtros en una fila, relacionados en carrusel, cuenta en dos columnas; carrito vacío más corto y con el globo
   junto a Astro; se corrigió un desborde de 2 px en la cuenta. Pendiente: pasarlo al tema de Shopify.
-- **2026-11-28 · Santiago · rama `diseno-v2` (2.ª tanda):** catálogo más denso tipo marketplace y esquinas menos
-  curvas; Astro pasa a negra con ojos blancos, sin hilo: escarcha, paracaídas al bajar y jetpack al subir; portada
-  compacta con título general y escena 8 bits de las cajas con la promoción. Se retiraron `hero3d.js` y three.js.
-  El tema de Shopify del socio (1.1.0, zafiro) todavía no tiene estos cambios.
-- **2026-11-28 · Santiago · rama `diseno-v2`:** vuelta al sistema de diseño de la v2 (gris/negro, vidrio, bordes
-  redondeados, portada con tarjeta de redes e intro del isotipo). La mascota pasa a ser Astro, una estrellita de
-  8 bits que cuelga de su hilo. Se quitaron la lámpara luna, el panel de cifras y el gato.
 
 ## Historia resumida
 
+- **2026-11-28 (rama `diseno-v2`):** vuelta al diseño v2, Astro como estrellita de 8 bits y catálogo denso tipo marketplace; se retiraron la lámpara luna, el gato y three.js.
 - **2026-11-26 a 11-27:** primera versión y rediseño v2 (PR #1, Vercel); pruebas de paleta marfil y zafiro, portada con lámpara 3D y mascota gato; se creó este sistema de memoria.

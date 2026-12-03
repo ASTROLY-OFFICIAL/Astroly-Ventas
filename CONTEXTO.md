@@ -95,7 +95,7 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   simples, gran menú que prioriza lo elegido, Promociones en lugar de Novedades y "Características" en la ficha
   (132 productos, solo con datos del proveedor). Guardado en el tema, falta publicarlo. Cuentas: Shopify pide correo y
   código de 6 dígitos, sin contraseña; la clave de la tienda no influye. Sin datos: cesto ropa sucia, cortina, dispensador
-  de agua, 2 astronautas, lámpara geométrica, lámpara UV, 3 organizadores VA/VX, repisa 2 niveles, mouse pad, set de
+  de agua, 2 astronautas, lámpara geométrica, lámpara UV, 4 organizadores, repisa 2 niveles, mouse pad, set de
   aceite y zapatero redondo. Revisar si son otro producto: espejo flexible, mini chimenea (etanol), organizador de
   documentos (el del proveedor es para carro) y pelador (el del proveedor es eléctrico).
 - **2026-12-02 · Santiago · portadas del catálogo de Shopify (no está en este repo):** regla nueva: toda portada

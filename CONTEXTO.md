@@ -102,7 +102,7 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   El organizador para carro pasó a la colección Orden en casa, como eligió Santiago (en el gran menú, grupo
   Organizadores; publicado con su sí). El set de aceite tenía de portada
   una captura de Google y el proveedor no tiene otra foto; Santiago halló la foto de catálogo en fondo blanco y quedó de
-  portada (las anteriores siguen detrás).
+  portada; la captura de Google se quitó del producto con su sí (sigue en Archivos de Shopify).
 - **2026-12-03 · Santiago · tema de Shopify (no está en este repo):** menú lateral abierto y ocultable, filtros
   simples, gran menú que prioriza lo elegido, Promociones en lugar de Novedades y "Características" en la ficha
   (132 productos, solo con datos del proveedor). Publicado con el sí de Santiago. Cuentas: Shopify pide correo y

@@ -66,6 +66,7 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   filtros"). Lo elegido en el gran menú ya no oculta lo demás: va primero ("Primero: X") y después el resto del catálogo.
   La fila "Novedades" pasó a "Promociones": solo aparece si algún producto tiene precio de comparación real.
   Ficha con bloque "Características" desde el metacampo `custom.caracteristicas` (lista "Dato: valor").
+  El gran menú "Categorías" se abre y se cierra solo con clic (2026-12-04: al pasar el cursor se abría sin querer).
 - **Componentes de tienda:** mega menú "Categorías" en la barra superior de PC (no en la página de cuenta) (todas las categorías con productos,
   el destacado, catálogo completo y buscador; en celular hace ese papel el panel Categoría), tarjeta de producto,
   panel lateral del carrito, barra fija de compra en la ficha (aparece al pasar el botón de añadir) y migas de pan
@@ -85,12 +86,17 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 - **Matrícula mercantil de Dylan** (titular) antes de vender; luego revisar inscripción en el RIT de Bogotá. Revisar los
   textos de `legal.js` con un abogado cuando se pueda.
 - Usuarios reales de redes sociales (hoy `@astroly.ventas` es provisional).
-- Características: 132 de 151 productos ya las tienen; faltan 19 (15 sin datos del proveedor y 4 cuya descripción no
-  coincide con el proveedor: espejo flexible, mini chimenea, organizador de documentos y pelador). Detalle en el registro.
+- Características: los 151 productos ya las tienen. Las de 19 salen de sus fotos y de otros vendedores, sin medidas
+  cuando no había una fuente fiable; confirmarlas con el proveedor cuando se pueda.
 - Conversión a tema de Shopify, Markets (COP/USD) y checkout.
 
 ## Registro de sesiones
 
+- **2026-12-04 · Santiago · tema y catálogo de Shopify (no está en este repo):** el gran menú abre solo con clic
+  (guardado, falta publicar). Características para los 19 que faltaban, sacadas de sus fotos, del texto del proveedor
+  y de otros vendedores (Mercado Libre no deja leer sus páginas). Las fotos confirman que 4 fichas describen otro
+  producto (espejo de maquillaje LED, chimenea de bioetanol, organizador para carro, pelador eléctrico) y 2 tienen
+  frases erradas (canasta colgante, zapatero de aros); corregir sus títulos y textos espera el sí de Santiago.
 - **2026-12-03 · Santiago · tema de Shopify (no está en este repo):** menú lateral abierto y ocultable, filtros
   simples, gran menú que prioriza lo elegido, Promociones en lugar de Novedades y "Características" en la ficha
   (132 productos, solo con datos del proveedor). Publicado con el sí de Santiago. Cuentas: Shopify pide correo y

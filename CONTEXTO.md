@@ -99,7 +99,7 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   producto (espejo de maquillaje LED, chimenea de bioetanol, organizador para carro, pelador eléctrico) y 2 tienen
   frases erradas (canasta colgante, zapatero de aros); con el sí de Santiago se corrigieron títulos y textos.
   El organizador para carro pasó a la colección Orden en casa, como eligió Santiago (en el gran menú, grupo
-  Organizadores: cambio guardado en el tema, falta publicarlo). La portada del set de aceite es
+  Organizadores; publicado con su sí). La portada del set de aceite es
   una captura de Google y el proveedor no tiene otra foto: se le pidieron 1 o 2 fotos reales para hacerla en fondo blanco.
 - **2026-12-03 · Santiago · tema de Shopify (no está en este repo):** menú lateral abierto y ocultable, filtros
   simples, gran menú que prioriza lo elegido, Promociones en lugar de Novedades y "Características" en la ficha

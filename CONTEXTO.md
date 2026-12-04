@@ -93,10 +93,10 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 ## Registro de sesiones
 
 - **2026-12-04 · Santiago · tema y catálogo de Shopify (no está en este repo):** el gran menú abre solo con clic
-  (guardado, falta publicar). Características para los 19 que faltaban, sacadas de sus fotos, del texto del proveedor
+  (publicado). Características para los 19 que faltaban, sacadas de sus fotos, del texto del proveedor
   y de otros vendedores (Mercado Libre no deja leer sus páginas). Las fotos confirman que 4 fichas describen otro
   producto (espejo de maquillaje LED, chimenea de bioetanol, organizador para carro, pelador eléctrico) y 2 tienen
-  frases erradas (canasta colgante, zapatero de aros); corregir sus títulos y textos espera el sí de Santiago.
+  frases erradas (canasta colgante, zapatero de aros); con el sí de Santiago se corrigieron títulos y textos.
 - **2026-12-03 · Santiago · tema de Shopify (no está en este repo):** menú lateral abierto y ocultable, filtros
   simples, gran menú que prioriza lo elegido, Promociones en lugar de Novedades y "Características" en la ficha
   (132 productos, solo con datos del proveedor). Publicado con el sí de Santiago. Cuentas: Shopify pide correo y

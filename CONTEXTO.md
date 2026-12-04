@@ -88,7 +88,8 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 - Usuarios reales de redes sociales (hoy `@astroly.ventas` es provisional).
 - Características: los 151 productos ya las tienen. Las de 19 salen de sus fotos y de otros vendedores, sin medidas
   cuando no había una fuente fiable; confirmarlas con el proveedor cuando se pueda.
-- Portada del set de aceite (dispensador + aceite): esperar fotos reales de Santiago y hacerla en fondo blanco.
+- Set de aceite y condimentos: su portada es una foto de catálogo que Santiago halló en otros almacenes; cambiarla por
+  una foto propia o del proveedor cuando haya.
 - Conversión a tema de Shopify, Markets (COP/USD) y checkout.
 
 ## Registro de sesiones
@@ -99,8 +100,9 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   producto (espejo de maquillaje LED, chimenea de bioetanol, organizador para carro, pelador eléctrico) y 2 tienen
   frases erradas (canasta colgante, zapatero de aros); con el sí de Santiago se corrigieron títulos y textos.
   El organizador para carro pasó a la colección Orden en casa, como eligió Santiago (en el gran menú, grupo
-  Organizadores; publicado con su sí). La portada del set de aceite es
-  una captura de Google y el proveedor no tiene otra foto: se le pidieron 1 o 2 fotos reales para hacerla en fondo blanco.
+  Organizadores; publicado con su sí). El set de aceite tenía de portada
+  una captura de Google y el proveedor no tiene otra foto; Santiago halló la foto de catálogo en fondo blanco y quedó de
+  portada (las anteriores siguen detrás).
 - **2026-12-03 · Santiago · tema de Shopify (no está en este repo):** menú lateral abierto y ocultable, filtros
   simples, gran menú que prioriza lo elegido, Promociones en lugar de Novedades y "Características" en la ficha
   (132 productos, solo con datos del proveedor). Publicado con el sí de Santiago. Cuentas: Shopify pide correo y

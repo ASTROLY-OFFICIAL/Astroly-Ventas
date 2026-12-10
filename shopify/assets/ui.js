@@ -13,10 +13,17 @@ export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const page = () => document.body.dataset.page;
 
+// Tarjetas: unos 280 px en PC y media pantalla en celular. La ficha pide la foto grande (PIC_BIG).
+const PIC_WIDTHS = [360, 540, 720, 900];
+const PIC_SIZES = "(min-width: 900px) 280px, 50vw";
+export const PIC_BIG = "(min-width: 900px) 560px, 100vw";
 // Imagen de un producto: su foto real si la tiene (data.js → fotos) o, mientras tanto, su ilustración.
-export function pic(p, tone = p.tones[0], i = 0) {
+export function pic(p, tone = p.tones[0], i = 0, sizes = PIC_SIZES) {
   const f = photosOf(p, tone)[i];
-  return f ? `<img class="art photo" src="${esc(f)}" alt="" loading="lazy" decoding="async">` : artSVG(p.art, tone);
+  if (!f) return artSVG(p.art, tone);
+  // Varios tamaños de la misma foto (CDN de Shopify): el navegador baja el más liviano que se vea nítido.
+  const set = /[?&]width=\d+/.test(f) ? ` srcset="${PIC_WIDTHS.map(w => `${esc(f.replace(/([?&])width=\d+/, `$1width=${w}`))} ${w}w`).join(", ")}" sizes="${sizes}"` : "";
+  return `<img class="art photo" src="${esc(f)}"${set} alt="" loading="lazy" decoding="async">`;
 }
 
 export const ICON = {

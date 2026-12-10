@@ -1,5 +1,5 @@
 // Ficha de producto: vistas, tono, cantidad y un botón de añadir con respuesta visible.
-import {shell, $, $$, esc, ICON, card, bindCards, reduce, store, artSVG, pic, TONES, TONE_NAMES, collectionName, flyToCart, hasTones, photosOf, typeOf} from 'astroly/ui.js';
+import {shell, $, $$, esc, ICON, card, bindCards, reduce, store, artSVG, pic, TONES, TONE_NAMES, collectionName, flyToCart, hasTones, photosOf, typeOf, PIC_BIG} from 'astroly/ui.js';
 import {PRODUCTS, byId, priceOf, R, defaultTone, isAvailable} from 'astroly/data.js';
 import {recordView, watchSearch} from 'astroly/interes.js';
 
@@ -32,7 +32,7 @@ function drawArt(swap = true) {
   const ph = photos();
   stage.classList.toggle('has-photo', ph.length > 0);
   if (view >= (ph.length || VIEWS.length)) view = 0;
-  artBox.innerHTML = ph.length ? pic(p, tone, view) : artSVG(p.art, tone);
+  artBox.innerHTML = ph.length ? pic(p, tone, view, PIC_BIG) : artSVG(p.art, tone);
   if (swap) { artBox.classList.remove('is-swap'); void artBox.offsetWidth; artBox.classList.add('is-swap'); }
   thumbs.innerHTML = ph.length
     ? (ph.length > 1 ? ph.map((_, i) => `<button type="button" aria-pressed="${i === view}" aria-label="Foto ${i + 1}">${pic(p, tone, i)}</button>`).join('') : '')
@@ -40,7 +40,7 @@ function drawArt(swap = true) {
 }
 function setView(i) {
   view = i; stage.dataset.view = photos().length ? 'foto' : i;
-  if (photos().length) artBox.innerHTML = pic(p, tone, i);
+  if (photos().length) artBox.innerHTML = pic(p, tone, i, PIC_BIG);
   $$('button', thumbs).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
 }
 thumbs.addEventListener('click', e => {

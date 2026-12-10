@@ -91,6 +91,9 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-12-10 · Santiago · misma rama (2.ª tanda):** a Santiago no le cargaron algunas portadas. En Shopify las 151
+  tienen su foto lista; las tarjetas bajaban siempre la foto de 900 px. Ahora `pic()` en `ui.js` ofrece 360–900 px
+  (srcset del CDN de Shopify) y el navegador baja la más liviana que se vea nítida; la ficha pide la grande (`PIC_BIG`).
 - **2026-12-10 · Santiago · rama `claude/project-thread-y0ioba`:** catálogo dinámico en el tema de Shopify (en vivo:
   "Astroly loot · PR 12"). Por defecto todos los productos al azar, distinto en cada visita; el orden por categoría,
   precio o nombre pasa al botón "Filtros" junto con categoría y precio. "Para ti" arriba del catálogo: la primera

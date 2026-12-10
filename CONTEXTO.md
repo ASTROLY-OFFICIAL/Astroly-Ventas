@@ -88,7 +88,7 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   "Astroly loot · PR 12"). Por defecto todos los productos al azar, distinto en cada visita; el orden por categoría,
   precio o nombre pasa al botón "Filtros" junto con categoría y precio. "Para ti" arriba del catálogo: la primera
   búsqueda del cliente y sus relacionados (más lo que vio), guardado solo en su navegador (`shopify/assets/interes.js`).
-  Relacionados de la ficha: mismo tipo primero y al azar. Guardado en el tema; falta publicarlo con el sí de Santiago.
+  Relacionados de la ficha: mismo tipo primero y al azar. Publicado el 2026-12-10 con el sí de Santiago.
 - **2026-12-01 · Santiago · misma rama (4.ª tanda):** meta nueva: 50 productos con Dropi y luego más de 100 con otros
   proveedores. Reseñas: se leen de Mercado Libre con Composio `FIRECRAWL_SEARCH` («site:mercadolibre.com.co …
   calificación opiniones»); son de productos iguales o parecidos, no del proveedor de Dropi. Mejor calificados:

@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110"><defs><mask id="m"><rect width="120" height="110" fill="#fff"/><path transform="translate(24 23) scale(.6)" fill="#000" d="M22 8H98Q119 8 108 27L73 86Q60 108 47 86L12 27Q1 8 22 8Z"/></mask></defs><circle cx="60" cy="55" r="50" fill="#111315" mask="url(#m)"/></svg>

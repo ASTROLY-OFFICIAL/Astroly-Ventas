@@ -1,0 +1,9 @@
+<nav class="crumbs" aria-label="Ruta"><a href="{{ routes.root_url }}">Inicio</a><span>/</span><span aria-current="page">Categorías</span></nav>
+<div class="page-content">
+  <h1>Categorías</h1>
+  <ul class="col-list">
+    {%- for c in collections -%}{%- unless c.handle == 'frontpage' -%}
+      <li><a class="glass" href="{{ c.url }}"><strong>{{ c.title | escape }}</strong><span class="mono">{{ c.products_count }}</span></a></li>
+    {%- endunless -%}{%- endfor -%}
+  </ul>
+</div>

@@ -1,0 +1,48 @@
+{%- comment -%} Portada compacta: título a la izquierda y la escena 8 bits de Astro a la derecha; debajo, Novedades. {%- endcomment -%}
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    {%- if section.settings.pill != blank %}<span class="pill">{{ section.settings.pill | escape }}</span>{% endif %}
+    <h1 id="hero-title">{{ section.settings.title | escape }}</h1>
+    {%- if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif %}
+    <div class="hero-actions"><a class="button" href="#catalogo">{{ section.settings.button | escape }}</a>{% if section.settings.show_new %}<a class="text-link" href="#novedades">{{ section.settings.new_title | escape }}</a>{% endif %}</div>
+  </div>
+  <div class="hero-scene" data-mascot-scene>
+    <p class="scene-say" data-scene-say aria-hidden="true">{{ section.settings.hint | escape }}</p>
+    <a class="scene-item" data-scene-item href="#" tabindex="-1" aria-hidden="true"></a>
+    <aside class="promo" data-promo aria-live="polite">
+      <a class="promo-pic" data-promo-link data-promo-pic href="#" tabindex="-1" aria-hidden="true"></a>
+      <div class="promo-info">
+        <span class="promo-label mono" data-promo-label></span>
+        <strong class="promo-name" data-promo-name></strong>
+        <span class="promo-offer" data-promo-offer hidden></span>
+        <div class="promo-row"><span data-promo-price></span></div>
+        <div class="promo-row"><a class="button small" data-promo-link href="#">Ver producto</a><button type="button" class="link-btn" data-promo-add>Agregar</button></div>
+      </div>
+    </aside>
+  </div>
+</section>
+{%- if section.settings.show_new %}
+<section class="row-section" id="novedades" aria-labelledby="new-title">
+  <div class="section-head">
+    <h2 id="new-title">{{ section.settings.new_title | escape }}</h2>
+    <div class="row-arrows"><button type="button" class="icon-btn" data-row="-1" aria-label="Anteriores"></button><button type="button" class="icon-btn" data-row="1" aria-label="Siguientes"></button></div>
+  </div>
+  <div class="row-track"></div>
+</section>
+{%- endif %}
+{% schema %}
+{
+  "name": "Portada de Astro",
+  "settings": [
+    {"type": "text", "id": "pill", "label": "Etiqueta", "default": "astroly · tienda en línea"},
+    {"type": "text", "id": "title", "label": "Título", "default": "Encuentra lo que buscas"},
+    {"type": "textarea", "id": "text", "label": "Texto", "default": "Productos elegidos uno a uno para tu casa, tu escritorio y tu día a día. Pago seguro en línea."},
+    {"type": "text", "id": "button", "label": "Botón", "default": "Ver catálogo"},
+    {"type": "text", "id": "hint", "label": "Lo que dice Astro al señalar el menú (PC)", "default": "Más opciones a la izquierda"},
+    {"type": "checkbox", "id": "show_new", "label": "Mostrar Novedades", "default": true},
+    {"type": "text", "id": "new_title", "label": "Título de Novedades", "default": "Novedades"},
+    {"type": "paragraph", "content": "El producto que encuentra Astro se elige en Configuración del tema → Portada."}
+  ],
+  "presets": [{"name": "Portada de Astro"}]
+}
+{% endschema %}

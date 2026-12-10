@@ -1,0 +1,80 @@
+{%- liquid
+  assign heading = section.settings.title
+  if request.page_type == 'collection' and collection.handle != 'all'
+    assign heading = collection.title
+  elsif request.page_type == 'search'
+    assign heading = 'Resultados'
+  endif
+-%}
+<section class="catalog" id="catalogo" aria-labelledby="catalog-title">
+  <div class="catalog-bar">
+    <div class="section-head">
+      <h2 id="catalog-title">{{ heading | escape }} <span class="results mono" aria-live="polite"></span></h2>
+      {%- if section.settings.show_filters %}
+      <div class="f-menu" data-filters>
+        <button type="button" class="f-toggle" data-f-toggle aria-expanded="false" aria-controls="f-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          <span>{{ section.settings.filters_label | escape }}</span><span class="f-count mono" data-f-count hidden></span>
+        </button>
+        <div class="f-panel" id="f-panel" data-f-panel role="group" aria-label="Filtrar y ordenar el catálogo" hidden>
+          <label class="fsel"><span>Ordenar</span><select data-f="sort">
+            <option value="">Al azar</option>
+            <option value="cat">Por categoría</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+            <option value="name">Nombre A–Z</option>
+          </select></label>
+          <label class="fsel"><span>Categoría</span><select data-f="col"><option value="">Todas</option></select></label>
+          <label class="fsel"><span>Precio</span><select data-f="price">
+            <option value="">Todos</option>
+            <option value="0-60000">Hasta $60.000</option>
+            <option value="60000-80000">$60.000 a $80.000</option>
+            <option value="80000-100000">$80.000 a $100.000</option>
+            <option value="100000-">Más de $100.000</option>
+          </select></label>
+          <button type="button" class="text-link f-clear" data-f-clear hidden>Quitar filtros</button>
+        </div>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+  <div class="grid"></div>
+  <div class="catalog-empty" hidden><p>{{ section.settings.empty | escape }}</p><button type="button" class="text-link" data-reset>Ver todo el catálogo</button></div>
+  <noscript><p><a class="button" href="{{ routes.all_products_collection_url }}">Ver todos los productos</a></p></noscript>
+</section>
+<style>
+  .f-menu{position:relative}
+  .f-toggle{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border:1px solid var(--line);background:var(--c-bg);color:var(--ink);font:600 13px/1 var(--sans);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+  .f-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+  .f-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .f-menu.is-open .f-toggle,.f-toggle:has(.f-count:not([hidden])){border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
+  @media(hover:hover){.f-toggle:hover{border-color:var(--ink)}}
+  .f-count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;background:var(--acc);color:var(--acc-ink);font-size:11px;font-weight:700}
+  .f-count[hidden]{display:none}
+  .f-panel{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:grid;gap:8px;width:280px;padding:12px;border:1px solid var(--ink);background:var(--c-bg);box-shadow:0 14px 34px rgba(0,0,0,.16)}
+  .f-panel[hidden]{display:none}
+  .f-panel .fsel{display:flex;justify-content:space-between;height:38px}
+  .f-panel .fsel select{flex:1;max-width:none;text-align:right}
+  .f-panel .f-clear{justify-self:start;margin-top:2px}
+  .grid .cat-title .for-you-why{color:var(--muted);font-size:12.5px;font-weight:400}
+  .grid .cat-title .for-you-off{margin-left:auto;font-size:12px;font-weight:500}
+  @media (max-width:899px){
+    .catalog-bar .section-head{flex-wrap:nowrap}
+    .f-menu{position:static}
+    .f-panel{left:var(--gutter,16px);right:var(--gutter,16px);top:calc(100% + 4px);width:auto}
+    .grid .cat-title{flex-wrap:wrap}
+    .grid .cat-title .for-you-why{order:3;flex-basis:100%}
+  }
+</style>
+{% schema %}
+{
+  "name": "Catálogo",
+  "settings": [
+    {"type": "text", "id": "title", "label": "Título", "default": "Catálogo"},
+    {"type": "checkbox", "id": "show_filters", "label": "Mostrar el botón de filtros (orden, categoría y precio)", "default": true},
+    {"type": "text", "id": "filters_label", "label": "Texto del botón de filtros", "default": "Filtros"},
+    {"type": "text", "id": "empty", "label": "Texto sin resultados", "default": "No encontramos productos con esa búsqueda o esos filtros."}
+  ],
+  "presets": [{"name": "Catálogo"}]
+}
+{% endschema %}

@@ -1,0 +1,69 @@
+{%- comment -%}
+  Datos que lee assets/data.js: productos, colecciones, carrito, rutas, políticas y ajustes del tema.
+  Se pinta una sola vez, al final del layout.
+{%- endcomment -%}
+<script type="application/json" id="astroly-data">
+{
+  "shop": {"name": {{ shop.name | json }}},
+  "routes": {"root": {{ routes.root_url | json }}, "cart": {{ routes.cart_url | json }}, "account": {{ routes.account_url | json }}},
+  "assets": {
+    "isotipo.svg": {{ 'isotipo.svg' | asset_url | json }},
+    "isotipo-oscuro.svg": {{ 'isotipo-oscuro.svg' | asset_url | json }},
+    "isotipo-contra.svg": {{ 'isotipo-contra.svg' | asset_url | json }}
+  },
+  "brand": {"alt": {{ settings.brand_alt | default: '' | json }}, "every": {{ settings.brand_every | default: 7 | times: 1000 }}},
+  "promo": {"id": {{ settings.promo_product.handle | default: '' | json }}, "label": {{ settings.promo_label | default: 'Hallazgo de la semana' | json }}, "offer": {{ settings.promo_offer | default: '' | json }}},
+  "socials": [
+    {"key": "instagram", "name": "Instagram", "url": {{ settings.social_instagram | default: '' | json }}},
+    {"key": "tiktok", "name": "TikTok", "url": {{ settings.social_tiktok | default: '' | json }}},
+    {"key": "facebook", "name": "Facebook", "url": {{ settings.social_facebook | default: '' | json }}},
+    {"key": "whatsapp", "name": "WhatsApp", "url": {{ settings.social_whatsapp | default: '' | json }}}
+  ],
+  "contact": {% if pages.contact != blank %}{{ pages.contact.url | json }}{% else %}""{% endif %},
+  "authority": {"name": {{ 'footer.consumer_authority' | t | json }}, "url": "https://www.sic.gov.co"},
+  "policies": [
+    {%- assign sep = '' -%}
+    {%- for policy in shop.policies -%}{%- if policy.body != blank -%}{{ sep }}{"title": {{ policy.title | json }}, "url": {{ policy.url | json }}}{%- assign sep = ',' -%}{%- endif -%}{%- endfor -%}
+  ],
+  "collections": [
+    {%- assign sep = '' -%}
+    {%- for c in collections -%}
+      {%- unless c.handle == 'all' or c.handle == 'frontpage' or c.products_count == 0 -%}
+        {{ sep }}{"key": {{ c.handle | json }}, "name": {{ c.title | json }}, "line": {{ c.description | strip_html | strip | truncate: 70 | json }}}
+        {%- assign sep = ',' -%}
+      {%- endunless -%}
+    {%- endfor -%}
+  ],
+  "products": [
+    {%- paginate collections.all.products by 250 -%}
+    {%- assign sep = '' -%}
+    {%- for p in collections.all.products -%}
+      {%- assign col = '' -%}
+      {%- for c in p.collections -%}{%- if col == '' and c.handle != 'all' and c.handle != 'frontpage' -%}{%- assign col = c.handle -%}{%- endif -%}{%- endfor -%}
+      {%- assign badge = '' -%}
+      {%- if p.tags contains 'Destacado' -%}{%- assign badge = 'Destacado' -%}{%- elsif p.tags contains 'Nuevo' -%}{%- assign badge = 'Nuevo' -%}{%- endif -%}
+      {{ sep }}{
+        "handle": {{ p.handle | json }}, "title": {{ p.title | json }}, "url": {{ p.url | json }}, "col": {{ col | json }},
+        "badge": {{ badge | json }}, "available": {{ p.available | json }},
+        "short": {{ p.description | strip_html | strip_newlines | strip | truncate: 140 | json }},
+        "desc": {{ p.description | json }},
+        "images": [{%- for img in p.images limit: 8 -%}{{ img | image_url: width: 900 | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+        "variants": [
+          {%- for v in p.variants limit: 30 -%}
+            {%- assign color = '' -%}
+            {%- for o in p.options_with_values -%}{%- if forloop.first -%}{%- for val in o.values -%}{%- if val.name == v.option1 and val.swatch.color -%}{%- assign color = val.swatch.color -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}
+            {"id": {{ v.id }}, "title": {{ v.title | json }}, "price": {{ v.price | divided_by: 100 }}, "available": {{ v.available | json }},
+             "color": {{ color | append: '' | json }}, "image": {% if v.featured_image %}{{ v.featured_image | image_url: width: 900 | json }}{% else %}null{% endif %}}
+            {%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      }
+      {%- assign sep = ',' -%}
+    {%- endfor -%}
+    {%- endpaginate -%}
+  ],
+  "cart": [
+    {%- for item in cart.items -%}{"handle": {{ item.product.handle | json }}, "variant_id": {{ item.variant_id }}, "quantity": {{ item.quantity }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+  ]
+}
+</script>

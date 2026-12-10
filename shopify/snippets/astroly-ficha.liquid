@@ -1,0 +1,35 @@
+{%- comment -%} Ficha de producto. assets/producto.js la llena con el producto de la página (o el de ejemplo). {%- endcomment -%}
+{%- liquid
+  assign s_medidas = settings_medidas | default: 'Espacio para las medidas, el peso y los materiales reales del producto.'
+  assign s_envio = settings_envio | default: 'Espacio para los tiempos de entrega por ciudad y la política de cambios de la tienda.'
+  assign s_cuidados = settings_cuidados | default: 'Espacio para las recomendaciones de limpieza y cuidado de la pieza.'
+-%}
+<nav class="crumbs" aria-label="Ruta"><a href="{{ routes.root_url }}">Inicio</a><span>/</span><a href="{{ routes.root_url }}#catalogo">Catálogo</a><span>/</span><a data-crumb-col></a><span>/</span><span data-crumb aria-current="page">{% unless demo %}{{ product.title | escape }}{% endunless %}</span></nav>
+<div class="pdp">
+  <div class="pdp-gallery">
+    <div class="pdp-stage"><div class="pdp-art"></div><span class="giant-tag mono"></span></div>
+    <div class="pdp-thumbs" role="group" aria-label="Vistas"></div>
+  </div>
+  <div class="pdp-info">
+    <div><span class="label" data-col></span><h1>{% unless demo %}{{ product.title | escape }}{% endunless %}</h1></div>
+    <span class="pdp-price"></span>
+    <p class="pdp-short"></p>
+    <div class="opt"><div class="opt-head"><span class="label">{% if product.options.size > 0 and product.has_only_default_variant == false %}{{ product.options.first | escape }}{% else %}Tono{% endif %}</span><span class="label" data-tone-name></span></div><div class="opt-tones" role="group" aria-label="Opciones"></div></div>
+    <div class="buy-row">
+      <div class="stepper" role="group" aria-label="Cantidad"><button type="button" data-q="-1" aria-label="Menos">−</button><span class="mono" data-qty>1</span><button type="button" data-q="1" aria-label="Más">+</button></div>
+      <button type="button" class="button add-btn"><span class="add-fill"></span><span class="add-label">Añadir al carrito</span><span class="add-done">En tu carrito ✓</span></button>
+      <button type="button" class="fav pdp-fav" aria-pressed="false" aria-label="Guardar en favoritos"></button>
+    </div>
+    <ul class="perks"><li>Pago seguro en línea</li><li>Precios en COP</li><li>Envíos en Colombia</li></ul>
+    <div class="acc">
+      <details open><summary>Descripción <i>+</i></summary><div data-desc></div></details>
+      <details><summary>Medidas y materiales <i>+</i></summary><p>{{ s_medidas }}</p></details>
+      <details><summary>Envío y cambios <i>+</i></summary><p>{{ s_envio }}</p></details>
+      <details><summary>Cuidados <i>+</i></summary><p>{{ s_cuidados }}</p></details>
+    </div>
+  </div>
+</div>
+<section class="related" aria-labelledby="related-title">
+  <h2 id="related-title">{{ related_title | default: 'Completa el espacio' | escape }}</h2>
+  <div class="grid"></div>
+</section>

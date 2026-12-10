@@ -38,7 +38,8 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   En celular, barra inferior con las mismas cuatro opciones.
 - **Catálogo:** esquinas totalmente rectas (solo la sección del catálogo); en PC tarjetas ~30 % más grandes (unos
   250 px de ancho, 5 columnas a 1440 px). Plantilla para el socio en `data.js` con fotos reales, tonos y categorías
-  propias; guía en `CATALOGO.md`.
+  propias; guía en `CATALOGO.md`. Orden por defecto: al azar en cada visita, con "Para ti" (primera búsqueda del
+  cliente y relacionados, guardado en su navegador) arriba; los demás órdenes y filtros van en el botón "Filtros".
 - **Portada compacta y general:** título "Encuentra lo que buscas" (no encierra la tienda en un nicho) y, a la derecha,
   una escena en 8 bits (`assets/js/escena.js`): Astro busca en tres cajas y de la tercera sale el producto destacado
   con su foto real (o su ilustración si aún no tiene fotos), en un recuadro blanco de borde negro; se despliega la
@@ -83,6 +84,11 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
 
 ## Registro de sesiones
 
+- **2026-12-10 · Santiago · rama `claude/project-thread-y0ioba`:** catálogo dinámico en el tema de Shopify (en vivo:
+  "Astroly loot · PR 12"). Por defecto todos los productos al azar, distinto en cada visita; el orden por categoría,
+  precio o nombre pasa al botón "Filtros" junto con categoría y precio. "Para ti" arriba del catálogo: la primera
+  búsqueda del cliente y sus relacionados (más lo que vio), guardado solo en su navegador (`shopify/assets/interes.js`).
+  Relacionados de la ficha: mismo tipo primero y al azar. Guardado en el tema; falta publicarlo con el sí de Santiago.
 - **2026-12-01 · Santiago · misma rama (4.ª tanda):** meta nueva: 50 productos con Dropi y luego más de 100 con otros
   proveedores. Reseñas: se leen de Mercado Libre con Composio `FIRECRAWL_SEARCH` («site:mercadolibre.com.co …
   calificación opiniones»); son de productos iguales o parecidos, no del proveedor de Dropi. Mejor calificados:
@@ -167,33 +173,8 @@ a eso. Mercado: Colombia, en español, precios en COP o USD a elección del clie
   portada; catálogo con esquinas rectas y tarjetas 30 % más grandes en PC; el producto destacado sale de la caja con
   su imagen real y la tarjeta lleva "Ver producto"; `data.js` pasa a ser plantilla (fotos, tonos, producto sin
   variantes) con guía `CATALOGO.md`. Astro solo saluda al llegar en la portada.
-- **2026-11-28 · Santiago · rama `claude/project-thread-vrsk0x` (pulido final):** revisión de inicio, ficha, carrito y
-  cuenta en PC y 390×844, claro y noche. Móvil más compacto: Astro posada sobre la barra inferior, promoción encima de la
-  escena, filtros en una fila, relacionados en carrusel, cuenta en dos columnas; carrito vacío más corto y con el globo
-  junto a Astro; se corrigió un desborde de 2 px en la cuenta. Pendiente: pasarlo al tema de Shopify.
-- **2026-11-28 · Santiago · rama `diseno-v2` (2.ª tanda):** catálogo más denso tipo marketplace y esquinas menos
-  curvas; Astro pasa a negra con ojos blancos, sin hilo: escarcha, paracaídas al bajar y jetpack al subir; portada
-  compacta con título general y escena 8 bits de las cajas con la promoción. Se retiraron `hero3d.js` y three.js.
-  El tema de Shopify del socio (1.1.0, zafiro) todavía no tiene estos cambios.
-- **2026-11-28 · Santiago · rama `diseno-v2`:** vuelta al sistema de diseño de la v2 (gris/negro, vidrio, bordes
-  redondeados, portada con tarjeta de redes e intro del isotipo). La mascota pasa a ser Astro, una estrellita de
-  8 bits que cuelga de su hilo. Se quitaron la lámpara luna, el panel de cifras y el gato.
-- **2026-11-27 · Santiago · rama `portada-zafiro` (2.ª tanda):** la lámpara pasa a ser una lámpara luna realista
-  (texturas de relieve, cráteres y brillo propias en `assets/img/luna-*.jpg`, base de madera, halo cálido); panel de
-  datos con recuadro de fondo y números que suben; gato en 8 bits naranja brasa con collar perla y contorno grueso
-  (mismas reacciones, efectos en píxeles); menú en zafiro sobre una página más oscura y logo en blanco perla. Por decisión de Santiago, el panel de cifras
-  queda oculto (`showStats: false` en `data.js`) hasta tener ventas y reseñas reales.
-- **2026-11-27 · Santiago · rama `portada-zafiro`:** portada nueva con la lámpara 3D mate (levita, se desarma en
-  esquema de piezas, pop-out) y ventas/calificación de ejemplo; paleta zafiro profundo / blanco perla / naranja brasa;
-  la araña se reemplazó por un gato de casa en vector (elegido por Santiago entre mochi, gato y planetita). Se retiró la
-  intro 3D del isotipo (`hero3d.js`).
-- **2026-11-27 · Santiago · rama `paleta-marfil`:** paleta marfil antiguo / negro piano / turquesa surf en todos los
-  elementos y en la mascota; esquinas rectas (2–4 px); barra lateral en negro piano. Se agregó este sistema de
-  memoria (`AGENTS.md`, `CONTEXTO.md`, `CONTRIBUTING.md`, plantillas) copiado del landing de Astroly.
-- **2026-11-26 · Santiago · PR #1 (integrado):** rediseño v2: catálogo tipo tienda, barra lateral, página de cuenta,
-  portada compacta, mascota más gruesa con hilo de telaraña. Publicado en Vercel.
-- **2026-11-26 · Santiago:** primera versión (inicio y catálogo en un recorrido, ficha, carrito, mascota e intro 3D).
 
 ## Historia resumida
 
-(Vacío por ahora.)
+- **2026-11-26 a 2026-11-28:** primera versión, rediseño v2 (PR #1), pruebas de paletas marfil y zafiro, lámpara luna 3D
+  y gato (descartados), vuelta al sistema v2 con Astro en 8 bits, catálogo denso tipo marketplace y pulido móvil.

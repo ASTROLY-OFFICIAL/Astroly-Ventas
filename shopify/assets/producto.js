@@ -1,14 +1,17 @@
 // Ficha de producto: vistas, tono, cantidad y un botón de añadir con respuesta visible.
-import {shell, $, $$, esc, ICON, card, bindCards, reduce, store, artSVG, pic, TONES, TONE_NAMES, collectionName, flyToCart, hasTones, photosOf} from 'astroly/ui.js';
-import {PRODUCTS, byId, priceOf, R} from 'astroly/data.js';
+import {shell, $, $$, esc, ICON, card, bindCards, reduce, store, artSVG, pic, TONES, TONE_NAMES, collectionName, flyToCart, hasTones, photosOf, typeOf} from 'astroly/ui.js';
+import {PRODUCTS, byId, priceOf, R, defaultTone, isAvailable} from 'astroly/data.js';
+import {recordView, watchSearch} from 'astroly/interes.js';
 
 const mascot = shell();
 const params = new URLSearchParams(location.search);
 const handle = document.body.dataset.product || location.pathname.split('/').filter(Boolean).pop();
 const p = byId(handle) || PRODUCTS[0];
 const fromVariant = R.variantTone(p, params.get('variant'));
-let tone = fromVariant || (p.tones.includes(params.get('tono')) ? params.get('tono') : p.tones[0]);
+let tone = fromVariant || (p.tones.includes(params.get('tono')) ? params.get('tono') : defaultTone(p));
 let qty = 1, view = 0;
+// Lo que el cliente abre se recuerda en su navegador para mostrarle relacionados al volver (interes.js).
+recordView(p.id); watchSearch();
 
 if (p.demo) document.title = `${p.name} · astroly`;
 $('[data-crumb]').textContent = p.name;
@@ -58,7 +61,7 @@ if (!reduce.matches) {
 
 // Tonos
 const tones = $('.opt-tones');
-tones.innerHTML = p.tones.map(t => `<button type="button" data-tone="${t}" aria-pressed="${t === tone}"><i style="background:${TONES[t]?.color}"></i>${TONE_NAMES[t]}</button>`).join('');
+tones.innerHTML = p.tones.map(t => `<button type="button" data-tone="${t}" class="${isAvailable(p, t) ? '' : 'is-unavailable'}" aria-pressed="${t === tone}"><i style="background:${TONES[t]?.color}"></i>${esc(TONE_NAMES[t])}${isAvailable(p, t) ? '' : ' · Agotada'}</button>`).join('');
 $('.opt').hidden = !hasTones(p);
 $('[data-tone-name]').textContent = TONE_NAMES[tone];
 tones.addEventListener('click', e => {
@@ -80,12 +83,16 @@ $('.buy-row .stepper').addEventListener('click', e => {
 // Añadir: el botón se llena, la pieza vuela al carrito y la mascota la atrapa.
 const add = $('.add-btn');
 function addToCart(btn, from) {
-  if (btn.classList.contains('is-busy')) return;
+  if (btn.disabled || btn.classList.contains('is-busy')) return;
+  const selectedTone = tone, selectedQty = qty;
+  if (!store.add(p.id, selectedTone, selectedQty)) return;
   btn.classList.add('is-busy');
-  flyToCart(from, pic(p, tone)).then(() => {
-    store.add(p.id, tone, qty);
-    btn.classList.remove('is-busy'); btn.classList.add('is-done');
-    setTimeout(() => btn.classList.remove('is-done'), 1800);
+  flyToCart(from, pic(p, selectedTone)).catch(() => {}).finally(() => {
+    btn.classList.remove('is-busy');
+    if (tone === selectedTone) {
+      btn.classList.add('is-done');
+      setTimeout(() => btn.classList.remove('is-done'), 1800);
+    }
   });
 }
 add.addEventListener('click', () => addToCart(add, artBox));
@@ -99,6 +106,12 @@ document.body.append(sticky);
 function syncSticky() {
   $('.sb-pic', sticky).innerHTML = pic(p, tone);
   $('[data-sb-meta]', sticky).textContent = [hasTones(p) ? TONE_NAMES[tone] : '', qty > 1 ? `${qty} unidades` : ''].filter(Boolean).join(' · ') || collectionName(p.col);
+  const canBuy = isAvailable(p, tone);
+  [add, $('.sb-add', sticky)].forEach(button => {
+    button.disabled = !canBuy;
+    $('.add-label', button).textContent = canBuy ? 'Añadir al carrito' : 'Agotada';
+    if (!canBuy) button.classList.remove('is-done');
+  });
 }
 $('.sb-add', sticky).addEventListener('click', () => addToCart($('.sb-add', sticky), $('.sb-pic', sticky)));
 new IntersectionObserver(([e]) => {
@@ -112,8 +125,9 @@ const syncFav = () => { const v = store.isFav(p.id); fav.classList.toggle('is-on
 fav.addEventListener('click', () => { store.toggleFav(p.id); syncFav(); });
 syncFav();
 
-// Relacionados: misma colección primero.
-const related = PRODUCTS.filter(x => x.id !== p.id).sort((a, b) => (b.col === p.col) - (a.col === p.col)).slice(0, 4);
+// Relacionados: mismo tipo primero, luego misma colección; al azar dentro de cada grupo (cambian en cada visita).
+const near = x => (typeOf(x) === typeOf(p) && typeOf(p) !== 'Otros' ? 2 : 0) + (x.col === p.col ? 1 : 0);
+const related = PRODUCTS.filter(x => x.id !== p.id).map(x => [x, near(x) + Math.random() * .9]).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([x]) => x);
 const grid = $('.related .grid'); grid.innerHTML = related.map((x, i) => card(x, i)).join(''); bindCards(grid);
 
 drawArt(false); setView(0); syncSticky();

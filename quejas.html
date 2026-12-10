@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quejas y reclamos · astroly</title>
+<meta name="description" content="Radica una pregunta, queja, reclamo, retracto o garantía en astroly y haz seguimiento con tu número de radicado.">
+<link rel="icon" href="assets/img/isotipo.svg" type="image/svg+xml">
+<script>document.documentElement.dataset.theme=localStorage.getItem('astroly-theme')||'light'</script>
+<link rel="stylesheet" href="assets/css/tienda.css">
+</head>
+<body data-page="pqr">
+<main class="main page-inner">
+  <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span>/</span><a href="politicas.html">Políticas</a><span>/</span><span aria-current="page">Quejas y reclamos</span></nav>
+  <div class="account-head">
+    <h1>Quejas y reclamos</h1>
+    <p class="hint">Cuéntanos qué pasó. Te damos un número de radicado con fecha y hora para hacer seguimiento, y respondemos en máximo 15 días hábiles.</p>
+  </div>
+  <section class="account-ok glass" data-pqr-ok role="status" tabindex="-1" hidden>
+    <span class="ok-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <div class="ok-copy"><h2>Recibimos tu solicitud</h2><p data-pqr-text></p></div>
+  </section>
+  <div class="account">
+    <form class="account-form pqr-form" novalidate>
+      <fieldset class="glass">
+        <legend>Tu solicitud</legend>
+        <div class="fields">
+          <label class="field"><span>Tipo</span><select name="tipo" required>
+            <option value="">Elige uno</option><option value="pregunta">Pregunta</option><option value="queja">Queja</option><option value="reclamo">Reclamo</option>
+            <option value="retracto">Retracto (devolver una compra)</option><option value="garantia">Garantía</option><option value="reversion">Reversión del pago</option><option value="datos">Mis datos personales</option><option value="sugerencia">Sugerencia</option>
+          </select></label>
+          <label class="field"><span>Número de pedido (si tienes)</span><input name="pedido" inputmode="numeric"></label>
+          <label class="field"><span>Nombre</span><input name="nombre" autocomplete="name" required></label>
+          <label class="field"><span>Correo</span><input name="correo" type="email" autocomplete="email" required></label>
+          <label class="field wide"><span>¿Qué pasó?</span><textarea name="detalle" rows="5" required></textarea></label>
+        </div>
+      </fieldset>
+      <label class="check"><input type="checkbox" name="autoriza" required><span>Autorizo el uso de mis datos para responder esta solicitud, según la <a href="politicas.html#privacidad">política de datos</a>.</span></label>
+      <div class="form-actions"><button type="submit" class="button">Enviar solicitud</button><span class="hint" data-status role="status"></span></div>
+    </form>
+    <aside class="account-side">
+      <div class="orders band">
+        <h2>Seguimiento</h2>
+        <p class="hint">Escribe tu número de radicado para ver su estado.</p>
+        <form class="pqr-track"><label class="field"><span class="sr">Número de radicado</span><input name="rad" placeholder="AST-…" autocomplete="off"></label><button type="submit" class="button small">Consultar</button></form>
+        <p class="hint" data-track role="status"></p>
+      </div>
+      <div class="favs glass"><h2>También puedes</h2><p class="hint">Leer nuestras <a href="politicas.html">políticas</a> o acudir a la <a data-sic href="#">Superintendencia de Industria y Comercio</a>.</p><div class="fav-list" data-pqr-list></div></div>
+    </aside>
+  </div>
+</main>
+<script type="module" src="assets/js/quejas.js"></script>
+</body>
+</html>

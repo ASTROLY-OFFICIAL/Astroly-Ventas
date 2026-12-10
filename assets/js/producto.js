@@ -1,6 +1,7 @@
 // Ficha de producto: vistas, tono, cantidad y un botón de añadir con respuesta visible.
 import {shell, $, $$, esc, ICON, card, bindCards, reduce, store, artSVG, pic, TONES, TONE_NAMES, collectionName, flyToCart, hasTones, photosOf} from './ui.js';
 import {PRODUCTS, byId} from './data.js';
+import {delivery, hasDelivery, warranty} from './legal.js';
 
 const mascot = shell();
 const params = new URLSearchParams(location.search);
@@ -17,6 +18,12 @@ $('.pdp-price').innerHTML = store.priceTag(p.price);
 $('.pdp-short').textContent = p.short;
 $('[data-desc]').textContent = `${p.short} Este texto es de ejemplo: aquí va la descripción completa del producto.`;
 $('.giant-tag').textContent = `${collectionName(p.col)} · ${p.name}`;
+// Información obligatoria antes de comprar (Ley 1480, art. 50): plazo de entrega, impuestos, retracto y garantía.
+$('[data-perk-delivery]').innerHTML = hasDelivery() ? `Llega en ${delivery()}` : 'Envíos en Colombia';
+$('[data-perk-warranty]').textContent = `Garantía de ${warranty()}`;
+$('[data-ship]').innerHTML = `<p><strong>Envío internacional:</strong> llega en ${delivery()} desde la confirmación del pago, con número de rastreo. El precio incluye los impuestos, también los de importación.</p>
+  <p><strong>Retracto:</strong> tienes 5 días hábiles desde que lo recibes para devolverlo sin dar explicaciones; te reembolsamos en máximo 15 días calendario.</p>
+  <p><strong>Garantía:</strong> ${warranty()} por defectos de calidad. <a href="politicas.html#envios">Ver envíos, retracto y garantías</a></p>`;
 
 // Vistas: con fotos reales, una miniatura por foto; sin fotos, la ilustración de frente, en detalle y de noche.
 const VIEWS = ['Frente', 'Detalle', 'De noche'];

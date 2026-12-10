@@ -26,6 +26,24 @@ export const CONFIG = {
     {name: 'astroly', logo: 'assets/img/isotipo.svg', invertOnDark: true},
     {name: 'loot', logo: 'assets/img/isotipo-contra.svg', invertOnDark: true}
   ]},
+  // Datos legales del vendedor (Ley 1480 de 2011 y Ley 2439 de 2024). Se muestran en el pie, en las políticas
+  // (politicas.html) y en la ficha. Lo que quede vacío aparece marcado "por confirmar": no publiques la tienda real
+  // hasta llenarlo. Guía completa (interna) en legal/guia-legal-astroly.md de la carpeta del PC.
+  legal: {
+    razonSocial: 'Dylan Felipe Diaz Valdez', // titular (persona natural), tal como aparece en el RUT
+    nit: '1121859430-1',
+    direccion: 'Carrera 81H # 54C-49 Sur', // dirección de notificación judicial: solo se muestra en politicas.html
+    ciudad: 'Bogotá D.C.',
+    correo: 'astrolyofficial@gmail.com', // correo de atención y de datos personales
+    telefono: '350 271 7707',  // teléfono o WhatsApp de atención
+    horario: 'lunes a sábado de 8:00 a. m. a 6:00 p. m.',
+    direccionDevoluciones: '', // opcional: si queda vacía, la dirección en Colombia se envía por correo al radicar (nunca en China)
+    entrega: {min: 10, max: 25}, // días hábiles desde el pago. AliExpress estima 10–20 días calendario a Colombia (mediana,
+                                 // nov. 2026); Choice 15–35 y Standard 25–50. Vende solo productos con estimado ≤ 21 días.
+    guia: 3,                   // días hábiles máximos para enviar el número de rastreo
+    garantiaMeses: 12,         // mínimo legal sin término anunciado: 1 año
+    vigencia: '30 de noviembre de 2026' // fecha desde la que rigen las políticas; cámbiala si se modifican
+  },
   socials: [
     {key: 'instagram', name: 'Instagram', handle: '@astroly.ventas', url: '#'},
     {key: 'tiktok', name: 'TikTok', handle: '@astroly.ventas', url: '#'},
